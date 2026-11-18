@@ -1,0 +1,28 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]: ⚽ MUNDIALFIGHTER
+    - generic [ref=e4]:
+      - button "INICIO" [ref=e5] [cursor=pointer]
+      - button "LÍNEA DE TIEMPO" [ref=e6] [cursor=pointer]
+      - button "▶ MINIJUEGO" [ref=e7] [cursor=pointer]
+    - button "Mute" [ref=e8] [cursor=pointer]: 🔊
+  - main [ref=e60]:
+    - generic [ref=e61]:
+      - generic [ref=e62]: RONDA 1/3
+      - generic [ref=e63]:
+        - generic [ref=e64]: 🍬×1
+        - generic [ref=e65]: 🍬×2
+        - generic [ref=e66]: 🍬×4
+      - generic [ref=e67]: 🍬 0
+    - generic [ref=e68]: "HOY: 🎯 1/1 aciertos · 🏆 0 victorias totales · 🍬 1 caramelos repartidos · 🔥 mejor racha 1/3"
+    - generic [ref=e72]:
+      - generic [ref=e73]: 💰 ¡BUENA RETIRADA!
+      - generic [ref=e74]: JPN 3 - 1 PAR
+      - generic [ref=e75]: Ganó Japón
+      - generic [ref=e76]: "Aseguraste tu premio: nadie te quita lo ganado"
+      - generic [ref=e77]: 🍬 × 1 en el bolsillo — la próxima escalera empieza desde la ronda 1
+      - button "JUGAR OTRA VEZ (RONDA 1)" [ref=e81] [cursor=pointer]
+      - button "📊 VER LA MATEMÁTICA DEL DUELO" [ref=e80] [cursor=pointer]
+  - contentinfo [ref=e57]:
+    - generic [ref=e58]: Proyecto educativo · Motor GLM + Poisson · Peleadores, banderas y SFX 100% originales generados por código
+    - generic [ref=e59]: "🎵 Música de combate: temas de Street Fighter® en versión 8-bit — © CAPCOM Co., Ltd. Uso exclusivamente educativo y sin fines de lucro; todos los derechos de las melodías pertenecen a sus titulares."

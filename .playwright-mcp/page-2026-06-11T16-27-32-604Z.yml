@@ -1,0 +1,89 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]: ⚽ MUNDIALFIGHTER
+    - generic [ref=e4]:
+      - button "INICIO" [ref=e5] [cursor=pointer]
+      - button "LÍNEA DE TIEMPO" [ref=e6] [cursor=pointer]
+      - button "▶ MINIJUEGO" [ref=e7] [cursor=pointer]
+    - button "Mute" [ref=e8] [cursor=pointer]: 🔊
+  - main [ref=e60]:
+    - generic [ref=e61]:
+      - generic [ref=e62]: RONDA 1/3
+      - generic [ref=e63]:
+        - generic [ref=e64]: 🍬×1
+        - generic [ref=e65]: 🍬×2
+        - generic [ref=e66]: 🍬×4
+      - generic [ref=e67]: 🍬 0
+    - generic [ref=e78]:
+      - generic [ref=e79]:
+        - generic [ref=e80]:
+          - generic [ref=e82] [cursor=pointer]:
+            - generic [ref=e86]: Colombia
+            - generic [ref=e90]: Túnez
+            - generic [ref=e94]: Portugal
+            - generic [ref=e98]: Croacia
+            - generic [ref=e102]: Bosnia y Herzegovina
+            - generic [ref=e106]: Japón
+            - generic [ref=e110]: Argelia
+            - generic [ref=e114]: Australia
+            - generic [ref=e118]: Senegal
+            - generic [ref=e122]: Senegal
+            - generic [ref=e126]: Marruecos
+            - generic [ref=e130]: Irak
+            - generic [ref=e134]: Inglaterra
+            - generic [ref=e138]: Curazao
+            - generic [ref=e142]: Austria
+            - generic [ref=e146]: Jordania
+            - generic [ref=e150]: Canadá
+            - generic [ref=e154]: Australia
+            - generic [ref=e158]: México
+            - generic [ref=e162]: Austria
+            - generic [ref=e166]: Bélgica
+            - generic [ref=e170]: Argentina
+            - generic [ref=e174]: Uzbekistán
+            - generic [ref=e178]: Panamá
+            - generic [ref=e182]: Argelia
+            - generic [ref=e186]: RD Congo
+          - generic [ref=e187]: ▶
+        - generic [ref=e188]: VS
+        - generic [ref=e189]:
+          - generic [ref=e191] [cursor=pointer]:
+            - generic [ref=e195]: Curazao
+            - generic [ref=e199]: Bélgica
+            - generic [ref=e203]: Haití
+            - generic [ref=e207]: Corea del Sur
+            - generic [ref=e211]: Ghana
+            - generic [ref=e215]: RD Congo
+            - generic [ref=e219]: Curazao
+            - generic [ref=e223]: Francia
+            - generic [ref=e227]: Irán
+            - generic [ref=e231]: Canadá
+            - generic [ref=e235]: Chequia
+            - generic [ref=e239]: Noruega
+            - generic [ref=e243]: Canadá
+            - generic [ref=e247]: Inglaterra
+            - generic [ref=e251]: Brasil
+            - generic [ref=e255]: Ecuador
+            - generic [ref=e259]: España
+            - generic [ref=e263]: Croacia
+            - generic [ref=e267]: Egipto
+            - generic [ref=e271]: Noruega
+            - generic [ref=e275]: Austria
+            - generic [ref=e279]: Sudáfrica
+            - generic [ref=e283]: Qatar
+            - generic [ref=e287]: Alemania
+            - generic [ref=e291]: Chequia
+            - generic [ref=e295]: Suiza
+          - generic [ref=e296]: ◀
+      - generic [ref=e297]: 👆 ¡HAZ CLIC EN LA BANDERA DEL PAÍS QUE CREES QUE GANARÁ!
+      - generic [ref=e298]:
+        - button "Panamá ¿GANARÁ?" [ref=e299] [cursor=pointer]:
+          - generic [ref=e301]: Panamá
+          - generic [ref=e302]: ¿GANARÁ?
+        - generic [ref=e303]: VS
+        - button "Alemania ¿GANARÁ?" [ref=e304] [cursor=pointer]:
+          - generic [ref=e306]: Alemania
+          - generic [ref=e307]: ¿GANARÁ?
+  - contentinfo [ref=e57]:
+    - generic [ref=e58]: Proyecto educativo · Motor GLM + Poisson · Peleadores, banderas y SFX 100% originales generados por código
+    - generic [ref=e59]: "🎵 Música de combate: temas de Street Fighter® en versión 8-bit — © CAPCOM Co., Ltd. Uso exclusivamente educativo y sin fines de lucro; todos los derechos de las melodías pertenecen a sus titulares."

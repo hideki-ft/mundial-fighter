@@ -1,0 +1,87 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]: ⚽ MUNDIALFIGHTER
+    - generic [ref=e4]:
+      - button "INICIO" [ref=e5] [cursor=pointer]
+      - button "LÍNEA DE TIEMPO" [ref=e6] [cursor=pointer]
+      - button "▶ MINIJUEGO" [ref=e7] [cursor=pointer]
+    - button "Mute" [ref=e8] [cursor=pointer]: 🔊
+  - main [ref=e58]:
+    - generic [ref=e59]:
+      - generic [ref=e60]: RONDA 1/3
+      - generic [ref=e61]:
+        - generic [ref=e62]: 🍬×1
+        - generic [ref=e63]: 🍬×2
+        - generic [ref=e64]: 🍬×4
+      - generic [ref=e65]: 🍬 0
+    - generic [ref=e66]:
+      - generic [ref=e67]:
+        - generic [ref=e68]:
+          - generic [ref=e70] [cursor=pointer]:
+            - generic [ref=e74]: Senegal
+            - generic [ref=e78]: México
+            - generic [ref=e82]: Bosnia y Herzegovina
+            - generic [ref=e86]: Austria
+            - generic [ref=e90]: Chequia
+            - generic [ref=e94]: Países Bajos
+            - generic [ref=e98]: Nueva Zelanda
+            - generic [ref=e102]: Noruega
+            - generic [ref=e106]: Panamá
+            - generic [ref=e110]: Ecuador
+            - generic [ref=e114]: Jordania
+            - generic [ref=e118]: Irán
+            - generic [ref=e122]: México
+            - generic [ref=e126]: Brasil
+            - generic [ref=e130]: Japón
+            - generic [ref=e134]: Corea del Sur
+            - generic [ref=e138]: Curazao
+            - generic [ref=e142]: Túnez
+            - generic [ref=e146]: Paraguay
+            - generic [ref=e150]: Panamá
+            - generic [ref=e154]: Costa de Marfil
+            - generic [ref=e158]: Bélgica
+            - generic [ref=e162]: Haití
+            - generic [ref=e166]: Jordania
+            - generic [ref=e170]: RD Congo
+            - generic [ref=e174]: Escocia
+          - generic [ref=e175]: ▶
+        - generic [ref=e176]: VS
+        - generic [ref=e177]:
+          - generic [ref=e179] [cursor=pointer]:
+            - generic [ref=e183]: Australia
+            - generic [ref=e187]: Ecuador
+            - generic [ref=e191]: Australia
+            - generic [ref=e195]: Irán
+            - generic [ref=e199]: Bélgica
+            - generic [ref=e203]: Inglaterra
+            - generic [ref=e207]: Turquía
+            - generic [ref=e211]: Irak
+            - generic [ref=e215]: Senegal
+            - generic [ref=e219]: Uzbekistán
+            - generic [ref=e223]: Panamá
+            - generic [ref=e227]: Jordania
+            - generic [ref=e231]: México
+            - generic [ref=e235]: Noruega
+            - generic [ref=e239]: Colombia
+            - generic [ref=e243]: Francia
+            - generic [ref=e247]: Uzbekistán
+            - generic [ref=e251]: Uzbekistán
+            - generic [ref=e255]: Corea del Sur
+            - generic [ref=e259]: Jordania
+            - generic [ref=e263]: Cabo Verde
+            - generic [ref=e267]: Marruecos
+            - generic [ref=e271]: Francia
+            - generic [ref=e275]: Marruecos
+            - generic [ref=e279]: Chequia
+            - generic [ref=e283]: Australia
+          - generic [ref=e284]: ◀
+      - generic [ref=e285]: 👆 ¡HAZ CLIC EN LA BANDERA DEL PAÍS QUE CREES QUE GANARÁ!
+      - generic [ref=e286]:
+        - button "Jordania ¿GANARÁ?" [ref=e287] [cursor=pointer]:
+          - generic [ref=e289]: Jordania
+          - generic [ref=e290]: ¿GANARÁ?
+        - generic [ref=e291]: VS
+        - button "Marruecos ¿GANARÁ?" [ref=e292] [cursor=pointer]:
+          - generic [ref=e294]: Marruecos
+          - generic [ref=e295]: ¿GANARÁ?
+  - contentinfo [ref=e57]: Proyecto educativo · Motor GLM + Poisson · Assets y audio 100% originales generados por código

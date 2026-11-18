@@ -1,0 +1,19 @@
+- generic [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]: ⚽ MUNDIALFIGHTER
+    - generic [ref=e4]:
+      - button "INICIO" [ref=e5] [cursor=pointer]
+      - button "LÍNEA DE TIEMPO" [ref=e6] [cursor=pointer]
+      - button "▶ MINIJUEGO" [ref=e7] [cursor=pointer]
+    - button "Mute" [active] [ref=e8] [cursor=pointer]: 🔇
+  - main [ref=e60]:
+    - generic [ref=e61]:
+      - generic [ref=e62]: RONDA 1/3
+      - generic [ref=e63]:
+        - generic [ref=e64]: 🍬×1
+        - generic [ref=e65]: 🍬×2
+        - generic [ref=e66]: 🍬×4
+      - generic [ref=e67]: 🍬 0
+  - contentinfo [ref=e57]:
+    - generic [ref=e58]: Proyecto educativo · Motor GLM + Poisson · Peleadores, banderas y SFX 100% originales generados por código
+    - generic [ref=e59]: "🎵 Música de combate: temas de Street Fighter® en versión 8-bit — © CAPCOM Co., Ltd. Uso exclusivamente educativo y sin fines de lucro; todos los derechos de las melodías pertenecen a sus titulares."

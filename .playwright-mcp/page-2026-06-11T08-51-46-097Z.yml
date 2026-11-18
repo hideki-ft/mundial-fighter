@@ -1,0 +1,29 @@
+- generic [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]: ⚽ MUNDIALFIGHTER
+    - generic [ref=e4]:
+      - button "INICIO" [ref=e5] [cursor=pointer]
+      - button "LÍNEA DE TIEMPO" [ref=e6] [cursor=pointer]
+      - button "▶ MINIJUEGO" [active] [ref=e7] [cursor=pointer]
+    - button "Mute" [ref=e8] [cursor=pointer]: 🔊
+  - main [ref=e58]:
+    - generic [ref=e59]:
+      - generic [ref=e60]: RONDA 1/3
+      - generic [ref=e61]:
+        - generic [ref=e62]: 🍬×1
+        - generic [ref=e63]: 🍬×2
+        - generic [ref=e64]: 🍬×4
+      - generic [ref=e65]: 🍬 0
+    - generic [ref=e66]:
+      - generic [ref=e67]:
+        - text: MUNDIAL
+        - text: FIGHTER
+      - generic [ref=e68]: PREDICE · PELEA · DOBLA TUS CARAMELOS
+      - button "START" [ref=e69] [cursor=pointer]
+      - generic [ref=e70]:
+        - paragraph [ref=e71]: 🎰 Las ruletas eligen 2 selecciones del Mundial 2026
+        - paragraph [ref=e72]: 👆 Haz clic en la bandera del país que crees que GANARÁ
+        - paragraph [ref=e73]: "🥊 El duelo se simula con el motor GLM: cada gol es un golpe"
+        - paragraph [ref=e74]: "🍬 Racha de 3: acierta y dobla (1 → 2 → 4). Falla y pierdes TODO"
+      - generic [ref=e75]: PRESS START
+  - contentinfo [ref=e57]: Proyecto educativo · Motor GLM + Poisson · Assets y audio 100% originales generados por código

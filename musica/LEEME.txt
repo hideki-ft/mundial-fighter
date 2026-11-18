@@ -1,0 +1,27 @@
+CARPETA DE MÚSICA — Mundial Fighter
+====================================
+
+Sube aquí las canciones 8-bit para la música de combate (mp3, ogg o wav)
+y luego REGISTRA cada archivo en `pistas.json`, así:
+
+  {
+    "pistas": ["ryu_theme_8bit.mp3", "guile_theme_8bit.mp3", "ken_theme_8bit.ogg"]
+  }
+
+(los nombres deben coincidir EXACTAMENTE con los archivos, con extensión)
+
+Efecto de K.O. (opcional):
+- El campo "sfx_ko" de pistas.json indica el archivo que suena en el K.O.
+  Ejemplo: "sfx_ko": "STREET FIGHTER KO - Gaming Sound Effects.mp3"
+- Si se quita el campo o el archivo, suena el efecto procedural de respaldo.
+
+Cómo funciona:
+- Al cargar la página, la app lee pistas.json.
+- En cada pelea suena UNA al azar de la lista, en loop, y se detiene con el K.O.
+- El botón de mute (arriba a la derecha) también silencia estas pistas.
+- Si la lista está vacía, suena el chiptune procedural de respaldo.
+- Si hay al menos una pista, el pie de página muestra automáticamente el
+  crédito: temas de Street Fighter® © CAPCOM Co., Ltd., uso educativo sin
+  fines de lucro.
+
+Nota: tras editar pistas.json, recarga la página (F5).

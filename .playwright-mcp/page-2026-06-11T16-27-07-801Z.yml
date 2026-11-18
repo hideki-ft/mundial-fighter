@@ -1,0 +1,31 @@
+- generic [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]: ⚽ MUNDIALFIGHTER
+    - generic [ref=e4]:
+      - button "INICIO" [ref=e5] [cursor=pointer]
+      - button "LÍNEA DE TIEMPO" [ref=e6] [cursor=pointer]
+      - button "▶ MINIJUEGO" [active] [ref=e7] [cursor=pointer]
+    - button "Mute" [ref=e8] [cursor=pointer]: 🔊
+  - main [ref=e60]:
+    - generic [ref=e61]:
+      - generic [ref=e62]: RONDA 1/3
+      - generic [ref=e63]:
+        - generic [ref=e64]: 🍬×1
+        - generic [ref=e65]: 🍬×2
+        - generic [ref=e66]: 🍬×4
+      - generic [ref=e67]: 🍬 0
+    - generic [ref=e68]:
+      - generic [ref=e69]:
+        - text: MUNDIAL
+        - text: FIGHTER
+      - generic [ref=e70]: PREDICE · PELEA · DOBLA TUS CARAMELOS
+      - button "START" [ref=e71] [cursor=pointer]
+      - generic [ref=e72]:
+        - paragraph [ref=e73]: 🎰 Las ruletas eligen 2 selecciones del Mundial 2026
+        - paragraph [ref=e74]: 👆 Haz clic en la bandera del país que crees que GANARÁ
+        - paragraph [ref=e75]: "🥊 El duelo se simula con el motor GLM: cada gol es un golpe"
+        - paragraph [ref=e76]: "🍬 Racha de 3: acierta y dobla (1 → 2 → 4). Falla y pierdes TODO"
+      - generic [ref=e77]: PRESS START
+  - contentinfo [ref=e57]:
+    - generic [ref=e58]: Proyecto educativo · Motor GLM + Poisson · Peleadores, banderas y SFX 100% originales generados por código
+    - generic [ref=e59]: "🎵 Música de combate: temas de Street Fighter® en versión 8-bit — © CAPCOM Co., Ltd. Uso exclusivamente educativo y sin fines de lucro; todos los derechos de las melodías pertenecen a sus titulares."

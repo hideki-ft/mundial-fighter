@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mundial Fighter — Simulador arcade del Mundial 2026</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230a0a14'/><circle cx='8' cy='8' r='6' fill='%23ffd400'/></svg>">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ════════ NAVEGACIÓN SUPERIOR ════════ -->
+  <nav id="nav-principal">
+    <div class="nav-logo">⚽ MUNDIAL<span>FIGHTER</span></div>
+    <div class="nav-botones">
+      <button class="nav-btn activo" data-pantalla="inicio">INICIO</button>
+      <button class="nav-btn" data-pantalla="timeline">LÍNEA DE TIEMPO</button>
+      <button class="nav-btn nav-btn-juego" data-pantalla="juego">▶ MINIJUEGO</button>
+    </div>
+    <button id="btn-fullscreen" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
+    <button id="btn-mute" title="Silenciar / activar audio" aria-label="Mute">🔊</button>
+  </nav>
+
+  <!-- ════════ PANTALLA 1: INICIO ════════ -->
+  <main id="pantalla-inicio" class="pantalla activa">
+    <section class="hero">
+      <div class="hero-marquesina">★ COPA MUNDIAL 2026 ★ 48 SELECCIONES ★ MOTOR GLM ★ POISSON ★</div>
+      <h1 class="hero-titulo">MUNDIAL<br><span>FIGHTER</span></h1>
+      <p class="hero-sub">Un simulador didáctico del Mundial 2026 que convierte la
+        <strong>probabilidad y la estadística</strong> en una pelea arcade.</p>
+      <button class="btn-arcade btn-grande" id="btn-hero-jugar">▶ INSERT COIN — JUGAR</button>
+      <div id="record-inicio" class="oculto"></div>
+      <div class="hero-banderitas" id="hero-banderitas"></div>
+    </section>
+
+    <section class="bloque-impacto">
+      <h2 class="titulo-seccion">¿POR QUÉ IMPORTA?</h2>
+      <div class="tarjetas-impacto">
+        <div class="tarjeta">
+          <div class="tarjeta-icono">🎓</div>
+          <h3>AULAS</h3>
+          <p>Enseña distribución de <strong>Poisson</strong>, modelos <strong>GLM</strong> y
+             pensamiento probabilístico con un tema que todos conocen: el fútbol.
+             Cada pelea es un experimento estadístico en vivo.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-icono">📺</div>
+          <h3>MEDIOS DEPORTIVOS</h3>
+          <p>Proyección de escenarios partido a partido: λ de goles esperados,
+             probabilidades de victoria y cuotas estilo casa de apuestas,
+             calculadas con <strong>Monte Carlo</strong> sobre 5 stats por selección.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-icono">🏟️</div>
+          <h3>HINCHAS</h3>
+          <p>¿Puede tu país vencer al favorito? Simula duelos con prórroga y penales,
+             entiende por qué el fútbol es impredecible… y aprende a leer una
+             probabilidad antes de apostar caramelos.</p>
+        </div>
+      </div>
+      <div class="cinta-datos">
+        <span>48 SELECCIONES</span><span>5 STATS POR EQUIPO</span><span>λ POR PARTIDO</span>
+        <span>EFECTO MARCADOR</span><span>PRÓRROGA Y PENALES</span><span>2000 SIMULACIONES POR CUOTA</span>
+      </div>
+      <p class="nota-datos">Las estadísticas de las selecciones son estimaciones modeladas
+        (ranking, nivel y forma ~ene–mar 2026), no datos oficiales.</p>
+    </section>
+
+    <!-- puerta secreta al MODO FIFA (casi invisible hasta pasar el mouse) -->
+    <div class="zona-secreta">
+      <button id="btn-modo-fifa" title="???">🏆 MODO FIFA · CUADRO DEL TORNEO</button>
+    </div>
+  </main>
+
+  <!-- ════════ PANTALLA 2: LÍNEA DE TIEMPO ════════ -->
+  <main id="pantalla-timeline" class="pantalla">
+    <h2 class="titulo-seccion">EVOLUCIÓN DEL PROYECTO</h2>
+    <p class="timeline-intro">Tres generaciones de un mismo motor estadístico, ancladas a la literatura
+      clásica de modelado de fútbol: <strong>Maher (1982)</strong>, goles como procesos de Poisson
+      independientes, y <strong>Dixon–Coles (1997)</strong>, ajustes dinámicos por fuerza de ataque y defensa.</p>
+
+    <div class="timeline">
+      <div class="hito">
+        <div class="hito-fecha">GEN 1</div>
+        <div class="hito-cuerpo">
+          <h3>🐍 Origen — simulador de la Champions League 2022</h3>
+          <p>Todo empezó como un <strong>simulador de la Champions League 2022</strong>: una app de
+             escritorio en Python con interfaz <code>customtkinter</code> y un modelo híbrido
+             <strong>Gauss–Poisson</strong> para estimar goles, limitado a la <strong>fase de grupos</strong>.
+             Probó la idea: simular fútbol con distribuciones era divertido y enseñaba estadística.</p>
+          <div class="hito-tags"><span>Champions League 2022</span><span>Python</span><span>customtkinter</span><span>Gauss–Poisson</span><span>Solo grupos</span></div>
+        </div>
+      </div>
+
+      <div class="hito">
+        <div class="hito-fecha">GEN 2</div>
+        <div class="hito-cuerpo">
+          <h3>⚙️ Salto a PyQt6 — motor GLM doble</h3>
+          <p>La propuesta evolucionó: reescritura con <code>PyQt6</code> y un motor <strong>GLM doble</strong>
+             (log-lineal): <strong>5 stats por equipo</strong> (tiros al arco, conversión, tiros concedidos,
+             posesión, racha) generan una <strong>λ por partido</strong> con localía, control de posesión y
+             <strong>"efecto marcador"</strong> (quien pierde ataca más pero defiende peor).
+             Soporta <strong>prórroga, penales y el torneo completo</strong>. En esta etapa se pensó incluso
+             dedicarlo a <strong>torneos pequeños</strong>: que cualquier persona pudiera simular los
+             resultados de su liga o campeonato <strong>en base a data anterior</strong>.</p>
+          <div class="hito-tags"><span>PyQt6</span><span>GLM doble</span><span>λ dinámica</span><span>Torneo completo</span><span>Torneos pequeños</span></div>
+        </div>
+      </div>
+
+      <div class="hito hito-actual">
+        <div class="hito-fecha">GEN 3</div>
+        <div class="hito-cuerpo">
+          <h3>🕹️ Mundial Fighter — el motor aplicado a una página web</h3>
+          <p>La propuesta final: llevar ese mismo motor GLM a la web. <strong>Portado a JavaScript</strong>
+             (<code>motor.js</code>), ahora alimenta una pelea arcade 2D: cada gol simulado es un golpe,
+             cada duelo una predicción. Corre en cualquier navegador, sin instalar nada, y convierte
+             la teoría en <strong>caramelos en juego</strong>.</p>
+          <div class="hito-tags"><span>JavaScript vanilla</span><span>Canvas 2D</span><span>Web Audio</span><span>Este minijuego</span></div>
+          <button class="btn-arcade" data-ir-juego>▶ PROBARLO</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="timeline-refs">📚 Referencias: Maher, M. J. (1982). <em>Modelling association football scores</em>.
+       Statistica Neerlandica. · Dixon, M. J. &amp; Coles, S. G. (1997). <em>Modelling association football
+       scores and inefficiencies in the football betting market</em>. Applied Statistics.</p>
+  </main>
+
+  <!-- ════════ PANTALLA 3: MINIJUEGO ════════ -->
+  <main id="pantalla-juego" class="pantalla">
+    <!-- HUD permanente: caramelos + ronda -->
+    <div id="hud-juego">
+      <div class="hud-caja" id="hud-ronda">RONDA <span id="hud-ronda-num">1</span>/3</div>
+      <div class="hud-escalera" id="hud-escalera">
+        <span class="peldano" data-p="1">🍬×1</span>
+        <span class="peldano" data-p="2">🍬×2</span>
+        <span class="peldano" data-p="3">🍬×4</span>
+      </div>
+      <div class="hud-caja hud-caramelos">🍬 <span id="hud-caramelos-num">0</span></div>
+    </div>
+
+    <!-- marcador acumulado del día (en memoria, se reinicia al recargar) -->
+    <div id="marcador-dia"></div>
+
+    <!-- FASE: START -->
+    <div id="fase-start" class="fase activa">
+      <div class="start-titulo">MUNDIAL<br><span>FIGHTER</span></div>
+      <div class="start-sub">PREDICE · PELEA · DOBLA TUS CARAMELOS</div>
+      <button class="btn-arcade btn-start" id="btn-start">START</button>
+      <div class="start-fila">
+        <div class="start-reglas">
+          <p>🎰 Las ruletas eligen 2 selecciones del Mundial 2026</p>
+          <p>👆 Haz clic en la bandera del país que crees que GANARÁ</p>
+          <p>🥊 El duelo se simula con el motor GLM: cada gol es un golpe</p>
+          <p>🍬 Racha de 3: acierta y dobla (1 → 2 → 4). Falla y pierdes TODO</p>
+          <p>💰 ¿Nervios? Tras cada victoria puedes RETIRARTE y asegurar tu bote</p>
+        </div>
+        <div id="tabla-campeones">
+          <div class="campeones-titulo">🏆 TOP DEL DÍA 🏆</div>
+          <ol id="lista-campeones"></ol>
+          <div id="campeones-cta"></div>
+        </div>
+      </div>
+      <div class="start-parpadeo">PRESS START</div>
+      <div class="start-teclas">⌨ ESPACIO: empezar · ←/→: predecir</div>
+    </div>
+
+    <!-- FASE: RULETAS + PREDICCIÓN -->
+    <div id="fase-ruletas" class="fase">
+      <div class="ruletas-marco">
+        <div class="ruleta-col">
+          <div class="ruleta-ventana" id="ruleta-a"><div class="ruleta-tira"></div></div>
+          <div class="ruleta-pico ruleta-pico-izq">▶</div>
+        </div>
+        <div class="vs-centro" id="vs-centro">VS</div>
+        <div class="ruleta-col">
+          <div class="ruleta-ventana" id="ruleta-b"><div class="ruleta-tira"></div></div>
+          <div class="ruleta-pico ruleta-pico-der">◀</div>
+        </div>
+      </div>
+      <div id="aviso-prediccion" class="aviso-prediccion oculto">
+        👆 ¡HAZ CLIC EN LA BANDERA DEL PAÍS QUE CREES QUE GANARÁ!
+      </div>
+      <div id="indicador-riesgo" class="indicador-riesgo oculto"></div>
+      <div id="panel-prediccion" class="panel-prediccion oculto">
+        <button class="carta-pais" id="carta-a"></button>
+        <div class="vs-mini">VS</div>
+        <button class="carta-pais" id="carta-b"></button>
+      </div>
+
+      <!-- herramientas de predicción: perfiles + apuesta de marcador exacto -->
+      <div id="zona-extra-prediccion" class="oculto">
+        <button class="btn-mate" id="btn-perfiles">📋 VER PERFILES DE JUEGO</button>
+        <div id="apuesta-exacta">
+          <div class="apuesta-titulo">🎯 MARCADOR EXACTO <span>(opcional: +1 🍬 extra si lo clavas)</span></div>
+          <div class="apuesta-controles">
+            <button class="paso-gol" data-eq="0" data-d="-1">−</button>
+            <span class="gol-apuesta" id="goles-apuesta-a">–</span>
+            <button class="paso-gol" data-eq="0" data-d="1">+</button>
+            <span class="apuesta-sep">:</span>
+            <button class="paso-gol" data-eq="1" data-d="-1">−</button>
+            <span class="gol-apuesta" id="goles-apuesta-b">–</span>
+            <button class="paso-gol" data-eq="1" data-d="1">+</button>
+            <button id="apuesta-borrar" title="Quitar la apuesta">✕</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE: COMBATE -->
+    <div id="fase-combate" class="fase">
+      <canvas id="lienzo-combate" width="640" height="360"></canvas>
+    </div>
+
+    <!-- FASE: RESULTADO (overlay sobre combate) -->
+    <div id="fase-resultado" class="fase">
+      <div class="resultado-caja">
+        <div id="res-titulo" class="res-titulo"></div>
+        <div id="res-marcador" class="res-marcador"></div>
+        <div id="res-detalle" class="res-detalle"></div>
+        <div id="res-prediccion" class="res-prediccion"></div>
+        <div id="res-caramelos" class="res-caramelos"></div>
+        <div class="res-mini">
+          <button class="btn-mate" id="btn-matematica">📊 LA MATEMÁTICA DEL DUELO</button>
+          <button class="btn-mate" id="btn-cromo">📸 GUARDAR MI CROMO</button>
+        </div>
+        <div class="res-botones">
+          <button class="btn-arcade btn-retirarse oculto" id="btn-retirarse"></button>
+          <button class="btn-arcade" id="btn-continuar"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL DEL CROMO: vista previa + descarga (con plan B manual) -->
+    <div id="panel-cromo">
+      <div class="cromo-caja">
+        <img id="cromo-img" alt="Cromo coleccionable del duelo">
+        <div class="cromo-ayuda">¿No se descargó solo? Haz <strong>clic derecho sobre la imagen → "Guardar imagen como…"</strong> (en pantalla táctil: mantener presionado).</div>
+        <div class="cromo-acciones">
+          <a class="btn-arcade" id="cromo-descargar" download="">⬇ DESCARGAR</a>
+          <button class="btn-mate" id="cromo-copiar">📋 COPIAR IMAGEN</button>
+          <button class="btn-mate" id="cromo-cerrar">VOLVER</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL DE PERFILES: las 5 stats de ambos países, frente a frente -->
+    <div id="panel-perfiles">
+      <div class="perfiles-caja">
+        <div class="mate-titulo">📋 PERFILES DE JUEGO</div>
+        <div id="perfiles-contenido"></div>
+        <button class="btn-arcade" id="perfiles-cerrar">VOLVER</button>
+      </div>
+    </div>
+
+    <!-- PANEL DE INICIALES: entrada arcade al top del día -->
+    <div id="panel-iniciales">
+      <div class="iniciales-caja">
+        <div class="iniciales-titulo">🏆 ¡ENTRAS AL TOP DEL DÍA!</div>
+        <div class="iniciales-sub">elige tus iniciales (▲▼ o flechas del teclado)</div>
+        <div class="iniciales-slots" id="iniciales-slots"></div>
+        <button class="btn-arcade" id="iniciales-ok">LISTO</button>
+      </div>
+    </div>
+
+    <!-- FASE: PANEL DIDÁCTICO (Monte Carlo del duelo recién jugado) -->
+    <div id="panel-matematica">
+      <div class="mate-caja">
+        <div class="mate-titulo">📊 LA MATEMÁTICA DEL DUELO</div>
+        <div id="mate-contenido"></div>
+        <button class="btn-arcade" id="btn-mate-cerrar">VOLVER</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ════════ PANTALLA SECRETA: MODO FIFA — CUADRO DEL TORNEO ════════ -->
+  <main id="pantalla-fifa" class="pantalla">
+    <div class="fifa-barra">
+      <div class="fifa-info">
+        <div class="fifa-titulo">🏆 MODO FIFA — CUADRO DEL MUNDIAL 2026</div>
+        <div class="fifa-estado" id="fifa-estado">32 selecciones · dieciseisavos de final</div>
+      </div>
+      <div class="fifa-acciones">
+        <button class="btn-mate" id="fifa-salir">↩ SALIR</button>
+        <button class="btn-mate" id="fifa-sorteo">🎲 NUEVO SORTEO</button>
+        <button class="btn-arcade" id="fifa-siguiente">▶ SIGUIENTE</button>
+      </div>
+    </div>
+
+    <canvas id="lienzo-fifa" width="1180" height="620"></canvas>
+
+    <div class="fifa-pista">🖱 PASA EL MOUSE POR UN CRUCE PARA VERLO · CLIC EN UN PARTIDO PARA JUGARLO EN VIVO ·
+      O PULSA <strong>SIGUIENTE</strong> (ESPACIO) PARA SIMULAR LA RONDA COMPLETA</div>
+
+    <!-- PANEL: un partido concreto, en vivo o su resumen -->
+    <div id="panel-partido">
+      <div class="partido-caja">
+        <div class="partido-ronda" id="partido-ronda"></div>
+        <div class="partido-marcador" id="partido-marcador"></div>
+        <div class="partido-reloj" id="partido-reloj">0'</div>
+        <div class="partido-eventos" id="partido-eventos"></div>
+        <div class="partido-pie" id="partido-pie"></div>
+        <div class="partido-botones">
+          <button class="btn-mate" id="partido-saltar">⏩ SALTAR AL FINAL</button>
+          <button class="btn-arcade" id="partido-cerrar">VOLVER AL CUADRO</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- banner del modo demo (attract mode) -->
+  <div id="banner-demo" class="oculto">🕹 MODO DEMO — ¡TOCA LA PANTALLA PARA JUGAR!</div>
+
+  <footer id="pie">
+    <div>Proyecto educativo · Motor GLM + Poisson · Peleadores, banderas y SFX 100% originales generados por código</div>
+    <div id="pie-musica">Música de combate: chiptune procedural generado por código</div>
+  </footer>
+
+  <!-- Motor matemático (DADO, no tocar) y app -->
+  <script src="motor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

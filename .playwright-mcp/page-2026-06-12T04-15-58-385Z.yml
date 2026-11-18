@@ -1,0 +1,36 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]: ⚽ MUNDIALFIGHTER
+    - generic [ref=e4]:
+      - button "INICIO" [ref=e5]
+      - button "LÍNEA DE TIEMPO" [ref=e6]
+      - button "▶ MINIJUEGO" [ref=e7]
+    - button "Pantalla completa" [ref=e8]: ⛶
+    - button "Mute" [ref=e9]: 🔊
+  - main [ref=e61]:
+    - generic [ref=e62]:
+      - generic [ref=e63]: RONDA 1/3
+      - generic [ref=e64]:
+        - generic [ref=e65]: 🍬×1
+        - generic [ref=e66]: 🍬×2
+        - generic [ref=e67]: 🍬×4
+      - generic [ref=e68]: 🍬 1
+    - generic [ref=e69]: "HOY: 🎯 1/1 aciertos · 🏆 0 victorias totales · 🍬 0 caramelos repartidos · 🔥 mejor racha 1/3"
+    - generic [ref=e353]:
+      - generic [ref=e354]: ¡ACERTASTE!
+      - generic [ref=e355]: KSA 2 - 1 TUN
+      - generic [ref=e356]: Ganó Arabia Saudita
+      - generic [ref=e357]: "Tu predicción: Arabia Saudita ✔ ¡ACERTASTE!"
+      - generic [ref=e358]: "🍬 Bote actual: 1 caramelo — si sigues, doblas… o pierdes todo"
+      - generic [ref=e359]:
+        - button "📊 LA MATEMÁTICA DEL DUELO" [ref=e360]
+        - button "📸 GUARDAR MI CROMO" [ref=e361]
+      - generic [ref=e362]:
+        - button "💰 RETIRARSE CON 1 🍬" [ref=e363]:
+          - text: 💰
+          - text: RETIRARSE
+          - text: CON 1 🍬
+        - button "SIGUIENTE PELEA ▶ (RONDA 2/3)" [ref=e364]
+  - contentinfo [ref=e58]:
+    - generic [ref=e59]: Proyecto educativo · Motor GLM + Poisson · Peleadores, banderas y SFX 100% originales generados por código
+    - generic [ref=e60]: "🎵 Música de combate: temas de Street Fighter® en versión 8-bit — © CAPCOM Co., Ltd. Uso exclusivamente educativo y sin fines de lucro; todos los derechos de las melodías pertenecen a sus titulares."

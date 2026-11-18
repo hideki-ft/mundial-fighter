@@ -1,0 +1,24 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]: ⚽ MUNDIALFIGHTER
+    - generic [ref=e4]:
+      - button "INICIO" [ref=e5] [cursor=pointer]
+      - button "LÍNEA DE TIEMPO" [ref=e6] [cursor=pointer]
+      - button "▶ MINIJUEGO" [ref=e7] [cursor=pointer]
+    - button "Mute" [ref=e8] [cursor=pointer]: 🔊
+  - main [ref=e58]:
+    - generic [ref=e59]:
+      - generic [ref=e60]: RONDA 1/3
+      - generic [ref=e61]:
+        - generic [ref=e62]: 🍬×1
+        - generic [ref=e63]: 🍬×2
+        - generic [ref=e64]: 🍬×4
+      - generic [ref=e65]: 🍬 1
+    - generic [ref=e248]:
+      - generic [ref=e249]: ¡ACERTASTE!
+      - generic [ref=e250]: TUR 1 - 1 POR (3-4 pen.)
+      - generic [ref=e251]: Ganó Portugal · hubo prórroga y se definió por penales
+      - generic [ref=e252]: "Tu predicción: Portugal ✔ ¡ACERTASTE!"
+      - generic [ref=e253]: "🍬 Bote actual: 1 caramelo — si sigues, doblas… o pierdes todo"
+      - button "SIGUIENTE PELEA ▶ (RONDA 2/3)" [ref=e254] [cursor=pointer]
+  - contentinfo [ref=e57]: Proyecto educativo · Motor GLM + Poisson · Assets y audio 100% originales generados por código

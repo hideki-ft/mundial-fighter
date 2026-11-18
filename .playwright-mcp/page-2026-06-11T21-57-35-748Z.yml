@@ -1,0 +1,68 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]: ⚽ MUNDIALFIGHTER
+    - generic [ref=e4]:
+      - button "INICIO" [ref=e5]
+      - button "LÍNEA DE TIEMPO" [ref=e6]
+      - button "▶ MINIJUEGO" [ref=e7]
+    - button "Mute" [ref=e8]: 🔊
+  - main [ref=e9]:
+    - generic [ref=e10]:
+      - generic [ref=e11]: ★ COPA MUNDIAL 2026 ★ 48 SELECCIONES ★ MOTOR GLM ★ POISSON ★
+      - heading "MUNDIAL FIGHTER" [level=1] [ref=e12]:
+        - text: MUNDIAL
+        - text: FIGHTER
+      - paragraph [ref=e13]:
+        - text: Un simulador didáctico del Mundial 2026 que convierte la
+        - strong [ref=e14]: probabilidad y la estadística
+        - text: en una pelea arcade.
+      - button "▶ INSERT COIN — JUGAR" [ref=e15]
+      - generic [ref=e16]:
+        - generic "Escocia" [ref=e17]
+        - generic "Qatar" [ref=e18]
+        - generic "Croacia" [ref=e19]
+        - generic "Uruguay" [ref=e20]
+        - generic "Brasil" [ref=e21]
+        - generic "Australia" [ref=e22]
+        - generic "México" [ref=e23]
+        - generic "Túnez" [ref=e24]
+        - generic "Suecia" [ref=e25]
+        - generic "Sudáfrica" [ref=e26]
+        - generic "Panamá" [ref=e27]
+        - generic "Austria" [ref=e28]
+        - generic "España" [ref=e29]
+        - generic "Arabia Saudita" [ref=e30]
+    - generic [ref=e31]:
+      - heading "¿POR QUÉ IMPORTA?" [level=2] [ref=e32]
+      - generic [ref=e33]:
+        - generic [ref=e34]:
+          - generic [ref=e35]: 🎓
+          - heading "AULAS" [level=3] [ref=e36]
+          - paragraph [ref=e37]:
+            - text: Enseña distribución de
+            - strong [ref=e38]: Poisson
+            - text: ", modelos"
+            - strong [ref=e39]: GLM
+            - text: "y pensamiento probabilístico con un tema que todos conocen: el fútbol. Cada pelea es un experimento estadístico en vivo."
+        - generic [ref=e40]:
+          - generic [ref=e41]: 📺
+          - heading "MEDIOS DEPORTIVOS" [level=3] [ref=e42]
+          - paragraph [ref=e43]:
+            - text: "Proyección de escenarios partido a partido: λ de goles esperados, probabilidades de victoria y cuotas estilo casa de apuestas, calculadas con"
+            - strong [ref=e44]: Monte Carlo
+            - text: sobre 5 stats por selección.
+        - generic [ref=e45]:
+          - generic [ref=e46]: 🏟️
+          - heading "HINCHAS" [level=3] [ref=e47]
+          - paragraph [ref=e48]: ¿Puede tu país vencer al favorito? Simula duelos con prórroga y penales, entiende por qué el fútbol es impredecible… y aprende a leer una probabilidad antes de apostar caramelos.
+      - generic [ref=e49]:
+        - generic [ref=e50]: 48 SELECCIONES
+        - generic [ref=e51]: 5 STATS POR EQUIPO
+        - generic [ref=e52]: λ POR PARTIDO
+        - generic [ref=e53]: EFECTO MARCADOR
+        - generic [ref=e54]: PRÓRROGA Y PENALES
+        - generic [ref=e55]: 2000 SIMULACIONES POR CUOTA
+      - paragraph [ref=e56]: Las estadísticas de las selecciones son estimaciones modeladas (ranking, nivel y forma ~ene–mar 2026), no datos oficiales.
+  - contentinfo [ref=e57]:
+    - generic [ref=e58]: Proyecto educativo · Motor GLM + Poisson · Peleadores, banderas y SFX 100% originales generados por código
+    - generic [ref=e59]: "🎵 Música de combate: temas de Street Fighter® en versión 8-bit — © CAPCOM Co., Ltd. Uso exclusivamente educativo y sin fines de lucro; todos los derechos de las melodías pertenecen a sus titulares."
