@@ -6,7 +6,7 @@ hay un modelo estadístico (GLM + Poisson) que simula el partido real: 90', pró
 
 ## ▶ Jugar
 
-**https://hideki-ft.github.io/NOMBRE-DEL-REPO/**
+**https://hideki-ft.github.io/mundial-fighter/**
 
 ## Pantallas
 
