@@ -509,7 +509,8 @@ function jugar90(ctx, mod, est, i, j, vent, ovr, mkt, rng) {
     gL = (c / D) | 0; gV = c - gL * D;
   }
   if (base.kSim > 0) {
-    const dl = deltaElo(est.elo[L], est.elo[V], gL, gV, neutral, base.kSim, base.eloS, base.eloHfa);
+    // G de selecciones (MODELO §2): el Elo del Mundial es la réplica de eloratings (auditoría 2026-12-17)
+    const dl = deltaElo(est.elo[L], est.elo[V], gL, gV, neutral, base.kSim, base.eloS, base.eloHfa, true);
     est.elo[L] += dl; est.elo[V] -= dl;
   }
   return swap ? [gV, gL] : [gL, gV];

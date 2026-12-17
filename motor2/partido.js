@@ -109,15 +109,27 @@ export function eventosPartido(rng, gl, gv, el = 0, ev = 0) {
 }
 
 /**
+ * Factor G por diferencia de goles N = |x − y| (MODELO §2, tabla de Elo):
+ *     clubes:      G = sqrt(max(1, N))
+ *     selecciones: G = 1 si N ≤ 1 · 1.5 si N = 2 · (11 + N)/8 si N ≥ 3   (réplica de eloratings.net,
+ *                  la misma de pipeline/simchamp/ratings/elo_selecciones.py: factor_g)
+ */
+export function factorG(dif, selecciones = false) {
+  const N = Math.abs(dif);
+  if (!selecciones) return Math.sqrt(Math.max(1, N));
+  return N <= 1 ? 1 : N === 2 ? 1.5 : (11 + N) / 8;
+}
+
+/**
  * Cambio de Elo del local tras un partido simulado (MODELO §2, usado por la racha §7.6):
  *     E_L = 1 / (1 + 10^(−(R_L − R_V + HFA·(1−n)) / s)),  S_L ∈ {1, ½, 0} con el marcador a 90'
- *     ΔR_L = K_sim · G · (S_L − E_L),  G = sqrt(max(1, |x − y|));  el visitante recibe −ΔR_L
+ *     ΔR_L = K_sim · G · (S_L − E_L),  G = factorG(x − y);  el visitante recibe −ΔR_L
+ * `selecciones` elige el G de selecciones (Mundial); por defecto, el de clubes (UCL).
  */
-export function deltaElo(eloL, eloV, gl, gv, neutral, kSim, s = 400, hfa = 70) {
+export function deltaElo(eloL, eloV, gl, gv, neutral, kSim, s = 400, hfa = 70, selecciones = false) {
   const E = 1 / (1 + Math.pow(10, -(eloL - eloV + (neutral ? 0 : hfa)) / s));
   const S = gl > gv ? 1 : gl === gv ? 0.5 : 0;
-  const G = Math.sqrt(Math.max(1, Math.abs(gl - gv)));
-  return kSim * G * (S - E);
+  return kSim * factorG(gl - gv, selecciones) * (S - E);
 }
 
 /**
