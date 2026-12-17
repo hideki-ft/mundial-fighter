@@ -354,6 +354,94 @@
 
   </main>
 
+  <!-- ════════ MODO TORNEO — CHAMPIONS 2026-27 / MUNDIAL 2026 COMPLETOS (torneo.js) ════════ -->
+  <main id="pantalla-torneo" class="pantalla">
+    <div class="fifa-barra">
+      <div class="fifa-info">
+        <div class="fifa-titulo" id="t-titulo">🏆 MODO TORNEO</div>
+        <div class="fifa-estado" id="t-estado"></div>
+      </div>
+      <div class="fifa-acciones t-acciones">
+        <button class="btn-mate" id="t-salir">↩ SALIR</button>
+        <label class="t-semilla" title="Misma semilla = mismo torneo">SEMILLA <input id="t-semilla" type="number" min="1" step="1"></label>
+        <button class="btn-mate" id="t-nueva">🎲 NUEVA SIMULACIÓN</button>
+        <button class="btn-mate" id="t-vel">VEL ×1</button>
+        <button class="btn-mate" id="t-auto">⏯ AUTO</button>
+        <button class="btn-arcade" id="t-siguiente">▶ SIGUIENTE</button>
+      </div>
+    </div>
+
+    <div class="t-progreso" id="t-progreso"></div>
+
+    <div class="t-cuerpo" id="t-cuerpo">
+      <section class="t-principal">
+        <div class="t-pestanas">
+          <button class="t-pestana activa" id="t-pestana-tabla" data-vista="tabla">📋 TABLA</button>
+          <button class="t-pestana" data-vista="cuadro">🏆 CUADRO</button>
+        </div>
+        <div id="t-vista-tabla" class="t-vista"></div>
+        <div id="t-vista-cuadro" class="t-vista oculto">
+          <canvas id="lienzo-torneo" width="1180" height="620"></canvas>
+        </div>
+      </section>
+      <aside class="t-lateral">
+        <div class="t-caja">
+          <div class="t-caja-titulo">📈 P(CAMPEÓN) EN VIVO · TOP 10</div>
+          <div id="t-top"></div>
+          <div class="t-mc-info" id="t-mc-info"></div>
+        </div>
+        <div class="t-caja">
+          <div class="t-caja-titulo t-ronda-nav">
+            <button class="t-flecha-ronda" id="t-ronda-prev" title="Ronda anterior">◀</button>
+            <span id="t-ronda-nombre"></span>
+            <button class="t-flecha-ronda" id="t-ronda-next" title="Ronda siguiente">▶</button>
+          </div>
+          <div id="t-partidos"></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="fifa-pista">🖱 CLIC EN UN EQUIPO PARA VER SU PANEL · CLIC EN UN PARTIDO PARA VERLO MINUTO A MINUTO (O EN PELEA) ·
+      <strong>ESPACIO</strong> = SIGUIENTE RONDA · <strong>A</strong> = AUTO · CADA RONDA SE RECALCULA LA P(CAMPEÓN) CON 2000 TORNEOS</div>
+
+    <!-- PANEL: un equipo -->
+    <div id="panel-equipo" class="t-modal oculto">
+      <div class="t-modal-caja">
+        <div class="pe-cabecera">
+          <canvas id="pe-bandera" class="pixelado"></canvas>
+          <div><div class="pe-nombre" id="pe-nombre"></div><div class="pe-sub" id="pe-sub"></div></div>
+          <div class="pe-estado" id="pe-estado"></div>
+        </div>
+        <div class="pe-datos" id="pe-datos"></div>
+        <div class="pe-pc-fila"><span>P(CAMPEÓN) AHORA</span><strong id="pe-pc">—</strong></div>
+        <canvas id="pe-curva" width="520" height="120"></canvas>
+        <div class="t-caja-titulo">SUS PARTIDOS (CLIC PARA VERLO)</div>
+        <div id="pe-partidos"></div>
+        <button class="btn-arcade" id="pe-cerrar">VOLVER</button>
+      </div>
+    </div>
+
+    <!-- PANEL: el campeón -->
+    <div id="panel-campeon" class="t-modal oculto">
+      <div class="t-modal-caja pc-caja">
+        <canvas id="pc-lienzo" width="420" height="220"></canvas>
+        <div class="pc-titulo" id="pc-titulo"></div>
+        <div class="pc-sub" id="pc-sub"></div>
+        <div class="pc-columnas">
+          <div><div class="t-caja-titulo">🛣 EL CAMINO AL TÍTULO</div><ul class="pc-camino" id="pc-camino"></ul></div>
+          <div><div class="t-caja-titulo">📈 P(CAMPEÓN) RONDA A RONDA</div>
+            <canvas id="pc-curva" width="420" height="150"></canvas><div class="pc-leyenda" id="pc-leyenda"></div></div>
+        </div>
+        <div class="partido-botones">
+          <button class="btn-mate" id="pc-pelea">🥊 VER LA FINAL EN PELEA</button>
+          <button class="btn-mate" id="pc-cuadro">🏆 VER EL CUADRO</button>
+          <button class="btn-mate" id="pc-nueva">🎲 NUEVA SIMULACIÓN</button>
+          <button class="btn-arcade" id="pc-salir">↩ SALIR</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
   <!-- PANEL: un partido concreto, en vivo o su resumen (Modo FIFA y Modo Torneo) -->
   <div id="panel-partido">
     <div class="partido-caja">

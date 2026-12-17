@@ -857,7 +857,8 @@ function transicionPixel(accion) {
    ════════════════════════════════════════════════════════════════════ */
 function irAPantalla(nombre) {
   $$(".pantalla").forEach(p => p.classList.toggle("activa", p.id === `pantalla-${nombre}`));
-  $$(".nav-btn").forEach(b => b.classList.toggle("activo", b.dataset.pantalla === nombre));
+  const nav = nombre === "torneo" ? "juego" : nombre; // el Modo Torneo vive dentro del MINIJUEGO
+  $$(".nav-btn").forEach(b => b.classList.toggle("activo", b.dataset.pantalla === nav));
   window.scrollTo(0, 0);
   // si las ruletas giraron (o frenaron) mientras la pantalla estaba oculta,
   // el embudo no se pudo pintar (medidas en 0): re-aplicarlo ya visible
@@ -869,6 +870,7 @@ function irAPantalla(nombre) {
   }
   // el cuadro del modo FIFA solo se anima mientras su pantalla está a la vista
   if (nombre === "fifa") arrancarBucleFifa(); else detenerBucleFifa();
+  if (typeof alCambiarPantallaTorneo === "function") alCambiarPantallaTorneo(nombre);
 }
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1061,7 +1063,8 @@ function iniciarDemo() {
   const fifaOcupado = Fifa.activo && (Fifa.anim || Fifa.panel);
   // ni el Modo Torneo mientras juega (AUTO, ronda animándose, panel abierto o pelea de exhibición)
   const torneoOcupado = typeof torneoOcupadoParaDemo === "function" && torneoOcupadoParaDemo();
-  if (accionEnCurso || panelAbierto || fifaOcupado || torneoOcupado || Juego.exhibicion) {
+  const exhibicionEnCurso = Juego.exhibicion && Juego.fase === "combate" && Combate.activo;
+  if (accionEnCurso || panelAbierto || fifaOcupado || torneoOcupado || exhibicionEnCurso) {
     programarDemo();
     return;
   }
@@ -1203,6 +1206,8 @@ function girarRuleta(ventanaEl, lado, idxObjetivo, duracion, alTerminar) {
 }
 
 function iniciarRuletas() {
+  Juego.exhibicion = null; // una pelea de exhibición del Modo Torneo nunca sigue en la escalera
+  $("#fase-resultado").classList.remove("exhibicion");
   setFase("ruletas");
   actualizarHUD();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1360,6 +1365,8 @@ function resumenReal(comp) {
 }
 
 function mostrarSelector(paso = "comp") {
+  Juego.exhibicion = null;
+  $("#fase-resultado").classList.remove("exhibicion");
   setFase("selector");
   $("#selector-paso-comp").classList.toggle("oculto", paso !== "comp");
   $("#selector-paso-modo").classList.toggle("oculto", paso !== "modo");
@@ -1370,6 +1377,8 @@ function mostrarSelector(paso = "comp") {
     $("#sel-detalle-torneo").innerHTML = `${real.texto}<br>DESDE CERO: ${c === "champions"
       ? "las 8 jornadas, el playoff y las eliminatorias, todo simulado" : "los 104 partidos simulados"}`;
     $("#sel-detalle-apuesta").textContent = `Las ruletas eligen 2 de los ${C.equipos.toLowerCase()}: predice, pelea y dobla tus caramelos (1 → 2 → 4)`;
+    // mientras se elige el modo, el Web Worker del Modo Torneo ya va calentando (torneo.js)
+    if (typeof precalentarMontecarlo === "function") precalentarMontecarlo(c);
   }
   requestAnimationFrame(() => {
     const destino = paso === "comp" ? $(`.carta-modo[data-comp="${Juego.competicion}"]`) : $('.carta-modo[data-modo="apuesta"]');
@@ -1502,17 +1511,20 @@ function construirGuion(res) {
     { t: "vs", dur: 2700 },                                  // pantalla VS ceremonial
     { t: "intro", dur: Juego.esLeyenda ? 2400 : 1500 },      // entrada + ¡PELEA!
   ];
-  const ganadorLado = res.ganadorIdx;
+  const ganadorLado = res.ganadorIdx; // null = empate (solo en "ver en pelea" del Modo Torneo)
+  const empate = ganadorLado == null;
   const evReg = res.eventos.filter(e => e.minuto <= 90);
   const evPro = res.eventos.filter(e => e.minuto > 90);
 
   // daño por golpe para que el perdedor llegue justo a RESERVA_KO
-  const golesGanador = res.eventos.filter(e => (e.lado === "home" ? 0 : 1) === ganadorLado).length;
+  const golesGanador = empate ? 0 : res.eventos.filter(e => (e.lado === "home" ? 0 : 1) === ganadorLado).length;
   const golesPerdedor = res.eventos.length - golesGanador;
   const dif = Math.max(0, golesGanador - golesPerdedor);
   const hpFinalGanador = clamp(30 + dif * 12, 30, 78);
-  const dmgAlPerdedor = (100 - RESERVA_KO) / Math.max(1, golesGanador);
-  const dmgAlGanador = (100 - hpFinalGanador) / Math.max(1, golesPerdedor);
+  // en un empate los dos terminan de pie, con la misma vida (40)
+  const dmgEmpate = 60 / Math.max(1, Math.max(res.golesA, res.golesB));
+  const dmgAlPerdedor = empate ? dmgEmpate : (100 - RESERVA_KO) / Math.max(1, golesGanador);
+  const dmgAlGanador = empate ? dmgEmpate : (100 - hpFinalGanador) / Math.max(1, golesPerdedor);
 
   let cursor = 0;
   const meterEventos = (evs, tope) => {
@@ -1535,6 +1547,11 @@ function construirGuion(res) {
     const [p1, p2] = res.marcadorPenales;
     const n = Math.max(p1, p2);
     pasos.push({ t: "penales", p1, p2, n, dur: n * 2 * 430 + 1700 });
+  }
+  if (empate) {
+    pasos.push({ t: "empate", dur: 2600 });
+    pasos.push({ t: "fin", dur: 600 });
+    return pasos;
   }
   pasos.push({ t: "finisher", lado: ganadorLado, dur: 2700 });
   pasos.push({ t: "ko", lado: 1 - ganadorLado, dur: 2600 });
@@ -1571,7 +1588,9 @@ function iniciarCombate() {
   window.scrollTo({ top: Math.max(0, yLienzo), behavior: "smooth" });
   const { equipoA: a, equipoB: b } = Juego;
   Combate.modoInca = Juego.esLeyenda;
-  if (Juego.esLeyenda) {
+  if (Juego.exhibicion) {
+    // "ver en pelea": el resultado ya lo decidió el Modo Torneo (Juego.resultado)
+  } else if (Juego.esLeyenda) {
     Juego.resultado = resultadoLeyenda(a, b, Juego.ladoLeyenda); // guion del easter egg
   } else {
     Juego.resultado = dueloMotor2(a, b); // Motor2 decide al ganador REAL
@@ -1967,6 +1986,11 @@ function actualizarCombate(dt, ahora) {
       }
       break;
     }
+    case "empate": {
+      A.frame = "idle"; B.frame = "idle"; A.x = A.baseX; B.x = B.baseX;
+      if (!paso._sfx) { paso._sfx = true; Sonido.detenerMusica(); Sonido.sfx.campana(); Sonido.sfx.publico(); }
+      break;
+    }
     case "fin": {
       if (!paso._fin) { paso._fin = true; setTimeout(finalDelCombate, 500); }
       break;
@@ -2157,7 +2181,9 @@ function dibujarCombate(ahora) {
     if (paso.t === "intro") dibujarIntro(ctx, Combate.t);
     if (paso.t === "overlay") dibujarTextoGigante(ctx, paso.texto, paso.sub, "#ffd400");
     if (paso.t === "penales") dibujarPenales(ctx, paso);
-    if (paso.t === "ko" || paso.t === "fin") dibujarKO(ctx, paso);
+    const hayEmpate = Juego.resultado && Juego.resultado.ganadorIdx == null;
+    if (paso.t === "empate" || (paso.t === "fin" && hayEmpate)) dibujarTextoGigante(ctx, "¡EMPATE!", `${Juego.resultado.marcador} · nadie cae`, "#21e6c1");
+    else if (paso.t === "ko" || paso.t === "fin") dibujarKO(ctx, paso);
   }
 
   // flash blanco
@@ -2570,6 +2596,7 @@ function iniciarCelebracion(alTerminar) {
    RESULTADO + escalera de caramelos (1 → 2 → 4, perder = 0)
    ════════════════════════════════════════════════════════════════════ */
 function finalDelCombate() {
+  if (Juego.exhibicion) { finalExhibicion(); return; }
   Combate.activo = false;
   const res = Juego.resultado;
   const acerto = Juego.prediccion === res.ganadorIdx;
@@ -2653,6 +2680,61 @@ function finalDelCombate() {
 
   // en modo demo, el resultado se lee solo unos segundos y sigue la función
   if (Juego.demo) tareaDemo(() => $("#btn-continuar").click(), 4500);
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   VER EN PELEA — un partido del Modo Torneo como combate pixel art
+   (sin predicción ni caramelos; no cuenta en el marcador del día)
+   ════════════════════════════════════════════════════════════════════ */
+// Partido del torneo (formato de instancia.siguiente()) → formato de simularDuelo (v1).
+function resultadoDePartido(p, A, B) {
+  const golesA = p.gl + (p.prorroga ? p.prorroga[0] : 0), golesB = p.gv + (p.prorroga ? p.prorroga[1] : 0);
+  let ganadorIdx = null; // empate: posible en liga, grupos o en una ida
+  if (p.penales) ganadorIdx = p.penales[0] > p.penales[1] ? 0 : 1;
+  else if (golesA !== golesB) ganadorIdx = golesA > golesB ? 0 : 1;
+  return {
+    seed: null, teamA: A, teamB: B, golesA, golesB,
+    ganador: ganadorIdx === null ? null : ganadorIdx === 0 ? A : B,
+    perdedor: ganadorIdx === null ? null : ganadorIdx === 0 ? B : A, ganadorIdx,
+    huboProrroga: !!p.prorroga, huboPenales: !!p.penales, marcadorPenales: p.penales || null,
+    eventos: p.eventos || [], marcador: `${golesA} - ${golesB}`,
+  };
+}
+
+// info = { titulo: texto bajo el marcador, volver: función que regresa al torneo }
+function verEnPelea(res, info) {
+  Juego.exhibicion = info;
+  Juego.equipoA = res.teamA; Juego.equipoB = res.teamB;
+  Juego.prediccion = null; Juego.esLeyenda = false; Juego.apuestaExacta = [null, null];
+  Juego.resultado = res;
+  $("#fase-resultado").classList.add("exhibicion");
+  irAPantalla("juego");
+  iniciarCombate();
+}
+
+function finalExhibicion() {
+  Combate.activo = false;
+  const res = Juego.resultado, ex = Juego.exhibicion;
+  const titulo = $("#res-titulo");
+  titulo.textContent = res.ganadorIdx == null ? "¡EMPATE!" : `¡GANA ${res.ganador.nombre.toUpperCase()}!`;
+  titulo.className = "res-titulo gana";
+  $("#res-marcador").textContent = `${res.teamA.code} ${res.golesA} - ${res.golesB} ${res.teamB.code}` +
+    (res.huboPenales ? ` (${res.marcadorPenales[0]}-${res.marcadorPenales[1]} pen.)` : "");
+  $("#res-detalle").textContent = ex.titulo || "";
+  $("#res-prediccion").textContent = "🥊 Pelea de exhibición: el resultado ya lo había decidido el torneo";
+  $("#res-prediccion").className = "res-prediccion";
+  $("#res-caramelos").textContent = "";
+  $("#btn-retirarse").classList.add("oculto");
+  const boton = $("#btn-continuar");
+  boton.textContent = "↩ VOLVER AL TORNEO";
+  boton.onclick = () => transicionPixel(() => {
+    Juego.exhibicion = null;
+    $("#fase-resultado").classList.remove("exhibicion");
+    setFase("start");
+    ex.volver();
+  });
+  Sonido.sfx.jingleVictoria();
+  setFase("resultado");
 }
 
 function reiniciarJuego() {
@@ -3643,6 +3725,8 @@ function abrirPartidoFifa(p) {
   $("#partido-eventos").innerHTML = "";
   $("#partido-pie").innerHTML = "";
   $("#partido-reloj").textContent = "0'";
+  $("#partido-pelea").classList.add("oculto"); // "ver en pelea" es del Modo Torneo
+  $("#partido-cerrar").textContent = "VOLVER AL CUADRO";
   $("#panel-partido").classList.add("activa");
 
   if (yaJugado) mostrarResumenPartido(p, false);
@@ -3707,13 +3791,17 @@ function mostrarResumenPartido(p, conSonido) {
   const notas = [];
   if (res.huboProrroga) notas.push("se fue a prórroga");
   if (res.huboPenales) notas.push(`penales ${res.marcadorPenales[0]}-${res.marcadorPenales[1]}`);
+  // el Modo Torneo trae su propia nota (p.notaPasa) y admite empates (liga, grupos, ida)
+  const pasa = p.notaPasa !== undefined ? p.notaPasa
+    : `✔ ${p.r === 4 ? "¡SE CORONA CAMPEÓN DEL MUNDO!" : "AVANZA A " + RONDAS_FIFA[p.r + 1].nombre}`;
   $("#partido-pie").innerHTML =
-    `<strong>${res.ganador.nombre.toUpperCase()}</strong> gana ${res.marcador}` +
-    (notas.length ? ` · ${notas.join(" · ")}` : "") + "<br>" +
-    `<span class="pt-pasa">✔ ${p.r === 4 ? "¡SE CORONA CAMPEÓN DEL MUNDO!" : "AVANZA A " + RONDAS_FIFA[p.r + 1].nombre}</span>`;
+    (res.ganadorIdx == null ? `<strong>EMPATE</strong> ${res.marcador}`
+      : `<strong>${res.ganador.nombre.toUpperCase()}</strong> gana ${res.marcador}`) +
+    (notas.length ? ` · ${notas.join(" · ")}` : "") +
+    (pasa ? `<br><span class="pt-pasa">${pasa}</span>` : "");
 
   if (conSonido) { Sonido.sfx.silbato(); Sonido.sfx.caramelo(); }
-  actualizarBarraFifa();
+  if (!p.torneo) actualizarBarraFifa();
 }
 
 function cerrarPanelPartido() {
@@ -3844,6 +3932,7 @@ async function init() {
       else if ((e.code === "Space" || e.code === "Enter") && !panelPartido) { e.preventDefault(); $("#fifa-siguiente").click(); }
       return;
     }
+    if ($("#pantalla-torneo").classList.contains("activa")) { manejarTeclaTorneo(e); return; }
     const enJuego = $("#pantalla-juego").classList.contains("activa");
     if (!enJuego) return;
     if (Juego.fase === "selector") { manejarTeclaSelector(e); return; }
