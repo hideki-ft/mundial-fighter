@@ -58,6 +58,7 @@ export const PARAMS_DEFECTO = Object.freeze({
   golesMax: 15,         // goles adicionales por lado que sigue la DP
   golesPorPaso: 5,      // K del núcleo de Poisson por paso (la cola se pliega)
   paso: 1,              // minutos por paso de la DP
+  usarXg: true,         // §6.3: corregir λ con el xG (false → λ_0 fijo, como "sin xG")
 });
 
 const PERIODOS = new Set(['1T', 'DES', '2T', 'FIN']);
@@ -146,8 +147,9 @@ export function predecir(estado, lambda0, params = {}) {
   const rL = estado.rojasL ?? 0, rV = estado.rojasV ?? 0;
   const { tau, tEff } = tiempos(estado, p);
   const H0 = perfilH(tau, tEff, p.gammaW);
-  const lamL = lambdaPosterior(lambda0[0], estado.xgL, H0, p.beta0);
-  const lamV = lambdaPosterior(lambda0[1], estado.xgV, H0, p.beta0);
+  const conXg = p.usarXg !== false;
+  const lamL = conXg ? lambdaPosterior(lambda0[0], estado.xgL, H0, p.beta0) : lambda0[0];
+  const lamV = conXg ? lambdaPosterior(lambda0[1], estado.xgV, H0, p.beta0) : lambda0[1];
 
   const G = p.golesMax, K = p.golesPorPaso, n = G + 1;
   const mRojL = multiplicadorRojas(rL, rV, p), mRojV = multiplicadorRojas(rV, rL, p);

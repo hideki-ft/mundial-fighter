@@ -1,6 +1,6 @@
 {
  "version": "2.0.0",
- "fecha_corte": "2026-12-16",
+ "fecha_corte": "2026-12-17",
  "parametros": {
   "s": 400.0,
   "k_liga": 20.0,
@@ -187,6 +187,11 @@
    "liga": "SWE",
    "elo": 1609.5
   },
+  "aek-athen": {
+   "nombre": "AEK Athen",
+   "liga": "GRE",
+   "elo": 1603.0
+  },
   "ajax": {
    "nombre": "AFC Ajax",
    "liga": "NED",
@@ -206,11 +211,6 @@
    "nombre": "Villarreal CF",
    "liga": "ESP",
    "elo": 1593.8
-  },
-  "aek-athen": {
-   "nombre": "AEK Athen",
-   "liga": "GRE",
-   "elo": 1592.9
   },
   "leeds": {
    "nombre": "Leeds",
@@ -1352,11 +1352,6 @@
    "liga": "POL",
    "elo": 1369.6
   },
-  "atromitos": {
-   "nombre": "Atromitos",
-   "liga": "GRE",
-   "elo": 1368.3
-  },
   "moreirense": {
    "nombre": "Moreirense",
    "liga": "POR",
@@ -1421,6 +1416,11 @@
    "nombre": "UTA Arad",
    "liga": "ROU",
    "elo": 1359.3
+  },
+  "atromitos": {
+   "nombre": "Atromitos",
+   "liga": "GRE",
+   "elo": 1358.2
   },
   "corum": {
    "nombre": "Corum",
