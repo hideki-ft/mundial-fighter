@@ -881,6 +881,7 @@ function actualizarTablaCampeones(nuevoIdx = -1) {
   const chip = $("#record-inicio");
   chip.classList.toggle("oculto", !lider);
   if (lider) chip.textContent = `👑 RÉCORD DEL DÍA: ${lider.iniciales} — ${lider.caramelos} 🍬`;
+  actualizarRecordInicio();
   $("#banner-demo").textContent = lider
     ? `🕹 MODO DEMO — 👑 RÉCORD: ${lider.iniciales} ${lider.caramelos} 🍬 — ¡TOCA Y SUPÉRALO!`
     : "🕹 MODO DEMO — ¡TOCA LA PANTALLA PARA JUGAR!";
@@ -943,7 +944,15 @@ function manejarTeclaIniciales(e) {
   renderIniciales();
 }
 
+// RÉCORD DEL DÍA en la pantalla de inicio del juego (diseño 1 · Inicio)
+function actualizarRecordInicio() {
+  const lider = Dia.campeones[0];
+  $("#record-iniciales").textContent = lider ? lider.iniciales : "---";
+  $("#record-racha").textContent = `RACHA ${lider ? lider.racha : Dia.mejorRacha}/3`;
+}
+
 function actualizarMarcadorDia() {
+  actualizarRecordInicio();
   $("#marcador-dia").textContent =
     `HOY: 🎯 ${Dia.aciertos}/${Dia.predicciones} aciertos · 🏆 ${Dia.victoriasTotales} ` +
     `victoria${Dia.victoriasTotales === 1 ? "" : "s"} totales · 🍬 ${Dia.caramelos} caramelos repartidos · ` +
@@ -972,7 +981,7 @@ function iniciarDemo() {
   // jamás interrumpir acción en curso (ruletas girando, combate) ni un panel
   // abierto: re-armar el reloj y esperar. Solo se entra desde pantallas
   // "quietas": inicio, timeline, start, predicción abandonada o resultado.
-  const panelAbierto = ["#panel-matematica", "#panel-cromo", "#panel-perfiles", "#panel-iniciales"]
+  const panelAbierto = ["#panel-matematica", "#panel-cromo", "#panel-perfiles", "#panel-iniciales", "#panel-top", "#modal-datos"]
     .some(s => { const el = $(s); return el && el.classList.contains("activa"); });
   const accionEnCurso = !Juego.demo &&
     ((Juego.fase === "combate" && Combate.activo) || (Juego.fase === "ruletas" && Ruletas.girando));
@@ -1011,6 +1020,7 @@ function salirDemo() {
 
 function setFase(nombre) {
   Juego.fase = nombre;
+  $("#escenario").dataset.fase = nombre;
   ["start", "ruletas", "combate", "resultado"].forEach(f => {
     const el = $(`#fase-${f}`);
     if (el) el.classList.toggle("activa", f === nombre || (nombre === "prediccion" && f === "ruletas") ||
@@ -3664,40 +3674,24 @@ async function leerArchivo(url) {
   return r;
 }
 
-// Confederación (liga de params_mundial) → clave de ARENAS
+// Confederación (datos/mundial2026.json) → clave de ARENAS
 const CONF_ARENA = { UEFA: "UEFA", CONMEBOL: "CONMEBOL", CONCACAF: "Concacaf", CAF: "CAF", AFC: "AFC", OFC: "OFC" };
 
-// 36 clubes de params_ucl.json: código de 3 letras y colores propios (sin escudos).
-// gfEsperados/gcEsperados = goles a favor/en contra esperados contra un rival promedio (panel
-// de Motor2 en el estado inicial, sin sorteo de incertidumbre); elo = Elo de los params.
-// (No se llaman ataque/defensa: Motor2 leería un objeto con esos campos como parámetros explícitos.)
-function construirClubes(p, calendario) {
-  const panel = Motor2.torneoUCL.crear(p, calendario, { desde: "cero", semilla: 1, incertidumbre: false }).estado().equipos;
-  return Object.entries(p.equipos).map(([id, e]) => ({
-    id, tipo: "club", nombre: e.nombre, code: e.codigo, pais: e.pais, confederacion: "UEFA", grupo: null,
-    colorPrimario: e.colores?.[0] ?? "#cccccc", colorSecundario: e.colores?.[1] ?? "#333333",
-    elo: e.elo, gfEsperados: panel[id].ataque, gcEsperados: panel[id].defensa,
+// Equipos del juego desde datos/ucl2026.json (36 clubes) o datos/mundial2026.json (48 selecciones),
+// generados con herramientas/generar_datos.mjs desde los params de Motor2.
+// gfEsperados/gcEsperados = λ de goles a favor/en contra contra un rival promedio (campos "ataque" y
+// "defensa" del JSON; aquí no se llaman así porque Motor2 leería un objeto con esos campos como
+// parámetros explícitos). forma = últimos 5 resultados a 90' (V/E/D).
+function construirEquipos(d, tipo) {
+  return d.equipos.map((e) => ({
+    id: e.id, tipo, nombre: e.nombre, corto: e.corto, code: e.codigo, pais: e.pais ?? null,
+    confederacion: tipo === "club" ? "UEFA" : (CONF_ARENA[e.confederacion] ?? "UEFA"),
+    grupo: e.grupo ?? null, bombo: e.bombo ?? null, anfitrion: !!e.anfitrion,
+    colorPrimario: e.colores[0], colorSecundario: e.colores[1],
+    elo: e.elo, gfEsperados: e.ataque, gcEsperados: e.defensa, forma: e.forma ?? "",
   }));
 }
-
-// 48 selecciones de params_mundial.json; los colores de uniforme y la bandera salen de
-// selecciones_mundial2026.json (mismo código FIFA); el grupo, de params.torneo.
-function construirSelecciones(p, json) {
-  const v1 = new Map(json.map(s => [s.code, s]));
-  const grupoDe = {};
-  for (const [g, ids] of Object.entries(p.torneo?.grupos ?? {})) for (const id of ids) grupoDe[id] = g;
-  const panel = Motor2.torneoMundial.crear(p, null, { desde: "cero", semilla: 1, incertidumbre: false }).estado().equipos;
-  return Object.entries(p.equipos).map(([id, e]) => {
-    const s = v1.get(e.codigo) || {};
-    return {
-      id, tipo: "seleccion", nombre: e.nombre, code: e.codigo,
-      confederacion: CONF_ARENA[e.liga] || s.confederacion || "UEFA", grupo: grupoDe[id] ?? s.grupo ?? null,
-      colorPrimario: e.colores?.[0] ?? s.colorPrimario ?? "#cccccc",
-      colorSecundario: e.colores?.[1] ?? s.colorSecundario ?? "#333333",
-      elo: e.elo, gfEsperados: panel[id].ataque, gcEsperados: panel[id].defensa,
-    };
-  });
-}
+let DATOS = { champions: null, mundial: null };
 
 async function init() {
   // Motor2 (ES module) desde la copia fijada motor2/ (import dinámico: app.js sigue siendo un script clásico)
@@ -3705,12 +3699,14 @@ async function init() {
   const respuesta = await leerArchivo("selecciones_mundial2026.json");
   SERVIDOR_GUARDA = respuesta.headers.has("x-servidor-feria");
   const data = await respuesta.json();
-  const [pUcl, calUcl, pMundial] = await Promise.all(
-    ["motor2/datos/params_ucl.json", "motor2/datos/calendario_ucl.json", "motor2/datos/params_mundial.json"]
+  const [pUcl, calUcl, pMundial, dUcl, dMundial] = await Promise.all(
+    ["motor2/datos/params_ucl.json", "motor2/datos/calendario_ucl.json", "motor2/datos/params_mundial.json",
+     "datos/ucl2026.json", "datos/mundial2026.json"]
       .map(u => leerArchivo(u).then(r => r.json())));
   PARAMS.champions = pUcl; PARAMS.mundial = pMundial; CALENDARIO_UCL = calUcl;
-  EQUIPOS.champions = construirClubes(pUcl, calUcl);
-  EQUIPOS.mundial = construirSelecciones(pMundial, data.selecciones);
+  DATOS = { champions: dUcl, mundial: dMundial };
+  EQUIPOS.champions = construirEquipos(dUcl, "club");
+  EQUIPOS.mundial = construirEquipos(dMundial, "seleccion");
   EXTRAS = (data.extras || []).map(e => ({ ...e, tipo: "seleccion" }));
   elegirCompeticion("mundial");
 
@@ -3767,8 +3763,7 @@ async function init() {
     const enJuego = $("#pantalla-juego").classList.contains("activa");
     if (!enJuego) return;
     if (e.code === "Space" || e.code === "Enter") {
-      if ($("#fase-start").classList.contains("activa")) { e.preventDefault(); $("#btn-start").click(); }
-      else if ($("#fase-resultado").classList.contains("activa")) { e.preventDefault(); $("#btn-continuar").click(); }
+      if ($("#fase-resultado").classList.contains("activa")) { e.preventDefault(); $("#btn-continuar").click(); }
     } else if (e.code === "ArrowLeft" && Juego.fase === "prediccion") {
       e.preventDefault(); Sonido.asegurar(); elegirPrediccion(0);
     } else if (e.code === "ArrowRight" && Juego.fase === "prediccion") {
@@ -3789,11 +3784,6 @@ async function init() {
     }
   });
 
-  // minijuego
-  $("#btn-start").addEventListener("click", () => {
-    Sonido.asegurar(); Sonido.sfx.seleccion();
-    transicionPixel(() => { reiniciarJuego(); iniciarRuletas(); });
-  });
   $("#carta-a").addEventListener("click", () => elegirPrediccion(0));
   $("#carta-b").addEventListener("click", () => elegirPrediccion(1));
   $("#ruleta-a").addEventListener("click", () => elegirPrediccion(0));
@@ -3893,6 +3883,7 @@ async function init() {
 
   actualizarMarcadorDia();
   actualizarHUD();
+  iniciarArcade(); // arcade.js: escenario, INICIO, selección
   window.__mfListo = true; // señal para las pruebas automáticas (pruebas/probar_mf.mjs)
 }
 
