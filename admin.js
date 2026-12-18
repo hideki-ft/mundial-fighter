@@ -77,6 +77,8 @@ function irPagina(p) {
   Admin.pagina = p;
   Admin.alcanzada = Math.max(Admin.alcanzada, PAGINA_TAB[p]);
   actualizarTabs();
+  cerrarPanelEquipo();
+  $("#adm-titulo").classList.remove("s");
   $("#adm-cuerpo").innerHTML = "";
   $("#adm-acciones").innerHTML = "";
   $("#adm-pista").textContent = "";
@@ -396,9 +398,311 @@ function revelarTodo() {
 /* ════════════════════════════════════════════════════════════════════
    TORNEO (Motor2): se crea al salir del sorteo
    ════════════════════════════════════════════════════════════════════ */
-function empezarTorneoAdmin() {
+// Fórmula de Elo del motor (MODELO §2), solo para el panel del equipo.
+let _deltaElo = null;
+import("./motor2/partido.js").then((m) => { _deltaElo = m.deltaElo; }).catch(() => {});
+
+const paramsAdmin = () => PARAMS[Admin.comp];
+const eqPorId = (id) => equiposAdmin().find((e) => e.id === id);
+
+// Una realización del torneo con el sorteo del admin. desde 'cero': el sorteo es propio, así que
+// no hay resultados reales que respetar; incertidumbre false: se juega con θ̂ (los params publicados).
+function crearTorneoAdmin() {
+  const D = datosAdmin(), semilla = (Math.random() * 4294967296) >>> 0;
+  const op = { desde: "cero", semilla, incertidumbre: false };
+  if (Admin.comp === "mundial") {
+    const grupos = {};
+    LETRAS_G.split("").forEach((l, g) => { grupos[l] = Admin.grupos[g].map((i) => D[i].id); });
+    return Motor2.torneoMundial.crear(PARAMS.mundial,
+      { formato: 48, grupos, anfitriones: ["mex", "usa", "can"], partidos: [] }, op);
+  }
+  const porId = new Map(CALENDARIO_UCL.equipos.map((e) => [e.id, e]));
+  const cal = {
+    esquema: CALENDARIO_UCL.esquema, competicion: CALENDARIO_UCL.competicion, temporada: CALENDARIO_UCL.temporada,
+    equipos: D.map((e) => porId.get(e.id)),
+    partidos: Admin.partidosLiga.map(([l, v], k) => ({
+      id: `J${Admin.jornadas[k]}-${D[l].id}-${D[v].id}`, fase: "liga", jornada: Admin.jornadas[k], pierna: 0,
+      fecha: null, local: D[l].id, visita: D[v].id, neutral: false, estado: "pendiente", gl: null, gv: null,
+    })),
+  };
+  return Motor2.torneoUCL.crear(PARAMS.champions, cal, op);
+}
+
+function empezarTorneoAdmin(quedarse = false) {
+  Admin.inst = crearTorneoAdmin();
+  Admin.registro = [];
+  const elo = Admin.inst.estado().elo;
+  Admin.eloVista = { ...elo };
+  Admin.historialElo = Object.fromEntries(Object.entries(elo).map(([id, e]) => [id, [{ ronda: "inicio", elo: e }]]));
+  Admin.alcanzada = Math.min(Admin.alcanzada, PAGINA_TAB.grupos);
   Sonido.sfx.seleccion();
-  irPagina("grupos");
+  if (quedarse) { actualizarTabs(); PAGINAS.grupos(); } else irPagina("grupos");
+}
+
+// Juega la ronda siguiente de Motor2 y la anota: probabilidad previa y goles esperados (λ) de cada
+// partido con el Elo de antes de la ronda, y el Elo "de vista" del panel del equipo.
+function jugarRondaAdmin() {
+  const inst = Admin.inst, P = paramsAdmin();
+  const eloAntes = inst.estado().elo;
+  const r = inst.siguiente();
+  if (!r) return null;
+  const ep = P.elo_params || { s: 400, k: 25, hfa: 70 }, E = Admin.eloVista, jugaron = new Set();
+  for (const p of r.partidos) {
+    const pr = Motor2.probPartido(p.local, p.visita, { neutral: p.neutral, params: P, elo: eloAntes });
+    Admin.registro.push({
+      ronda: r.ronda, fase: p.fase, jornada: p.jornada ?? null, grupo: p.grupo ?? null, pierna: p.pierna,
+      local: p.local, visita: p.visita, neutral: p.neutral, gl: p.gl, gv: p.gv,
+      prorroga: p.prorroga, penales: p.penales, eventos: p.eventos,
+      lambdas: pr.lambdas, prob: [pr.pL, pr.pE, pr.pV],
+    });
+    // Racha (MODELO §7.6): el motor usa K_sim = 0 (validado). Este Elo usa la K estándar y solo se muestra.
+    if (_deltaElo) {
+      const d = _deltaElo(E[p.local], E[p.visita], p.gl, p.gv, p.neutral, ep.k, ep.s, ep.hfa, Admin.comp === "mundial");
+      E[p.local] += d; E[p.visita] -= d;
+    }
+    jugaron.add(p.local); jugaron.add(p.visita);
+  }
+  for (const id of jugaron) Admin.historialElo[id].push({ ronda: r.ronda, elo: E[id] });
+  return r;
+}
+
+const rondaEsDeGrupos = (r) => !!r && (r.startsWith("grupos_") || r.startsWith("jornada_"));
+const gruposTerminados = () => Admin.inst && !rondaEsDeGrupos(Admin.inst.rondaActual);
+
+/* ── leyenda de la barra ── */
+function leyenda(items) {
+  $("#adm-pista").innerHTML = `<span class="adm-leyenda">${items.map(([c, t]) =>
+    `<span><i style="background:${c}"></i><span class="s gris">${t}</span></span>`).join("")}</span>`;
+}
+
+function accionesGrupos() {
+  if (Admin.corre) { acciones([]); return; }
+  if (!gruposTerminados()) { acciones([{ txt: "SIMULAR JORNADA", fn: simularJornadaAdmin }]); return; }
+  const lista = [];
+  // REPETIR solo mientras no se jugó ninguna llave (vuelve a jugar la fase con el mismo sorteo)
+  const ko = Admin.inst.rondaActual === Admin.inst.rondas.find((x) => !rondaEsDeGrupos(x));
+  if (ko) lista.push({ txt: "REPETIR", clase: "b3", fn: () => empezarTorneoAdmin(true) });
+  lista.push({ txt: "IR A LLAVES", fn: () => irPagina("llaves") });
+  acciones(lista);
+}
+
+function paginaGrupos() {
+  if (!Admin.inst) { empezarTorneoAdmin(true); return; }
+  $("#adm-titulo").classList.add("s");
+  if (Admin.comp === "mundial") paginaGruposMundial(); else paginaLiga();
+}
+
+function simularJornadaAdmin() {
+  if (Admin.corre || gruposTerminados()) return;
+  if (Admin.comp === "mundial") simularJornadaMundial(); else simularJornadaLiga();
+}
+
+// ── Mundial: 12 grupos de 4 ───────────────────────────────────────
+// Colores de fila (diseño Admin-Grupos-Mundial): c clasificado · t mejor tercero · e eliminado ·
+// n sin decidir · w tercero a la espera del cierre de los 12 grupos.
+const ESTILO_FILA = {
+  c: ["#123a22", "#ffffff", "#3ddc6a", "none"], t: ["#3a3000", "#ffffff", "#ffd400", "none"],
+  e: ["#0f0f1e", "#7d7da0", "#7d7da0", "grayscale(1) brightness(.45)"],
+  n: ["transparent", "#ffffff", "#ffffff", "none"], w: ["#1d1d3d", "#ffffff", "#ffffff", "none"],
+};
+const jornadaDe = (r) => (r ? +r.split("_")[1] : 0);
+
+function paginaGruposMundial() {
+  leyenda([["#3ddc6a", "Clasificado"], ["#ffd400", "Mejor tercero"], ["#4a4a66", "Eliminado"]]);
+  const cuerpo = $("#adm-cuerpo");
+  cuerpo.innerHTML = `<div class="adm-tgrupos">${LETRAS_G.split("").map((l) =>
+    `<section class="adm-tg" data-l="${l}" aria-label="Grupo ${l}"><div class="adm-tl">${l}</div>` +
+    `<div class="adm-tabla" role="table"><div class="cab s" role="row"><span></span><span>PJ</span><span>PTS</span><span>DG</span></div>` +
+    `<div class="cuerpo"></div></div></section>`).join("")}</div>`;
+  cuerpo.querySelector(".adm-tgrupos").addEventListener("click", clicFilaEquipo);
+  const g = Admin.inst.estado().grupos;
+  Admin.vistaGrupos = g;
+  LETRAS_G.split("").forEach((l) => pintarGrupo(l, g[l], null, false));
+  estadoGruposMundial(null);
+}
+
+function estadoGruposMundial(revelados) {
+  const est = Admin.inst.estado(), j = Math.max(...Object.values(est.grupos).map((f) => f[0].pj));
+  titulo(revelados === null
+    ? (j === 3 ? "Jornada 3 completa" : j === 0 ? "Jornada 1: 0 de 12 grupos" : `Jornada ${j} completa`)
+    : `Jornada ${j}: ${revelados} de 12 grupos`);
+  accionesGrupos();
+}
+
+// Pinta la tabla de un grupo; `ant` (id → posición anterior) anima las filas que suben o bajan.
+function pintarGrupo(l, filas, ant, recien) {
+  const sec = $(`.adm-tg[data-l="${l}"]`);
+  if (!sec) return;
+  const L = equiposAdmin(), cerrado = filas.every((f) => f.pj === 3);
+  const todos = gruposTerminados() && !Admin.corre;
+  sec.style.setProperty("--borde", recien ? "#6a6a9c" : "#3a3a6a");
+  sec.querySelector(".cuerpo").innerHTML = filas.map((f, r) => {
+    const eq = L.find((e) => e.id === f.id);
+    let k = "n";
+    if (cerrado) k = r < 2 ? "c" : r === 3 ? "e" : !todos ? "w" : f.zona === "eliminado" ? "e" : "t";
+    const [bg, tx, pt, fl] = ESTILO_FILA[k];
+    const mov = ant && ant[f.id] !== undefined ? (ant[f.id] > r ? " sube" : ant[f.id] < r ? " baja" : "") : "";
+    const dg = f.dg > 0 ? `+${f.dg}` : String(f.dg);
+    return `<button class="fila${mov}" role="row" data-id="${f.id}" style="background:${bg};color:${tx}" ` +
+      `aria-label="${eq.nombre}: ${f.pj} PJ, ${f.pts} puntos, diferencia ${dg}">` +
+      `<span class="eq"><img class="ins f48" style="filter:${fl}" src="${urlInsignia(eq)}" alt="">${eq.code}</span>` +
+      `<span>${f.pj}</span><span style="color:${pt}">${f.pts}</span><span>${dg}</span></button>`;
+  }).join("");
+}
+
+function simularJornadaMundial() {
+  const antes = Admin.inst.estado().grupos;
+  jugarRondaAdmin();
+  const despues = Admin.inst.estado().grupos;
+  Admin.corre = true;
+  acciones([]);
+  let n = 0;
+  const paso = () => {
+    const l = LETRAS_G[n];
+    const ant = Object.fromEntries(antes[l].map((f, r) => [f.id, r]));
+    n++;
+    if (n === 12) Admin.corre = false;   // el último grupo ya ve los terceros resueltos
+    pintarGrupo(l, despues[l], ant, true);
+    Sonido.sfx.tick();
+    if (n < 12) { estadoGruposMundial(n); _admTimer = setTimeout(paso, quieto() ? 0 : 140); return; }
+    if (gruposTerminados()) { LETRAS_G.split("").forEach((x) => pintarGrupo(x, despues[x], null, true)); Sonido.sfx.seleccion(); }
+    estadoGruposMundial(null);
+  };
+  paso();
+}
+
+// ── Champions: liga de 36 en 4 columnas de 9 ──────────────────────
+// Se ilumina quien ya aseguró su zona y se apaga quien ya no puede entrar entre los 24 (cotas
+// seguras con los puntos que faltan por jugar; al final de la liga manda la posición).
+function zonasLiga(tabla) {
+  const max = tabla.map((f) => f.pts + 3 * (8 - f.pj)), fin = tabla.every((f) => f.pj === 8);
+  return tabla.map((f, p) => {
+    if (fin) return p < 8 ? "c8" : p < 24 ? "c24" : "e";
+    const amenazas = max.filter((m, q) => q !== p && m >= f.pts).length;
+    const encima = tabla.filter((g, q) => q !== p && g.pts > max[p]).length;
+    return amenazas < 8 ? "c8" : amenazas < 24 ? "c24" : encima >= 24 ? "e" : "n";
+  });
+}
+
+function paginaLiga() {
+  leyenda([["#3ddc6a", "1-8 octavos"], ["#ffd400", "9-24 playoff"], ["#ff2e4d", "25-36 fuera"]]);
+  const cuerpo = $("#adm-cuerpo");
+  cuerpo.innerHTML = `<div class="adm-liga">${[0, 1, 2, 3].map((c) =>
+    `<div class="adm-tabla col" role="table" aria-label="Puestos ${c * 9 + 1} a ${c * 9 + 9}">` +
+    `<div class="cab s" role="row"><span></span><span></span><span>PJ</span><span>PTS</span><span>DG</span></div>` +
+    `<div class="cuerpo" data-c="${c}"></div></div>`).join("")}</div>`;
+  cuerpo.querySelector(".adm-liga").addEventListener("click", clicFilaEquipo);
+  pintarLiga(null);
+  estadoLiga();
+}
+
+function estadoLiga() {
+  const j = jornadaDe(Admin.inst.rondaActual);
+  titulo(`Jornada ${rondaEsDeGrupos(Admin.inst.rondaActual) ? j - 1 : 8} de 8`);
+  accionesGrupos();
+}
+
+function pintarLiga(ant) {
+  const L = equiposAdmin(), tabla = Admin.inst.estado().tabla, z = zonasLiga(tabla);
+  $$(".adm-liga .cuerpo").forEach((col) => {
+    const c = +col.dataset.c;
+    col.innerHTML = tabla.slice(c * 9, c * 9 + 9).map((f, k) => {
+      const p = c * 9 + k, zona = p < 8 ? "#3ddc6a" : p < 24 ? "#ffd400" : "#ff2e4d", e = z[p] === "e";
+      const bg = z[p] === "c8" ? "#123a22" : z[p] === "c24" ? "#3a3000" : e ? "#0f0f1e" : "transparent";
+      const mov = ant && ant[f.id] !== undefined ? (ant[f.id] > p ? " sube" : ant[f.id] < p ? " baja" : "") : "";
+      const eq = L.find((x) => x.id === f.id), dg = f.dg > 0 ? `+${f.dg}` : String(f.dg);
+      return `<button class="fila${mov}" role="row" data-id="${f.id}" style="background:${bg};color:${e ? "#7d7da0" : "#ffffff"}" ` +
+        `aria-label="${p + 1}. ${eq.nombre}: ${f.pj} PJ, ${f.pts} puntos, diferencia ${dg}">` +
+        `<span class="pos" style="background:${e ? "#5a1a28" : zona};color:${e ? "#c88a96" : "#0a0a14"}">${p + 1}</span>` +
+        `<span class="eq"><img class="ins e48" style="filter:${e ? "grayscale(1) brightness(.45)" : "none"}" src="${urlInsignia(eq)}" alt=""></span>` +
+        `<span>${f.pj}</span><span>${f.pts}</span><span>${dg}</span></button>`;
+    }).join("");
+  });
+}
+
+function simularJornadaLiga() {
+  const ant = Object.fromEntries(Admin.inst.estado().tabla.map((f, p) => [f.id, p]));
+  jugarRondaAdmin();
+  Sonido.sfx.tick();
+  pintarLiga(ant);
+  if (gruposTerminados()) Sonido.sfx.seleccion();
+  estadoLiga();
+}
+
+/* ── panel del equipo: Elo ronda a ronda ── */
+function clicFilaEquipo(e) {
+  const f = e.target.closest(".fila[data-id]");
+  if (f) { Sonido.asegurar(); Sonido.sfx.tick(); abrirPanelEquipo(f.dataset.id); }
+}
+
+const RONDA_CORTA = {
+  inicio: "INI", grupos_1: "G1", grupos_2: "G2", grupos_3: "G3", dieciseisavos: "16", octavos: "8", cuartos: "4",
+  semis: "SF", final: "F", playoff_ida: "PO1", playoff_vuelta: "PO2", octavos_ida: "8-1", octavos_vuelta: "8-2",
+  cuartos_ida: "4-1", cuartos_vuelta: "4-2", semis_ida: "SF1", semis_vuelta: "SF2",
+};
+const rondaCorta = (r) => RONDA_CORTA[r] || (r.startsWith("jornada_") ? `J${r.split("_")[1]}` : r);
+
+function abrirPanelEquipo(id) {
+  const eq = eqPorId(id), h = Admin.historialElo[id] || [], est = Admin.inst.estado().equipos[id];
+  const k = paramsAdmin().elo_params?.k ?? 0, ini = h[0]?.elo ?? eq.elo, fin = h[h.length - 1]?.elo ?? ini;
+  const d = Math.round(fin - ini), forma = (est?.forma || "").slice(-5);
+  let panel = $("#adm-panel");
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.id = "adm-panel";
+    panel.className = "adm-panel";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "true");
+    $("#fase-admin").appendChild(panel);
+    panel.addEventListener("click", (e) => { if (e.target === panel || e.target.closest("[data-cerrar]")) cerrarPanelEquipo(); });
+  }
+  panel.innerHTML = `<div class="caja" aria-label="Elo de ${eq.nombre}">` +
+    `<div class="cab">${htmlIns(eq, eq.tipo === "club" ? "e96" : "f96")}<div><h2 class="amarillo">${eq.nombre.toUpperCase()}</h2>` +
+    `<span class="s gris">Elo inicial ${Math.round(ini)}</span>` +
+    `<span class="s">Elo actual ${Math.round(fin)} (${d >= 0 ? "+" : ""}${d})</span>` +
+    `<span class="adm-forma">${[...forma].map((r) => `<i style="background:${COLOR_FORMA[r] || "#c8c8dc"}">${r}</i>`).join("")}</span></div>` +
+    `<button class="b b2" data-cerrar>CERRAR</button></div>` +
+    `<span class="s gris">Elo ronda a ronda</span><canvas id="adm-elo" width="280" height="80" class="px"></canvas>` +
+    `<p class="s gris nota">La simulación usa K_sim = 0, el valor validado (MODELO §7.6): la racha no cambia los goles esperados. ` +
+    `Este Elo se calcula con K = ${k} y es solo para ver.</p></div>`;
+  panel.classList.add("activa");
+  dibujarEloPanel($("#adm-elo"), h);
+  panel.querySelector("[data-cerrar]").focus();
+}
+
+function cerrarPanelEquipo() {
+  const p = $("#adm-panel");
+  if (p) p.classList.remove("activa");
+}
+
+// Escalones de Elo (pixel art): eje x = rondas jugadas, eje y = Elo.
+function dibujarEloPanel(cv, h) {
+  const c = cv.getContext("2d"), W = cv.width, H = cv.height, m = { l: 26, r: 6, t: 4, b: 12 };
+  c.imageSmoothingEnabled = false;
+  c.fillStyle = "#0f0f1e"; c.fillRect(0, 0, W, H);
+  if (!h.length) return;
+  const v = h.map((x) => x.elo);
+  let lo = Math.min(...v), hi = Math.max(...v);
+  if (hi - lo < 20) { const mid = (hi + lo) / 2; lo = mid - 10; hi = mid + 10; }
+  const X = (i) => Math.round(m.l + (h.length === 1 ? 0 : i * (W - m.l - m.r) / (h.length - 1)));
+  const Y = (e) => Math.round(m.t + (hi - e) * (H - m.t - m.b) / (hi - lo));
+  c.font = "8px Silkscreen, monospace"; c.textBaseline = "middle";
+  c.fillStyle = "#3a3a6a";
+  [lo, (lo + hi) / 2, hi].forEach((e) => { c.fillRect(m.l, Y(e), W - m.l - m.r, 1); });
+  c.fillStyle = "#9a9ac0";
+  [lo, hi].forEach((e) => c.fillText(String(Math.round(e)), 1, Y(e)));
+  c.fillStyle = "#29d3ff";
+  for (let i = 1; i < h.length; i++) {          // escalón: horizontal y luego vertical, 2 px
+    const x0 = X(i - 1), x1 = X(i), y0 = Y(v[i - 1]), y1 = Y(v[i]);
+    c.fillRect(x0, y0, x1 - x0, 1);
+    c.fillRect(x1, Math.min(y0, y1), 1, Math.abs(y1 - y0) + 1);
+  }
+  c.textAlign = "center"; c.textBaseline = "alphabetic";
+  const cada = h.length > 10 ? 2 : 1;            // con muchas rondas, una etiqueta sí y otra no
+  h.forEach((x, i) => {
+    c.fillStyle = "#ffd400"; c.fillRect(X(i) - 1, Y(v[i]) - 1, 3, 3);
+    if (i % cada === 0 || i === h.length - 1) { c.fillStyle = "#9a9ac0"; c.fillText(rondaCorta(x.ronda), X(i), H - 2); }
+  });
 }
 
 function paginaPendiente(nombre) {
@@ -408,7 +712,7 @@ function paginaPendiente(nombre) {
 const PAGINAS = {
   sorteo: () => (Admin.comp === "mundial" ? paginaSorteoMundial() : paginaBombos()),
   rivales: paginaRivales,
-  grupos: paginaPendiente("GRUPOS"),
+  grupos: paginaGrupos,
   llaves: paginaPendiente("LLAVES"),
   campeon: paginaPendiente("CAMPEÓN"),
   stats: paginaPendiente("ESTADÍSTICAS"),
@@ -427,7 +731,8 @@ const PAGINAS = {
   }));
   document.addEventListener("keydown", (e) => {
     if (Juego.fase === "admin" && e.code === "Escape" && $("#pantalla-juego").classList.contains("activa")) {
-      e.preventDefault(); salirAdmin();
+      e.preventDefault();
+      if ($("#adm-panel")?.classList.contains("activa")) cerrarPanelEquipo(); else salirAdmin();
     }
   });
 })();
