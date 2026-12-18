@@ -20,7 +20,8 @@
    "elo": 1822,
    "ataque": 1.903,
    "defensa": 1.058,
-   "forma": "EVVEV"
+   "forma": "EVVEV",
+   "corto": "París SG"
   },
   {
    "id": "bayern-munchen",
@@ -35,7 +36,8 @@
    "elo": 1761,
    "ataque": 2.159,
    "defensa": 1.125,
-   "forma": "DEVDD"
+   "forma": "DEVDD",
+   "corto": "Bayern"
   },
   {
    "id": "real-madrid",
@@ -50,7 +52,8 @@
    "elo": 1819,
    "ataque": 1.887,
    "defensa": 1.002,
-   "forma": "DVEVV"
+   "forma": "DVEVV",
+   "corto": "Real Madrid"
   },
   {
    "id": "liverpool",
@@ -65,7 +68,8 @@
    "elo": 1674,
    "ataque": 1.941,
    "defensa": 0.992,
-   "forma": "EVDDE"
+   "forma": "EVDDE",
+   "corto": "Liverpool"
   },
   {
    "id": "inter",
@@ -80,7 +84,8 @@
    "elo": 1714,
    "ataque": 1.71,
    "defensa": 1.017,
-   "forma": "VVEDE"
+   "forma": "VVEDE",
+   "corto": "Inter"
   },
   {
    "id": "manchester-city",
@@ -95,7 +100,8 @@
    "elo": 1711,
    "ataque": 2.139,
    "defensa": 0.893,
-   "forma": "EVEDE"
+   "forma": "EVEDE",
+   "corto": "Man. City"
   },
   {
    "id": "arsenal",
@@ -110,7 +116,8 @@
    "elo": 1791,
    "ataque": 1.89,
    "defensa": 0.751,
-   "forma": "EEEDV"
+   "forma": "EEEDV",
+   "corto": "Arsenal"
   },
   {
    "id": "barcelona",
@@ -125,7 +132,8 @@
    "elo": 1855,
    "ataque": 2.063,
    "defensa": 1.134,
-   "forma": "VVVVV"
+   "forma": "VVVVV",
+   "corto": "Barcelona"
   },
   {
    "id": "atletico-madrid",
@@ -140,7 +148,8 @@
    "elo": 1675,
    "ataque": 1.547,
    "defensa": 1.128,
-   "forma": "VDDEE"
+   "forma": "VDDEE",
+   "corto": "Atlético"
   },
   {
    "id": "borussia-dortmund",
@@ -155,7 +164,8 @@
    "elo": 1716,
    "ataque": 1.619,
    "defensa": 1.255,
-   "forma": "EDVVV"
+   "forma": "EDVVV",
+   "corto": "Dortmund"
   },
   {
    "id": "roma",
@@ -170,7 +180,8 @@
    "elo": 1663,
    "ataque": 1.281,
    "defensa": 1.101,
-   "forma": "EVDED"
+   "forma": "EVDED",
+   "corto": "Roma"
   },
   {
    "id": "sporting-cp",
@@ -185,7 +196,8 @@
    "elo": 1674,
    "ataque": 1.47,
    "defensa": 1.27,
-   "forma": "EDVEV"
+   "forma": "EDVEV",
+   "corto": "Sporting"
   },
   {
    "id": "aston-villa",
@@ -200,7 +212,8 @@
    "elo": 1655,
    "ataque": 1.534,
    "defensa": 1.185,
-   "forma": "EVEEV"
+   "forma": "EVEEV",
+   "corto": "Aston Villa"
   },
   {
    "id": "porto",
@@ -215,7 +228,8 @@
    "elo": 1691,
    "ataque": 1.275,
    "defensa": 1.091,
-   "forma": "VVEVV"
+   "forma": "VVEVV",
+   "corto": "Porto"
   },
   {
    "id": "manchester-united",
@@ -230,7 +244,8 @@
    "elo": 1551,
    "ataque": 1.446,
    "defensa": 1.249,
-   "forma": "DDVED"
+   "forma": "DDVED",
+   "corto": "Man. United"
   },
   {
    "id": "club-brugge",
@@ -245,7 +260,8 @@
    "elo": 1645,
    "ataque": 1.262,
    "defensa": 1.477,
-   "forma": "VDDDV"
+   "forma": "VDDDV",
+   "corto": "Brujas"
   },
   {
    "id": "real-betis",
@@ -260,7 +276,8 @@
    "elo": 1635,
    "ataque": 1.153,
    "defensa": 1.309,
-   "forma": "VDVEE"
+   "forma": "VDVEE",
+   "corto": "Betis"
   },
   {
    "id": "psv",
@@ -275,7 +292,8 @@
    "elo": 1675,
    "ataque": 1.627,
    "defensa": 1.509,
-   "forma": "DVVEV"
+   "forma": "DVVEV",
+   "corto": "PSV"
   },
   {
    "id": "feyenoord",
@@ -290,7 +308,8 @@
    "elo": 1520,
    "ataque": 1.347,
    "defensa": 1.575,
-   "forma": "DEDDD"
+   "forma": "DEDDD",
+   "corto": "Feyenoord"
   },
   {
    "id": "lille",
@@ -305,7 +324,8 @@
    "elo": 1562,
    "ataque": 1.14,
    "defensa": 1.222,
-   "forma": "VDEVD"
+   "forma": "VDEVD",
+   "corto": "Lille"
   },
   {
    "id": "bodo-glimt",
@@ -320,7 +340,8 @@
    "elo": 1673,
    "ataque": 1.297,
    "defensa": 1.647,
-   "forma": "VVVDV"
+   "forma": "VVVDV",
+   "corto": "Bodø/Glimt"
   },
   {
    "id": "napoli",
@@ -335,7 +356,8 @@
    "elo": 1570,
    "ataque": 1.391,
    "defensa": 1.106,
-   "forma": "EEDVE"
+   "forma": "EEDVE",
+   "corto": "Napoli"
   },
   {
    "id": "rb-leipzig",
@@ -350,7 +372,8 @@
    "elo": 1583,
    "ataque": 1.491,
    "defensa": 1.36,
-   "forma": "VEDED"
+   "forma": "VEDED",
+   "corto": "Leipzig"
   },
   {
    "id": "villarreal",
@@ -365,7 +388,8 @@
    "elo": 1594,
    "ataque": 1.462,
    "defensa": 1.446,
-   "forma": "VVVVV"
+   "forma": "VVVVV",
+   "corto": "Villarreal"
   },
   {
    "id": "fenerbahce",
@@ -380,7 +404,8 @@
    "elo": 1623,
    "ataque": 1.231,
    "defensa": 1.754,
-   "forma": "VVEEV"
+   "forma": "VVEEV",
+   "corto": "Fenerbahçe"
   },
   {
    "id": "shakhtar-donetsk",
@@ -395,7 +420,8 @@
    "elo": 1497,
    "ataque": 1.049,
    "defensa": 1.567,
-   "forma": "VDDDV"
+   "forma": "VDDDV",
+   "corto": "Shakhtar"
   },
   {
    "id": "galatasaray",
@@ -410,7 +436,8 @@
    "elo": 1666,
    "ataque": 1.18,
    "defensa": 1.61,
-   "forma": "VEVEV"
+   "forma": "VEVEV",
+   "corto": "Galatasaray"
   },
   {
    "id": "slavia-praha",
@@ -425,7 +452,8 @@
    "elo": 1453,
    "ataque": 1.11,
    "defensa": 1.954,
-   "forma": "DEDDV"
+   "forma": "DEDDV",
+   "corto": "Slavia P."
   },
   {
    "id": "slovan-bratislava",
@@ -440,7 +468,8 @@
    "elo": 1306,
    "ataque": 0.662,
    "defensa": 2.911,
-   "forma": "DDDDD"
+   "forma": "DDDDD",
+   "corto": "Slovan B."
   },
   {
    "id": "stuttgart",
@@ -455,7 +484,8 @@
    "elo": 1558,
    "ataque": 1.32,
    "defensa": 1.535,
-   "forma": "DEDDV"
+   "forma": "DEDDV",
+   "corto": "Stuttgart"
   },
   {
    "id": "aek-athen",
@@ -470,7 +500,8 @@
    "elo": 1603,
    "ataque": 0.876,
    "defensa": 1.65,
-   "forma": "DVEVV"
+   "forma": "DVEVV",
+   "corto": "AEK Atenas"
   },
   {
    "id": "lask",
@@ -485,7 +516,8 @@
    "elo": 1521,
    "ataque": 0.754,
    "defensa": 2.307,
-   "forma": "DEVEV"
+   "forma": "DEVEV",
+   "corto": "LASK"
   },
   {
    "id": "como",
@@ -500,7 +532,8 @@
    "elo": 1684,
    "ataque": 1.391,
    "defensa": 1.159,
-   "forma": "VVDEV"
+   "forma": "VVDEV",
+   "corto": "Como"
   },
   {
    "id": "lens",
@@ -515,7 +548,8 @@
    "elo": 1546,
    "ataque": 1.187,
    "defensa": 1.271,
-   "forma": "DVDVV"
+   "forma": "DVDVV",
+   "corto": "Lens"
   },
   {
    "id": "viking",
@@ -530,7 +564,8 @@
    "elo": 1666,
    "ataque": 1.136,
    "defensa": 2.184,
-   "forma": "DVVVV"
+   "forma": "DVVVV",
+   "corto": "Viking"
   },
   {
    "id": "sabah",
@@ -545,7 +580,8 @@
    "elo": 1465,
    "ataque": 0.929,
    "defensa": 2.501,
-   "forma": "VDDDD"
+   "forma": "VDDDD",
+   "corto": "Sabah"
   }
  ]
 }

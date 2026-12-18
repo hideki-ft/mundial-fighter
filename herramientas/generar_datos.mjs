@@ -97,6 +97,15 @@ for (const [g, ids] of Object.entries(pMun.torneo.grupos)) {
   }
 }
 
+// Nombres cortos (bajo los peleadores de la selección), los del diseño; el resto usa el nombre.
+const CORTO = {
+  KOR: 'Corea Sur', BIH: 'Bosnia', USA: 'EE. UU.', CIV: 'C. de Marfil', NED: 'P. Bajos', NZL: 'N. Zelanda',
+  KSA: 'Arabia S.', COD: 'RD Congo',
+  PSG: 'París SG', BAY: 'Bayern', MCI: 'Man. City', ATM: 'Atlético', BVB: 'Dortmund', SCP: 'Sporting',
+  MUN: 'Man. United', BRU: 'Brujas', BET: 'Betis', RBL: 'Leipzig', SHA: 'Shakhtar', SLA: 'Slavia P.', SLO: 'Slovan B.',
+};
+for (const e of [...clubes, ...selecciones]) e.corto = CORTO[e.codigo] ?? e.nombre;
+
 const comun = (p, f) => ({ esquema: 1, fecha_corte: p.fecha_corte, forma_corte: f?.corte ?? null, modelo: p.modelo, motor2: version });
 writeFileSync(join(RAIZ, 'datos/ucl2026.json'), JSON.stringify({
   ...comun(pUcl, forma.clubes), competicion: 'champions', temporada: '2026-27', equipos: clubes,

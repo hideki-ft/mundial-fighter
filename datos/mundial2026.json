@@ -27,7 +27,8 @@
    "elo": 1980,
    "ataque": 1.121,
    "defensa": 1.068,
-   "forma": "EEVVV"
+   "forma": "EEVVV",
+   "corto": "México"
   },
   {
    "id": "rsa",
@@ -44,7 +45,8 @@
    "elo": 1654,
    "ataque": 0.737,
    "defensa": 1.389,
-   "forma": "DEDEE"
+   "forma": "DEDEE",
+   "corto": "Sudáfrica"
   },
   {
    "id": "kor",
@@ -61,7 +63,8 @@
    "elo": 1869,
    "ataque": 1.044,
    "defensa": 1.255,
-   "forma": "VDDVV"
+   "forma": "VDDVV",
+   "corto": "Corea Sur"
   },
   {
    "id": "cze",
@@ -78,7 +81,8 @@
    "elo": 1798,
    "ataque": 1.079,
    "defensa": 1.314,
-   "forma": "VEEVV"
+   "forma": "VEEVV",
+   "corto": "Chequia"
   },
   {
    "id": "can",
@@ -95,7 +99,8 @@
    "elo": 1900,
    "ataque": 0.975,
    "defensa": 1.127,
-   "forma": "VEEVE"
+   "forma": "VEEVE",
+   "corto": "Canadá"
   },
   {
    "id": "bih",
@@ -112,7 +117,8 @@
    "elo": 1651,
    "ataque": 0.704,
    "defensa": 1.701,
-   "forma": "EEEEE"
+   "forma": "EEEEE",
+   "corto": "Bosnia"
   },
   {
    "id": "qat",
@@ -129,7 +135,8 @@
    "elo": 1560,
    "ataque": 0.694,
    "defensa": 2.212,
-   "forma": "DEDDE"
+   "forma": "DEDDE",
+   "corto": "Catar"
   },
   {
    "id": "sui",
@@ -146,7 +153,8 @@
    "elo": 1949,
    "ataque": 1.412,
    "defensa": 1.029,
-   "forma": "EDEVE"
+   "forma": "EDEVE",
+   "corto": "Suiza"
   },
   {
    "id": "bra",
@@ -163,7 +171,8 @@
    "elo": 2066,
    "ataque": 1.851,
    "defensa": 0.884,
-   "forma": "EDVVV"
+   "forma": "EDVVV",
+   "corto": "Brasil"
   },
   {
    "id": "mar",
@@ -180,7 +189,8 @@
    "elo": 1987,
    "ataque": 1.122,
    "defensa": 0.51,
-   "forma": "EVVVE"
+   "forma": "EVVVE",
+   "corto": "Marruecos"
   },
   {
    "id": "hai",
@@ -197,7 +207,8 @@
    "elo": 1710,
    "ataque": 0.752,
    "defensa": 2.286,
-   "forma": "VDEVD"
+   "forma": "VDEVD",
+   "corto": "Haití"
   },
   {
    "id": "sco",
@@ -214,7 +225,8 @@
    "elo": 1842,
    "ataque": 1.133,
    "defensa": 1.2,
-   "forma": "VDDVV"
+   "forma": "VDDVV",
+   "corto": "Escocia"
   },
   {
    "id": "usa",
@@ -231,7 +243,8 @@
    "elo": 1825,
    "ataque": 0.999,
    "defensa": 1.251,
-   "forma": "VDDVD"
+   "forma": "VDDVD",
+   "corto": "EE. UU."
   },
   {
    "id": "par",
@@ -248,7 +261,8 @@
    "elo": 1917,
    "ataque": 0.836,
    "defensa": 0.795,
-   "forma": "DVVDV"
+   "forma": "DVVDV",
+   "corto": "Paraguay"
   },
   {
    "id": "aus",
@@ -265,7 +279,8 @@
    "elo": 1911,
    "ataque": 1.029,
    "defensa": 0.915,
-   "forma": "DVVDE"
+   "forma": "DVVDE",
+   "corto": "Australia"
   },
   {
    "id": "tur",
@@ -282,7 +297,8 @@
    "elo": 1966,
    "ataque": 1.281,
    "defensa": 1.274,
-   "forma": "EVVVV"
+   "forma": "EVVVV",
+   "corto": "Turquía"
   },
   {
    "id": "ger",
@@ -299,7 +315,8 @@
    "elo": 2016,
    "ataque": 1.75,
    "defensa": 1.028,
-   "forma": "VVVVV"
+   "forma": "VVVVV",
+   "corto": "Alemania"
   },
   {
    "id": "cuw",
@@ -316,7 +333,8 @@
    "elo": 1607,
    "ataque": 0.495,
    "defensa": 2.586,
-   "forma": "EDDDV"
+   "forma": "EDDDV",
+   "corto": "Curazao"
   },
   {
    "id": "civ",
@@ -333,7 +351,8 @@
    "elo": 1807,
    "ataque": 0.9,
    "defensa": 0.994,
-   "forma": "VDVVV"
+   "forma": "VDVVV",
+   "corto": "C. de Marfil"
   },
   {
    "id": "ecu",
@@ -350,7 +369,8 @@
    "elo": 2027,
    "ataque": 0.951,
    "defensa": 0.541,
-   "forma": "VEEVV"
+   "forma": "VEEVV",
+   "corto": "Ecuador"
   },
   {
    "id": "ned",
@@ -367,7 +387,8 @@
    "elo": 2016,
    "ataque": 1.688,
    "defensa": 0.893,
-   "forma": "VVEDV"
+   "forma": "VVEDV",
+   "corto": "P. Bajos"
   },
   {
    "id": "jpn",
@@ -384,7 +405,8 @@
    "elo": 1993,
    "ataque": 1.429,
    "defensa": 0.847,
-   "forma": "VVVVV"
+   "forma": "VVVVV",
+   "corto": "Japón"
   },
   {
    "id": "swe",
@@ -401,7 +423,8 @@
    "elo": 1766,
    "ataque": 1.338,
    "defensa": 1.553,
-   "forma": "EVVDE"
+   "forma": "EVVDE",
+   "corto": "Suecia"
   },
   {
    "id": "tun",
@@ -418,7 +441,8 @@
    "elo": 1737,
    "ataque": 0.754,
    "defensa": 0.995,
-   "forma": "EVEDD"
+   "forma": "EVEDD",
+   "corto": "Túnez"
   },
   {
    "id": "bel",
@@ -435,7 +459,8 @@
    "elo": 1954,
    "ataque": 1.363,
    "defensa": 0.817,
-   "forma": "VVEVV"
+   "forma": "VVEVV",
+   "corto": "Bélgica"
   },
   {
    "id": "egy",
@@ -452,7 +477,8 @@
    "elo": 1783,
    "ataque": 0.914,
    "defensa": 1.093,
-   "forma": "EVEVD"
+   "forma": "EVEVD",
+   "corto": "Egipto"
   },
   {
    "id": "irn",
@@ -469,7 +495,8 @@
    "elo": 1906,
    "ataque": 1.142,
    "defensa": 1.217,
-   "forma": "EDVVV"
+   "forma": "EDVVV",
+   "corto": "Irán"
   },
   {
    "id": "nzl",
@@ -486,7 +513,8 @@
    "elo": 1729,
    "ataque": 0.514,
    "defensa": 1.439,
-   "forma": "DDVDD"
+   "forma": "DDVDD",
+   "corto": "N. Zelanda"
   },
   {
    "id": "esp",
@@ -503,7 +531,8 @@
    "elo": 2201,
    "ataque": 2.013,
    "defensa": 0.657,
-   "forma": "EVEEV"
+   "forma": "EVEEV",
+   "corto": "España"
   },
   {
    "id": "cpv",
@@ -520,7 +549,8 @@
    "elo": 1685,
    "ataque": 0.686,
    "defensa": 1.404,
-   "forma": "EDEVV"
+   "forma": "EDEVV",
+   "corto": "Cabo Verde"
   },
   {
    "id": "ksa",
@@ -537,7 +567,8 @@
    "elo": 1692,
    "ataque": 0.607,
    "defensa": 1.385,
-   "forma": "DDDVE"
+   "forma": "DDDVE",
+   "corto": "Arabia S."
   },
   {
    "id": "uru",
@@ -554,7 +585,8 @@
    "elo": 1973,
    "ataque": 1.129,
    "defensa": 0.662,
-   "forma": "VEDEE"
+   "forma": "VEDEE",
+   "corto": "Uruguay"
   },
   {
    "id": "fra",
@@ -571,7 +603,8 @@
    "elo": 2122,
    "ataque": 1.728,
    "defensa": 0.75,
-   "forma": "VVVDV"
+   "forma": "VVVDV",
+   "corto": "Francia"
   },
   {
    "id": "sen",
@@ -588,7 +621,8 @@
    "elo": 1911,
    "ataque": 1.231,
    "defensa": 0.898,
-   "forma": "DVVDE"
+   "forma": "DVVDE",
+   "corto": "Senegal"
   },
   {
    "id": "irq",
@@ -605,7 +639,8 @@
    "elo": 1736,
    "ataque": 0.661,
    "defensa": 1.291,
-   "forma": "DVVED"
+   "forma": "DVVED",
+   "corto": "Irak"
   },
   {
    "id": "nor",
@@ -622,7 +657,8 @@
    "elo": 1970,
    "ataque": 1.548,
    "defensa": 1.083,
-   "forma": "VDEVE"
+   "forma": "VDEVE",
+   "corto": "Noruega"
   },
   {
    "id": "arg",
@@ -639,7 +675,8 @@
    "elo": 2177,
    "ataque": 1.716,
    "defensa": 0.445,
-   "forma": "VVVVV"
+   "forma": "VVVVV",
+   "corto": "Argentina"
   },
   {
    "id": "alg",
@@ -656,7 +693,8 @@
    "elo": 1863,
    "ataque": 1.217,
    "defensa": 1.019,
-   "forma": "DVEVV"
+   "forma": "DVEVV",
+   "corto": "Argelia"
   },
   {
    "id": "aut",
@@ -673,7 +711,8 @@
    "elo": 1893,
    "ataque": 1.237,
    "defensa": 0.861,
-   "forma": "VEVVV"
+   "forma": "VEVVV",
+   "corto": "Austria"
   },
   {
    "id": "jor",
@@ -690,7 +729,8 @@
    "elo": 1778,
    "ataque": 0.865,
    "defensa": 1.709,
-   "forma": "DEEDD"
+   "forma": "DEEDD",
+   "corto": "Jordania"
   },
   {
    "id": "por",
@@ -707,7 +747,8 @@
    "elo": 2037,
    "ataque": 1.749,
    "defensa": 0.807,
-   "forma": "VEVVV"
+   "forma": "VEVVV",
+   "corto": "Portugal"
   },
   {
    "id": "cod",
@@ -724,7 +765,8 @@
    "elo": 1769,
    "ataque": 0.74,
    "defensa": 0.786,
-   "forma": "EVEED"
+   "forma": "EVEED",
+   "corto": "RD Congo"
   },
   {
    "id": "uzb",
@@ -741,7 +783,8 @@
    "elo": 1823,
    "ataque": 0.756,
    "defensa": 1.036,
-   "forma": "EVEDD"
+   "forma": "EVEDD",
+   "corto": "Uzbekistán"
   },
   {
    "id": "col",
@@ -758,7 +801,8 @@
    "elo": 2073,
    "ataque": 1.813,
    "defensa": 0.758,
-   "forma": "VDDVV"
+   "forma": "VDDVV",
+   "corto": "Colombia"
   },
   {
    "id": "eng",
@@ -775,7 +819,8 @@
    "elo": 2075,
    "ataque": 1.495,
    "defensa": 0.708,
-   "forma": "VEDVV"
+   "forma": "VEDVV",
+   "corto": "Inglaterra"
   },
   {
    "id": "cro",
@@ -792,7 +837,8 @@
    "elo": 1959,
    "ataque": 1.293,
    "defensa": 0.79,
-   "forma": "VVDDV"
+   "forma": "VVDDV",
+   "corto": "Croacia"
   },
   {
    "id": "gha",
@@ -809,7 +855,8 @@
    "elo": 1626,
    "ataque": 0.747,
    "defensa": 1.518,
-   "forma": "DDDDE"
+   "forma": "DDDDE",
+   "corto": "Ghana"
   },
   {
    "id": "pan",
@@ -826,7 +873,8 @@
    "elo": 1854,
    "ataque": 0.797,
    "defensa": 1.677,
-   "forma": "EVDVE"
+   "forma": "EVDVE",
+   "corto": "Panamá"
   }
  ]
 }
