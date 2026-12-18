@@ -365,6 +365,10 @@ function pintarRivales(animar) {
   const L = equiposAdmin(), t = Admin.orden[Admin.actual], R = Admin.rivales;
   const mios = new Set([...R.casa[t], ...R.fuera[t]]);
   $("#adm-club-grande").innerHTML = `${htmlIns(L[t])}<span>${L[t].nombre}</span>`;
+  // nombre largo (p. ej. PARÍS SAINT-GERMAIN): 32 px → 24 px → nombre corto
+  const nom = $("#adm-club-grande span"), ancho = $(".adm-club").clientWidth;
+  if (nom.scrollWidth > ancho) nom.style.fontSize = "24px";
+  if (nom.scrollWidth > ancho && L[t].corto) nom.textContent = L[t].corto;
   $$(".adm-club .mini button").forEach((b) => {
     const p = +b.dataset.pos, i = Admin.orden[p];
     b.classList.toggle("oculto-aun", p >= Admin.vistos);
