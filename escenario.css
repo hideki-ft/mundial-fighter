@@ -115,7 +115,9 @@
 #escenario[data-fase="resultado"] #hud-juego { display: none; }
 
 /* ── fases originales dentro del escenario ─────────────────────────── */
-#escenario #fase-ruletas { padding-top: 96px; }
+#escenario #fase-ruletas { padding-top: 80px; }
+/* ruletas (modo demo) compactadas para que las cartas quepan en los 720 px del escenario */
+#escenario .ruletas-marco { transform: scale(0.72); transform-origin: top center; margin-bottom: -120px; }
 #escenario #fase-combate { text-align: left; }
 #escenario #lienzo-combate {
   display: block; width: 1280px; height: 720px; border: 0; box-shadow: none; image-rendering: pixelated;

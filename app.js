@@ -176,42 +176,16 @@ const SPECS_BANDERA = {
 
 const _cacheBanderas = new Map();
 
-// Camiseta pixel art de un club (36×24, cacheada). Sin escudos ni logos: solo
-// los dos colores propios del club (cuerpo = primario; mangas y cuello = secundario).
-function getCamiseta(eq) {
-  const clave = `club:${eq.code}:${eq.colorPrimario}:${eq.colorSecundario}`;
-  if (_cacheBanderas.has(clave)) return _cacheBanderas.get(clave);
-  const W = 36, H = 24;
-  const cv = document.createElement("canvas");
-  cv.width = W; cv.height = H;
-  const ctx = cv.getContext("2d");
-  const [r, g, b] = hexARgb(eq.colorPrimario);
-  const claro = 0.299 * r + 0.587 * g + 0.114 * b > 110;
-  ctx.fillStyle = claro ? "#24244a" : "#b9b9d6"; // fondo que contrasta con el cuerpo
-  ctx.fillRect(0, 0, W, H);
-  const cuerpo = [11, 5, 14, 19], hombros = [9, 4, 18, 3], mangaI = [4, 5, 7, 8], mangaD = [25, 5, 7, 8];
-  ctx.fillStyle = "#000";
-  for (const [x, y, w, h] of [cuerpo, hombros, mangaI, mangaD]) ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
-  ctx.fillStyle = eq.colorSecundario;
-  for (const [x, y, w, h] of [mangaI, mangaD, hombros]) ctx.fillRect(x, y, w, h);
-  ctx.fillStyle = eq.colorPrimario;
-  ctx.fillRect(...cuerpo);
-  ctx.fillRect(11, 4, 14, 3);
-  ctx.fillStyle = eq.colorSecundario;               // cuello en V
-  ctx.fillRect(15, 4, 6, 1); ctx.fillRect(16, 5, 4, 1); ctx.fillRect(17, 6, 2, 1);
-  ctx.fillStyle = "rgba(0,0,0,0.22)";               // sombra lateral (volumen)
-  ctx.fillRect(22, 7, 3, 17);
-  _cacheBanderas.set(clave, cv);
-  return cv;
-}
-
-// Devuelve un canvas 36×24 con la bandera pixelart del país (cacheado).
-// Acepta el código o el equipo; si el equipo es un club, devuelve su camiseta.
+// Insignia pixel art del equipo (pixelart.js): bandera 24×16 de una selección o
+// escudo original 24×24 de un club. Acepta el código o el equipo. Un código sin
+// matriz cae en la bandera generada de 36×24 de siempre (SPECS_BANDERA).
 function getBandera(code) {
   if (code && typeof code === "object") {
-    if (code.tipo === "club") return getCamiseta(code);
+    if (code.tipo === "club") return PIXELART.escudo(code.code);
     code = code.code;
   }
+  const px = PIXELART.bandera(code);
+  if (px) return px;
   if (_cacheBanderas.has(code)) return _cacheBanderas.get(code);
   const W = 36, H = 24;
   const cv = document.createElement("canvas");
@@ -315,12 +289,31 @@ function dibujarEstrella(ctx, cx, cy, r, color) {
   ctx.closePath(); ctx.fill();
 }
 
-// Pinta la bandera de un país (o la camiseta de un club) en un <canvas> destino (modo pixelado).
+// Pinta la bandera (24×16) o el escudo (24×24, centrado en un lienzo 36×24 para
+// conservar la proporción 3:2 de las cajas) en un <canvas> destino (modo pixelado).
 function pintarBanderaEn(canvasEl, code) {
-  canvasEl.width = 36; canvasEl.height = 24;
+  const src = getBandera(code);
+  const cuadrado = src.width === src.height;
+  canvasEl.width = cuadrado ? 36 : src.width; canvasEl.height = cuadrado ? 24 : src.height;
   const ctx = canvasEl.getContext("2d");
   ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(getBandera(code), 0, 0);
+  ctx.drawImage(src, cuadrado ? 6 : 0, 0);
+}
+
+// Dibuja la insignia a escala entera: bandera 24×16 ×esc en (x, y), o el escudo 24×24
+// a la escala que entre en el mismo alto, centrado en el ancho de la bandera.
+// marco = grosor del marco negro de la bandera (los escudos ya traen su contorno).
+function dibujarInsignia(ctx, eq, x, y, esc, marco = 0) {
+  const src = getBandera(eq);
+  ctx.imageSmoothingEnabled = false;
+  if (src.width === src.height) {
+    const e = Math.max(1, Math.floor((16 * esc) / 24));
+    ctx.drawImage(src, x + (24 * esc - 24 * e) / 2, y + (16 * esc - 24 * e) / 2, 24 * e, 24 * e);
+    return;
+  }
+  const w = 24 * esc, h = 16 * esc; // la bandera de respaldo (36×24) se escala a la misma caja 3:2
+  if (marco) { ctx.fillStyle = "#000"; ctx.fillRect(x - marco, y - marco, w + 2 * marco, h + 2 * marco); }
+  ctx.drawImage(src, x, y, w, h);
 }
 
 /* ════════════════════════════════════════════════════════════════════
@@ -2122,13 +2115,18 @@ function dibujarHUD(ctx, ahora) {
   barra(58, Combate.hpVis[0], Combate.hp[0], false);
   barra(W - 58 - anchoBarra, Combate.hpVis[1], Combate.hp[1], true);
 
-  // nombres + banderitas + goles
+  // nombres + banderitas + goles (bandera 24×16 ×1 en y = 42; el escudo 24×24, en el mismo sitio)
+  const insigniaHUD = (eq, x) => {
+    const src = getBandera(eq);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(src, x, 42, 24, src.height === 24 ? 24 : 16);
+  };
   ctx.font = "900 13px Consolas, monospace";
   ctx.fillStyle = "#fff"; ctx.textAlign = "left";
-  ctx.drawImage(getBandera(A.eq), 20, y + alto + 6, 21, 14);
+  insigniaHUD(A.eq, 20);
   ctx.fillText(`${A.eq.nombre.toUpperCase()}  ⚽${Combate.goles[0]}`, 46, y + alto + 17);
   ctx.textAlign = "right";
-  ctx.drawImage(getBandera(B.eq), W - 41, y + alto + 6, 21, 14);
+  insigniaHUD(B.eq, W - 44);
   ctx.fillText(`⚽${Combate.goles[1]}  ${B.eq.nombre.toUpperCase()}`, W - 46, y + alto + 17);
 
   // reloj central
@@ -2148,11 +2146,13 @@ function dibujarHUD(ctx, ahora) {
     ctx.font = "900 10px Consolas, monospace";
     ctx.textAlign = Juego.prediccion === 0 ? "left" : "right";
     const xTxt = Juego.prediccion === 0 ? 22 : W - 22;
+    // bajo la bandera (16 px) o el escudo (24 px, que termina en y = 66)
+    const yAp = pred.eq.tipo === "club" ? 76 : 66;
     ctx.fillStyle = "#3affd0";
-    ctx.fillText("▲ TU APUESTA", xTxt, 66);
+    ctx.fillText("▲ TU APUESTA", xTxt, yAp);
     if (riesgoTxt && !Juego.esLeyenda) {
       ctx.fillStyle = Juego.ronda === 3 ? "#ff5a5a" : "#ffc24a";
-      ctx.fillText("⚠ " + riesgoTxt, xTxt, 78);
+      ctx.fillText("⚠ " + riesgoTxt, xTxt, yAp + 12);
     }
   }
 }
@@ -2166,6 +2166,10 @@ function dibujarIntro(ctx, t) {
   }
   if (t > 150 && t < 1350) dibujarTextoGigante(ctx, "¡PELEA!", null, "#ff2e63");
 }
+
+// rótulo VS del diseño (docs/diseno, asset 45ffa3: 72×40)
+const IMG_VS = new Image();
+IMG_VS.src = "img/vs.png";
 
 // Pantalla VS ceremonial: banderas y peleadores entran, el VS estalla al centro
 function dibujarPantallaVS(ctx, t) {
@@ -2183,24 +2187,31 @@ function dibujarPantallaVS(ctx, t) {
   const p1 = easeOutCubic(clamp(t / 450, 0, 1));        // banderas
   const p2 = easeOutCubic(clamp((t - 220) / 500, 0, 1)); // peleadores
 
-  // banderas gigantes deslizándose desde los lados
+  // banderas ×7 (168×112, marco negro de 5 px) o escudos ×5 (120×120) deslizándose desde los lados
   const fw = 168, fh = 112, fy = 44;
   const fxA = lerp(-fw - 40, 54, p1);
   const fxB = lerp(W + 40, W - 54 - fw, p1);
-  ctx.fillStyle = "#000";
-  ctx.fillRect(fxA - 5, fy - 5, fw + 10, fh + 10);
-  ctx.fillRect(fxB - 5, fy - 5, fw + 10, fh + 10);
-  ctx.drawImage(getBandera(A.eq), fxA, fy, fw, fh);
-  ctx.drawImage(getBandera(B.eq), fxB, fy, fw, fh);
+  const insigniaVS = (eq, fx) => {
+    if (eq.tipo === "club") {
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(getBandera(eq), fx + 24, 40, 120, 120);
+    } else dibujarInsignia(ctx, eq, fx, fy, 7, 5);
+  };
+  insigniaVS(A.eq, fxA);
+  insigniaVS(B.eq, fxB);
 
-  // nombres bajo cada bandera
-  ctx.textAlign = "center";
-  ctx.font = "900 17px Consolas, monospace";
-  const nomY = fy + fh + 24;
-  ctx.fillStyle = "#000"; ctx.fillText(A.eq.nombre.toUpperCase(), fxA + fw / 2 + 2, nomY + 2);
-  ctx.fillStyle = "#fff"; ctx.fillText(A.eq.nombre.toUpperCase(), fxA + fw / 2, nomY);
-  ctx.fillStyle = "#000"; ctx.fillText(B.eq.nombre.toUpperCase(), fxB + fw / 2 + 2, nomY + 2);
-  ctx.fillStyle = "#fff"; ctx.fillText(B.eq.nombre.toUpperCase(), fxB + fw / 2, nomY);
+  ctx.save();
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  const textoSombra = (txt, x, y, px, color, sombra) => {
+    ctx.font = `${px}px 'Mundial Pixel', 'Press Start 2P', monospace`;
+    ctx.fillStyle = "#000"; ctx.fillText(txt, x + sombra, y + sombra);
+    ctx.fillStyle = color; ctx.fillText(txt, x, y);
+  };
+  // nombres bajo cada insignia (16 px, sombra de 2 px)
+  const nombreVS = (eq) => (eq.corto || eq.nombre).toUpperCase();
+  textoSombra(nombreVS(A.eq), fxA + fw / 2, 173, 16, "#fff", 2);
+  textoSombra(nombreVS(B.eq), fxB + fw / 2, 173, 16, "#fff", 2);
+  ctx.restore();
 
   // peleadores gigantes encarándose
   const esc = 6, pw = SPRITE_W * esc, ph = SPRITE_H * esc;
@@ -2211,23 +2222,22 @@ function dibujarPantallaVS(ctx, t) {
   ctx.drawImage(getSprite("idle", B.pal.c1, B.pal.c2), -pw / 2, H - ph - 4, pw, ph);
   ctx.restore();
 
-  // cabecera de ronda
-  ctx.font = "900 13px Consolas, monospace";
-  ctx.fillStyle = "#3affd0";
-  ctx.fillText(Combate.modoInca ? "🛕 DUELO DE LEYENDA" : `PELEA ${Juego.ronda} DE 3`, W / 2, 26);
+  ctx.save();
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  // cabecera de ronda (cian, 8 px)
+  textoSombra(Combate.modoInca ? "DUELO DE LEYENDA" : `PELEA ${Juego.ronda} DE 3`, W / 2, 16, 8, "#29d3ff", 1);
+  ctx.restore();
 
-  // VS estallando al centro
-  if (t > 650) {
+  // rótulo VS (img/vs.png ×3 = 216×120 en (212, 200)) estallando al centro
+  if (t > 650 && IMG_VS.complete && IMG_VS.naturalWidth) {
     const pv = clamp((t - 650) / 250, 0, 1);
     const escVS = 3.2 - 2.2 * easeOutCubic(pv);
     ctx.save();
-    ctx.translate(W / 2, 206);
+    ctx.imageSmoothingEnabled = false;
+    ctx.translate(W / 2, 260);
     ctx.scale(escVS, escVS);
     ctx.globalAlpha = Math.min(1, pv * 2.5);
-    ctx.font = "900 64px Consolas, monospace";
-    ctx.fillStyle = "#000"; ctx.fillText("VS", 5, 5);
-    ctx.fillStyle = "#ff2e63"; ctx.fillText("VS", 2, 2);
-    ctx.fillStyle = "#ffd400"; ctx.fillText("VS", 0, 0);
+    ctx.drawImage(IMG_VS, -108, -60, 216, 120);
     ctx.restore();
   }
   // flash del estallido
@@ -2235,11 +2245,13 @@ function dibujarPantallaVS(ctx, t) {
     ctx.fillStyle = `rgba(255,255,255,${0.65 * (1 - (t - 650) / 230)})`;
     ctx.fillRect(-14, -14, W + 28, H + 28);
   }
-  // invitación parpadeante
-  if (t > 1500 && Math.floor(t / 300) % 2 === 0) {
-    ctx.font = "900 13px Consolas, monospace";
-    ctx.fillStyle = "#fff";
-    ctx.fillText("¡QUE COMIENCE EL DUELO!", W / 2, H - 12);
+  // invitación parpadeante (parpadeo del diseño: 800 ms, opacidad 0,35 la mitad del ciclo)
+  if (t > 1500) {
+    ctx.save();
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.globalAlpha = Math.floor((t - 1500) / 400) % 2 === 0 ? 1 : 0.35;
+    textoSombra("¡QUE COMIENCE EL DUELO!", W / 2, 342, 8, "#fff", 1);
+    ctx.restore();
   }
 }
 
@@ -2273,7 +2285,9 @@ function dibujarPenales(ctx, paso) {
     const goles = lado === 0 ? paso.p1 : paso.p2;
     ctx.font = "900 14px Consolas, monospace"; ctx.textAlign = "left";
     ctx.fillStyle = "#fff";
-    ctx.drawImage(getBandera(eq), 90, yF - 12, 21, 14);
+    const ins = getBandera(eq);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(ins, 90, ins.height === 24 ? yF - 18 : yF - 14, 24, ins.height);
     ctx.fillText(eq.nombre.toUpperCase().slice(0, 14), 118, yF);
     ctx.textAlign = "right"; ctx.font = "900 20px Consolas, monospace";
     for (let r = 0; r < paso.n; r++) {
@@ -2831,12 +2845,9 @@ function generarCromo() {
   ctx.fillText(`★ CROMO DE COMBATE · ${COMPETICIONES[Juego.competicion].nombre} ★`, cw / 2, 98);
 
   // banderas y nombres
-  const fw = 150, fh = 100, fy = 122;
-  ctx.fillStyle = "#000";
-  ctx.fillRect(46, fy - 4, fw + 8, fh + 8);
-  ctx.fillRect(cw - 50 - fw - 4, fy - 4, fw + 8, fh + 8);
-  ctx.drawImage(getBandera(a), 50, fy, fw, fh);
-  ctx.drawImage(getBandera(b), cw - 50 - fw, fy, fw, fh);
+  const fw = 144, fh = 96, fy = 122;
+  dibujarInsignia(ctx, a, 50, fy, 6, 4);
+  dibujarInsignia(ctx, b, cw - 50 - fw, fy, 6, 4);
   ctx.font = "900 36px Consolas, monospace";
   ctx.fillStyle = "#000"; ctx.fillText("VS", cw / 2 + 2, fy + 64);
   ctx.fillStyle = "#ff2e63"; ctx.fillText("VS", cw / 2, fy + 62);
@@ -3436,8 +3447,9 @@ function dibujarCajaFifa(ctx, caja, eq, o) {
     return;
   }
 
-  ctx.drawImage(getBandera(eq), x + 6, y + 6, 21, 14);
-  ctx.strokeStyle = "#000"; ctx.lineWidth = 1; ctx.strokeRect(x + 6, y + 6, 21, 14);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(getBandera(eq), x + 5, y + 5, 24, 16);
+  ctx.strokeStyle = "#000"; ctx.lineWidth = 1; ctx.strokeRect(x + 4.5, y + 4.5, 25, 17);
 
   ctx.fillStyle = o.texto || "#e8e8f0"; ctx.textAlign = "left";
   ctx.font = "900 13px Consolas, monospace";
@@ -3493,6 +3505,7 @@ function dibujarCampeonFifa(ctx, ahora) {
   ctx.textAlign = "center"; ctx.fillStyle = "#ffd400";
   ctx.font = "900 13px Consolas, monospace";
   ctx.fillText("★ CAMPEÓN DEL MUNDO ★", x + w / 2, y + 22);
+  ctx.imageSmoothingEnabled = false;
   ctx.drawImage(getBandera(eq), x + w / 2 - 24, y + 30, 48, 32);
   ctx.strokeStyle = "#000"; ctx.lineWidth = 2;
   ctx.strokeRect(x + w / 2 - 24, y + 30, 48, 32);
