@@ -3,15 +3,18 @@
 // Uso:  node pruebas/probar_mf.mjs [--capturas <carpeta>]
 //
 //  · Levanta su propio servidor estático (sin dependencias) sobre la raíz del repo.
-//  · Juega las 4 combinaciones hasta el final: Champions / Mundial × Apuesta / Torneo
-//    (Torneo Champions "desde hoy", Torneo Mundial "desde cero" y además el "Mundial real").
-//  · Falla ante cualquier error de consola, excepción de la página o respuesta HTTP ≥ 400,
-//    y ante cualquier comprobación que no se cumpla.
-//  · Verifica los extras: Perú solo en el Mundial, matemática del duelo, perfiles, cromo,
-//    iniciales/TOP DEL DÍA, modo demo, Konami, Modo FIFA, Sonido.estadoMusica(), combos y
-//    remates forzados, "ver en pelea", semilla reproducible.
-//  · Mide la P(campeón) en vivo (2000 torneos por ronda en el Web Worker de motor2/).
-//  · Con --capturas guarda PNG a deviceScaleFactor 2 con nombres mf_*.png.
+//  · Pasada 1 (animaciones normales, capturas):
+//      extras (sonido procedural, Konami, Modo FIFA, modo demo con ruletas),
+//      Apuesta Champions con la rejilla hasta que termina la escalera,
+//      Apuesta Mundial con la leyenda de Perú, retirada, iniciales y TOP DEL DÍA,
+//      Admin Mundial con sorteo MANUAL (arrastrar y clic) hasta el campeón y las estadísticas,
+//      Admin Champions con sorteo AUTOMÁTICO hasta el campeón y las estadísticas,
+//      ACTUALIZAR DATOS con respuestas simuladas (la API no se llama de verdad).
+//  · Pasada 2 (prefers-reduced-motion, sin capturas): Admin Mundial con sorteo AUTOMÁTICO y
+//    Admin Champions con bombos MANUALES, las dos hasta el campeón.
+//  · Falla ante cualquier error de consola, excepción, respuesta HTTP ≥ 400, pedido a un host
+//    externo no simulado o comprobación que no se cumpla.
+//  · Con --capturas guarda PNG del escenario (deviceScaleFactor 2) con nombres mf_*.png.
 //
 // Playwright no es dependencia del juego: se usa el que tenga instalado la máquina.
 import http from "node:http";
@@ -32,8 +35,7 @@ if (CAPTURAS) fs.mkdirSync(CAPTURAS, { recursive: true });
 const TIPOS = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".png": "image/png",
-  ".svg": "image/svg+xml", ".ico": "image/x-icon", ".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".wav": "audio/wav",
-  ".txt": "text/plain; charset=utf-8",
+  ".svg": "image/svg+xml", ".ico": "image/x-icon", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8",
 };
 const servidor = http.createServer((req, res) => {
   const rel = decodeURIComponent(req.url.split("?")[0]);
@@ -45,7 +47,7 @@ const servidor = http.createServer((req, res) => {
   fs.createReadStream(archivo).pipe(res);
 });
 await new Promise((ok) => servidor.listen(0, "127.0.0.1", ok));
-const URL_JUEGO = `http://127.0.0.1:${servidor.address().port}/index.html`;
+const ORIGEN = `http://127.0.0.1:${servidor.address().port}`;
 
 /* — registro de fallos — */
 const errores = [];
@@ -56,105 +58,105 @@ function afirmar(cond, msg) {
   if (!cond) { fallos.push(msg); log("✘", msg); } else log("✔", msg);
 }
 
+const CLAVE = "clave-de-prueba-123";
+const EXTERNO = /^https?:\/\/(?!127\.0\.0\.1[:/])/;
 const navegador = await chromium.launch();
-const contexto = await navegador.newContext({ viewport: { width: 1360, height: 900 }, deviceScaleFactor: 2 });
-const page = await contexto.newPage();
-page.on("console", (m) => { if (m.type() === "error") errores.push(`consola: ${m.text()}`); });
-page.on("pageerror", (e) => errores.push(`excepción: ${e.message}`));
-page.on("response", (r) => { if (r.status() >= 400) errores.push(`HTTP ${r.status()}: ${r.url()}`); });
+let page; // página de la pasada en curso
+const consola = [];
+
+async function nuevaPagina(opciones) {
+  const ctx = await navegador.newContext({ viewport: { width: 1366, height: 900 }, ...opciones });
+  const p = await ctx.newPage();
+  p.on("console", (m) => { consola.push(m.text()); if (m.type() === "error") errores.push(`consola: ${m.text()}`); });
+  p.on("pageerror", (e) => errores.push(`excepción: ${e.message}`));
+  p.on("response", (r) => { if (r.status() >= 400) errores.push(`HTTP ${r.status()}: ${r.url()}`); });
+  p.on("request", (r) => {
+    if (/\.(mp3|ogg|wav|m4a|flac)(\?|$)/i.test(r.url())) errores.push(`audio externo pedido: ${r.url()}`);
+  });
+  // ningún host externo sin simular: el juego funciona con los datos del repo
+  await p.route(EXTERNO, (r) => { errores.push(`pedido externo no simulado: ${r.request().url()}`); r.abort(); });
+  await p.goto(`${ORIGEN}/index.html`);
+  await p.waitForFunction(() => window.__mfListo === true, null, { timeout: 30000 });
+  return p;
+}
 
 const capturas = [];
-async function captura(nombre, opciones = {}) {
+async function captura(nombre) {
   if (!CAPTURAS) return;
   const ruta = path.join(CAPTURAS, `mf_${nombre}.png`);
-  // que un aviso (toast) pasajero no tape la captura
-  if (nombre !== "ERROR") {
-    await page.waitForFunction(() => !document.querySelector("#toast")?.classList.contains("visible"),
-      null, { timeout: 8000 }).catch(() => {});
-  }
-  await page.waitForTimeout(250);
-  await page.screenshot({ path: ruta, ...opciones });
+  await page.waitForFunction(() => !document.querySelector("#toast")?.classList.contains("visible"),
+    null, { timeout: 8000 }).catch(() => {});
+  await page.waitForTimeout(200);
+  await page.locator("#escenario").screenshot({ path: ruta });
   capturas.push(ruta);
   log("📸", path.basename(ruta));
 }
 const evaluar = (fn, arg) => page.evaluate(fn, arg);
 const esperar = (fn, arg, timeout = 60000) => page.waitForFunction(fn, arg, { timeout });
+const fase = (f) => esperar((x) => Juego.fase === x, f, 120000);
+const quieto = () => esperar(() => !Admin.corre, null, 60000);
+const accion = (txt) => page.locator("#adm-acciones button", { hasText: new RegExp(`^${txt}$`) }).click();
+const llave = (txt) => page.locator("#llv-botones button", { hasText: new RegExp(`^${txt}$`) }).click();
+const hayLlave = (txt) => evaluar((t) => [...document.querySelectorAll("#llv-botones button")].some((b) => b.textContent === t), txt);
+const panelActivo = (sel) => evaluar((s) => document.querySelector(s).classList.contains("activa"), sel);
 
-async function irAlSelector() {
+async function irAlJuego() {
   await page.click(".nav-btn-juego");
   await page.waitForSelector("#pantalla-juego.activa");
-  await page.waitForSelector("#fase-start.activa");
-  await page.click("#btn-start");
-  await page.waitForSelector("#fase-selector.activa");
+  await fase("start");
 }
-async function esperarPrediccion() {
-  await page.waitForSelector("#panel-prediccion:not(.oculto)", { timeout: 30000 });
-  await page.waitForTimeout(300);
+async function elegirComp(comp) {
+  await page.click(`#btn-${comp}`);
+  await fase("seleccion");
+  await page.waitForTimeout(400); // transición pixelada
 }
-async function llenarIniciales(letras = "MFT") {
+async function volverAInicio() {
+  await page.click("#adm-salir");
+  await fase("seleccion");
+  await page.click("#sel-inicio");
+  await fase("start");
+}
+// índices de la rejilla: el de más Elo (1P) y el de menos (2P)
+const extremos = () => evaluar(() => {
+  const e = SELECCIONES.map((x, i) => [x.elo, i]).sort((a, b) => b[0] - a[0]);
+  return [e[0][1], e.at(-1)[1]];
+});
+async function elegirEnRejilla(i1, i2) {
+  await page.click(`#sel-rejilla .sel-casilla >> nth=${i1}`);
+  await page.click(`#sel-rejilla .sel-casilla >> nth=${i2}`);
+  await page.mouse.move(5, 5);
+  const sel = await evaluar(() => [Sel.p1, Sel.p2]);
+  afirmar(sel[0] === i1 && sel[1] === i2, `rejilla: quedan elegidos 1P y 2P (${sel.join(" vs ")})`);
+}
+async function llenarIniciales(letras) {
   await page.waitForSelector("#panel-iniciales.activa", { timeout: 10000 });
   for (const l of letras) await page.keyboard.press(`Key${l}`);
   await page.keyboard.press("Enter");
-  // el panel sin .activa queda oculto: se espera la clase, no la visibilidad
-  await page.waitForFunction(() => !document.querySelector("#panel-iniciales").classList.contains("activa"));
-}
-// juega una ronda ya en predicción: elige el lado de Perú si está (la leyenda gana) o A
-async function jugarRonda() {
-  const lado = await evaluar(() => (Juego.esLeyenda ? Juego.ladoLeyenda : 0));
-  await page.click(lado === 0 ? "#carta-a" : "#carta-b");
-  await page.waitForSelector("#fase-resultado.activa", { timeout: 120000 });
-  await page.waitForTimeout(300);
-}
-// sigue la escalera hasta que termina (GAME OVER, victoria total o retirada) y vuelve al START
-async function terminarEscalera() {
-  for (let i = 0; i < 4; i++) {
-    if (await evaluar(() => document.querySelector("#panel-iniciales").classList.contains("activa"))) await llenarIniciales();
-    const texto = await page.textContent("#btn-continuar");
-    await page.click("#btn-continuar");
-    if (/VOLVER AL START/.test(texto)) { await page.waitForSelector("#fase-start.activa"); return texto; }
-    await esperarPrediccion();
-    await jugarRonda();
-  }
-  throw new Error("la escalera no terminó en 3 rondas");
-}
-async function esperarTorneoQuieto() {
-  await esperar(() => window.__estadoTorneo().pidiendo === 0, null, 60000);
-  await page.waitForTimeout(250);
-}
-async function torneoHastaElFinal() {
-  await evaluar(() => { window.__torneoTurbo = true; });
-  await page.click("#t-auto");
-  await esperar(() => window.__estadoTorneo().terminado, null, 240000);
-  await page.waitForSelector("#panel-campeon:not(.oculto)", { timeout: 15000 });
-  await page.waitForTimeout(1200); // confeti en el aire
-  return evaluar(() => window.__estadoTorneo());
+  await esperar(() => !document.querySelector("#panel-iniciales").classList.contains("activa"));
 }
 
 try {
-  await page.goto(URL_JUEGO);
-  await esperar(() => window.__mfListo === true, null, 30000);
+  /* ════════════════ PASADA 1: animaciones normales y capturas ════════════════ */
+  page = await nuevaPagina({ deviceScaleFactor: 2 });
   log("juego cargado (Motor2 listo)");
 
-  /* ── 1. extras globales: música, Konami, modo demo ───────────────── */
-  const musica = await evaluar(() => Sonido.estadoMusica());
-  afirmar(musica && typeof musica === "object", "Sonido.estadoMusica() responde");
+  /* ── 1. sonido procedural, Konami, Modo FIFA ───────────────────────── */
+  const audio = await evaluar(() => ({
+    estado: Sonido.estadoMusica(), etiquetas: document.querySelectorAll("audio, video").length,
+    pie: document.querySelector("#pie").textContent,
+  }));
+  afirmar(audio.estado && "chiptune" in audio.estado && audio.etiquetas === 0,
+    "audio: Sonido.estadoMusica() responde y no hay <audio>/<video> en la página");
+  afirmar(/procedural/i.test(audio.pie) && !/capcom|street fighter/i.test(audio.pie), "pie: audio 100 % procedural, sin créditos de terceros");
+  await page.click("#btn-mute");
+  const mute = await evaluar(() => Sonido.estadoMusica().muteado);
+  await page.click("#btn-mute");
+  afirmar(mute === true && (await evaluar(() => Sonido.estadoMusica().muteado)) === false, "el botón de sonido silencia y reactiva");
   const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "KeyB", "KeyA"];
   for (const k of KONAMI) await page.keyboard.press(k);
   afirmar(await evaluar(() => Juego.modoGigante === true), "Konami activa el modo gigante");
   for (const k of KONAMI) await page.keyboard.press(k);
   afirmar(await evaluar(() => Juego.modoGigante === false), "Konami otra vez lo desactiva");
-  await evaluar(() => { window.__demoMs = 1200; programarDemo(); });
-  await page.waitForSelector("#banner-demo:not(.oculto)", { timeout: 15000 });
-  await page.waitForTimeout(1800);
-  afirmar(await evaluar(() => Demo.activo && Juego.demo), "el modo demo arranca solo tras la inactividad");
-  await page.keyboard.press("Shift");
-  await esperar(() => !Demo.activo, null, 5000);
-  afirmar(true, "una tecla corta el modo demo");
-  await evaluar(() => { window.__demoMs = 10 * 60 * 1000; programarDemo(); }); // que no vuelva durante la prueba
-
-  /* ── 2. Modo FIFA (pantalla secreta) ─────────────────────────────── */
-  await page.click('.nav-btn[data-pantalla="inicio"]');
-  await page.waitForSelector("#pantalla-inicio.activa");
   await evaluar(() => document.querySelector("#btn-modo-fifa").click());
   await page.waitForSelector("#pantalla-fifa.activa");
   for (let r = 0; r < 5; r++) {
@@ -165,209 +167,419 @@ try {
   afirmar(await evaluar(() => !!Fifa.campeon), "Modo FIFA: 5 rondas hasta el campeón");
   await page.click("#fifa-salir");
   await page.waitForSelector("#pantalla-inicio.activa");
-  // el aviso del campeón dura 4,6 s: que no salga en las capturas siguientes
   await page.waitForFunction(() => !document.querySelector("#toast")?.classList.contains("visible"), null, { timeout: 10000 });
 
-  /* ── 3. APUESTA · CHAMPIONS ─────────────────────────────────────── */
-  await irAlSelector();
-  await captura("selector");
-  await page.click('[data-comp="champions"]');
-  await page.waitForSelector("#selector-paso-modo:not(.oculto)");
-  await captura("selector_modo");
-  await evaluar(() => { window.__peruTest = true; }); // en la Champions NO debe aparecer Perú
-  await page.click('[data-modo="apuesta"]');
-  await esperarPrediccion();
-  const duelo = await evaluar(() => ({ a: Juego.equipoA, b: Juego.equipoB, leyenda: Juego.esLeyenda, chip: document.querySelector("#comp-chip").textContent }));
-  afirmar(!duelo.leyenda && duelo.a.code !== "PER" && duelo.b.code !== "PER", "Champions: sin Perú aunque __peruTest esté activo");
-  afirmar(duelo.a.tipo === "club" && duelo.b.tipo === "club", `Champions: las ruletas eligen clubes (${duelo.a.code} vs ${duelo.b.code})`);
-  afirmar(/CHAMPIONS/.test(duelo.chip), "chip de competición visible sobre las ruletas");
+  /* ── 2. modo demo: arranca solo, usa las ruletas y una tecla lo corta ── */
+  await irAlJuego();
+  await captura("inicio");
+  await evaluar(() => { window.__demoMs = 1200; window.__velocidadCombate = 1; programarDemo(); });
+  await page.waitForSelector("#banner-demo:not(.oculto)", { timeout: 15000 });
+  await page.waitForTimeout(2600);
+  const demo = await evaluar(() => ({ activo: Demo.activo && Juego.demo, fase: Juego.fase }));
+  afirmar(demo.activo && ["ruletas", "prediccion", "combate"].includes(demo.fase), `el modo demo arranca solo y juega con las ruletas (${demo.fase})`);
+  await captura("demo_ruletas");
+  await page.keyboard.press("Shift");
+  await esperar(() => !Demo.activo, null, 5000);
+  afirmar(await evaluar(() => Juego.fase === "start"), "una tecla corta el modo demo y vuelve a INICIO");
+  await evaluar(() => { window.__demoMs = 30 * 60 * 1000; programarDemo(); }); // que no vuelva durante la prueba
+
+  /* ── 3. APUESTA · CHAMPIONS con la rejilla, hasta el final de la escalera ── */
+  await elegirComp("champions");
+  const rejC = await evaluar(() => ({
+    n: document.querySelectorAll("#sel-rejilla .sel-casilla").length,
+    peru: SELECCIONES.some((e) => e.code === "PER"), clubes: SELECCIONES.every((e) => e.tipo === "club"),
+  }));
+  afirmar(rejC.n === 36 && !rejC.peru && rejC.clubes, "Champions: rejilla de 36 clubes, sin Perú");
+  await page.hover("#sel-rejilla .sel-casilla >> nth=3");
+  await page.waitForTimeout(250);
+  const ficha = await evaluar(() => ({
+    elo: document.querySelector("#ficha-elo").textContent, atq: document.querySelector("#ficha-atq").textContent,
+    def: document.querySelector("#ficha-def").textContent, forma: document.querySelector("#ficha-forma").children.length,
+    nombre: document.querySelector("#sel-nombre").textContent, eloDato: SELECCIONES[3].elo,
+  }));
+  afirmar(+ficha.elo === ficha.eloDato && /\d/.test(ficha.atq) && /\d/.test(ficha.def) && ficha.forma === 5,
+    `ficha al pasar el mouse: ${ficha.nombre.trim()} · Elo ${ficha.elo} · ataque ${ficha.atq} · defensa ${ficha.def} · forma (5)`);
+  await captura("seleccion_champions");
+  await page.mouse.move(5, 5);
+  await evaluar(() => { window.__peruTest = true; }); // en la Champions no debe irrumpir Perú
+  let [fuerte, debil] = await extremos();
+  let finC = "";
+  for (let ronda = 1; ronda <= 3; ronda++) {
+    await elegirEnRejilla(fuerte, debil);
+    await evaluar((r) => { window.__velocidadCombate = r === 1 ? 1 : 14; }, ronda);
+    await page.click("#sel-play");
+    if (ronda === 1) {
+      await fase("combate");
+      afirmar(await evaluar(() => !Juego.esLeyenda && Juego.equipoA.tipo === "club"), "Champions: PLAY va directo al combate, sin Perú");
+      await page.waitForTimeout(2350); await captura("vs_champions");
+      await page.waitForTimeout(5000); await captura("combate_champions");
+      await evaluar(() => { window.__velocidadCombate = 14; window.__peruTest = false; });
+    }
+    await fase("resultado");
+    await page.waitForTimeout(400);
+    const r = await evaluar(() => ({ m: Juego.resultado.marcador, ga: Juego.resultado.golesA, gb: Juego.resultado.golesB, boton: document.querySelector("#btn-continuar").textContent }));
+    afirmar(r.ga <= 9 && r.gb <= 9, `Champions ronda ${ronda}: ${r.m} → ${r.boton.trim()}`);
+    if (ronda === 1) {
+      await captura("resultado_champions");
+      await page.click("#btn-matematica");
+      await page.waitForSelector("#panel-matematica.activa");
+      afirmar(await evaluar(() => document.querySelector("#mate-contenido").textContent.length > 50), "panel de la matemática con probabilidades de Motor2");
+      await page.click("#btn-mate-cerrar");
+      await page.click("#btn-cromo");
+      await page.waitForSelector("#panel-cromo.activa", { timeout: 10000 });
+      afirmar(await evaluar(() => document.querySelector("#cromo-img").src.startsWith("data:image/png")), "cromo descargable generado");
+      await captura("cromo");
+      await page.click("#cromo-cerrar");
+    }
+    if (await panelActivo("#panel-iniciales")) await llenarIniciales("UCL");
+    finC = await page.textContent("#btn-continuar");
+    await page.click("#btn-continuar");
+    if (/START/.test(finC)) break;
+    await fase("seleccion");
+    await page.waitForTimeout(400);
+    if (ronda === 1) await captura("seleccion_riesgo");
+  }
+  await fase("start");
+  afirmar(/START/.test(finC), `Apuesta Champions jugada hasta el final de la escalera (${finC.trim()})`);
+
+  /* ── 4. APUESTA · MUNDIAL: rejilla, leyenda de Perú, retirada, TOP DEL DÍA ── */
+  await elegirComp("mundial");
+  afirmar(await evaluar(() => document.querySelectorAll("#sel-rejilla .sel-casilla").length === 48), "Mundial: rejilla de 48 selecciones");
+  [fuerte, debil] = await extremos();
+  await page.hover(`#sel-rejilla .sel-casilla >> nth=${fuerte}`);
+  await page.waitForTimeout(250);
+  await captura("seleccion_mundial");
+  await elegirEnRejilla(fuerte, debil);
+  await evaluar(() => { window.__velocidadCombate = 1; });
+  await page.click("#sel-play");
+  await fase("combate");
+  await page.waitForTimeout(2350); await captura("vs_mundial");
+  await page.waitForTimeout(5000); await captura("combate_mundial");
+  await evaluar(() => { window.__velocidadCombate = 14; });
+  await fase("resultado");
+  let boton = await page.textContent("#btn-continuar");
+  log("Mundial ronda 1:", await evaluar(() => Juego.resultado.marcador), "→", boton.trim());
+  await page.click("#btn-continuar");
+  if (/START/.test(boton)) { await fase("start"); await elegirComp("mundial"); } else await fase("seleccion");
+  // la leyenda: con __peruTest el PLAY trae a Perú y vuelven las cartas de predicción
+  await evaluar(() => { window.__peruTest = true; });
+  await elegirEnRejilla(fuerte, debil);
+  await page.click("#sel-play");
+  await page.waitForSelector("#panel-prediccion:not(.oculto)", { timeout: 30000 });
   await evaluar(() => { window.__peruTest = false; });
-  await captura("apuesta");
+  const ley = await evaluar(() => ({ ley: Juego.esLeyenda, b: Juego.equipoB.code, lado: Juego.ladoLeyenda }));
+  afirmar(ley.ley && ley.b === "PER", "Mundial: irrumpe la leyenda de Perú como rival de 1P");
+  await page.waitForTimeout(400);
+  await captura("leyenda_peru");
   await page.click("#btn-perfiles");
   await page.waitForSelector("#panel-perfiles.activa");
-  afirmar(await evaluar(() => /ELO/.test(document.querySelector("#panel-perfiles").textContent)), "perfiles de juego con Elo y λ de Motor2");
+  afirmar(await evaluar(() => /ELO/i.test(document.querySelector("#perfiles-contenido").textContent)), "perfiles de la leyenda con Elo");
   await page.click("#perfiles-cerrar");
-  // pelea a velocidad normal para la captura, con combo y remate forzados
-  await evaluar(() => { window.__comboTest = "energia"; window.__fatalityTest = 1; window.__velocidadCombate = 1; });
-  await page.click("#carta-a");
-  await page.waitForTimeout(5200);
-  await captura("pelea");
-  await evaluar(() => { window.__velocidadCombate = 14; });
-  await page.waitForSelector("#fase-resultado.activa", { timeout: 120000 });
-  await evaluar(() => { delete window.__comboTest; delete window.__fatalityTest; });
-  const res1 = await evaluar(() => ({ m: Juego.resultado.marcador, g: Juego.resultado.ganador.nombre, ga: Juego.resultado.golesA, gb: Juego.resultado.golesB }));
-  afirmar(res1.ga <= 9 && res1.gb <= 9, `Champions: marcador razonable de Motor2 (${res1.m}, gana ${res1.g})`);
-  await page.click("#btn-matematica");
-  await page.waitForSelector("#panel-matematica.activa");
-  afirmar(await evaluar(() => /CUOTAS/.test(document.querySelector("#mate-contenido").textContent)), "panel de la matemática con probabilidades y cuotas de Motor2");
-  await page.click("#btn-mate-cerrar");
-  await page.click("#btn-cromo");
-  await page.waitForSelector("#panel-cromo.activa", { timeout: 10000 });
-  afirmar(await evaluar(() => document.querySelector("#cromo-img").src.startsWith("data:image/png")), "cromo descargable generado");
-  await page.click("#cromo-cerrar");
-  const finChampions = await terminarEscalera();
-  afirmar(true, `Apuesta Champions jugada hasta el final (${finChampions.trim()})`);
-
-  /* ── 4. APUESTA · MUNDIAL con el easter egg de Perú → retirada → iniciales ─ */
-  await page.click("#btn-start");
-  await page.waitForSelector("#fase-selector.activa");
-  await page.click('[data-comp="mundial"]');
-  await page.waitForSelector("#selector-paso-modo:not(.oculto)");
-  await evaluar(() => { window.__peruTest = true; window.__velocidadCombate = 14; });
-  await page.click('[data-modo="apuesta"]');
-  await esperarPrediccion();
-  const dueloM = await evaluar(() => ({ a: Juego.equipoA.code, b: Juego.equipoB.code, leyenda: Juego.esLeyenda, tipo: Juego.equipoA.tipo }));
-  afirmar(dueloM.leyenda && (dueloM.a === "PER" || dueloM.b === "PER"), `Mundial: aparece Perú con __peruTest (${dueloM.a} vs ${dueloM.b})`);
-  await evaluar(() => { window.__peruTest = false; });
-  await jugarRonda();
-  afirmar(await evaluar(() => /ACERTASTE/.test(document.querySelector("#res-titulo").textContent)), "la leyenda inca gana y la predicción acierta");
-  await page.click("#btn-matematica");
-  await page.waitForSelector("#panel-matematica.activa");
-  await page.click("#btn-mate-cerrar");
-  await page.click("#btn-retirarse");
-  await llenarIniciales("MFT");
-  const finMundial = await terminarEscalera();
-  afirmar(/START/.test(finMundial), "Apuesta Mundial jugada hasta el final (retirada con bote)");
-  afirmar(await evaluar(() => /MFT/.test(document.querySelector("#tabla-campeones").textContent)), "las iniciales entran al TOP DEL DÍA");
-
-  /* ── 5. TORNEO · CHAMPIONS desde hoy ───────────────────────────── */
-  await page.click("#btn-start");
-  await page.waitForSelector("#fase-selector.activa");
-  await page.click('[data-comp="champions"]');
-  await page.waitForSelector("#selector-paso-modo:not(.oculto)");
-  await page.click("#btn-torneo-hoy");
-  await page.waitForSelector("#pantalla-torneo.activa");
-  await esperarTorneoQuieto();
-  let et = await evaluar(() => window.__estadoTorneo());
-  afirmar(et.hechas > 0 && et.reales === et.hechas, `Champions desde hoy: ${et.reales} jornadas reales cargadas solas`);
-  const zonas = await evaluar(() => ["octavos", "playoff", "eliminado"].map(z => document.querySelectorAll(`#t-tabla .t-fila.z-${z}`).length));
-  afirmar(zonas.join() === "8,16,12", `tabla de 36 con zonas 1-8 / 9-24 / 25-36 (${zonas.join("/")})`);
-  const antes = await evaluar(() => Torneo.estado.tabla.map(f => `${f.id}:${f.pj}:${f.pts}`).join());
-  const pcAntes = await evaluar(() => JSON.stringify(ultimaProbabilidad()));
-  await page.click("#t-siguiente");
-  await esperarTorneoQuieto();
-  await page.waitForTimeout(900); // las filas terminan de deslizarse
-  const despues = await evaluar(() => Torneo.estado.tabla.map(f => `${f.id}:${f.pj}:${f.pts}`).join());
-  const pcDespues = await evaluar(() => JSON.stringify(ultimaProbabilidad()));
-  afirmar(antes !== despues && pcAntes !== pcDespues, "tras SIGUIENTE cambian la tabla y la P(campeón)");
-  const flechas = await evaluar(() => document.querySelectorAll("#t-tabla .tf-flecha.sube, #t-tabla .tf-flecha.baja").length);
-  afirmar(flechas > 0, `la tabla marca subidas y bajadas (${flechas} flechas)`);
-  await captura("tabla_liga");
-  // panel de equipo desde el top 10
-  await page.click("#t-top .t-top-fila");
-  await page.waitForSelector("#panel-equipo:not(.oculto)");
-  const pe = await evaluar(() => ({ txt: document.querySelector("#pe-datos").textContent, pc: document.querySelector("#pe-pc").textContent }));
-  afirmar(/ELO/.test(pe.txt) && /λ ATAQUE/.test(pe.txt) && /RACHA/.test(pe.txt) && /%/.test(pe.pc), `panel de equipo con Elo, λ, racha y P(campeón) ${pe.pc}`);
-  await captura("panel_equipo");
-  await page.click("#pe-cerrar");
-  // un partido minuto a minuto y luego en pelea (si hay un empate, mejor: prueba el "¡EMPATE!")
-  const iEmpate = await evaluar(() => {
-    const h = Torneo.estado.historial.at(-1);
-    return Math.max(0, h.partidos.findIndex(p => p.gl === p.gv));
-  });
-  await page.click(`#t-partidos .t-partido[data-i="${iEmpate}"]`);
-  await page.waitForSelector("#panel-partido.activa");
-  await page.waitForTimeout(1600);
-  await captura("partido");
-  const esEmpate = await evaluar(() => Fifa.panel.res.ganadorIdx == null);
-  await page.click("#partido-pelea");
-  await page.waitForSelector("#fase-resultado.activa.exhibicion, #fase-resultado.exhibicion.activa", { timeout: 120000 });
-  const titulo = await page.textContent("#res-titulo");
-  afirmar(esEmpate ? /EMPATE/.test(titulo) : /GANA/.test(titulo), `"ver en pelea" respeta el resultado del torneo (${titulo.trim()})`);
-  await captura("exhibicion");
+  await page.click(ley.lado === 1 ? "#carta-b" : "#carta-a");
+  await fase("resultado");
+  afirmar(await evaluar(() => /ACERTASTE|VICTORIA/.test(document.querySelector("#res-titulo").textContent)), "la leyenda inca gana y la predicción acierta");
+  if (await page.isVisible("#btn-retirarse")) {
+    await page.click("#btn-retirarse");
+    await llenarIniciales("MFT");
+  } else if (await panelActivo("#panel-iniciales")) {
+    await llenarIniciales("MFT");
+  }
+  boton = await page.textContent("#btn-continuar");
   await page.click("#btn-continuar");
-  await page.waitForSelector("#pantalla-torneo.activa");
-  afirmar(await evaluar(() => window.__estadoTorneo().hechas) === et.hechas + 1, "VOLVER AL TORNEO conserva el torneo en curso");
-  et = await torneoHastaElFinal();
-  afirmar(et.terminado && !!et.campeon, `Torneo Champions hasta la final: campeón ${et.campeon}`);
-  const coherente = await evaluar(() => {
-    const f = Torneo.estado.cuadro.final[0];
-    const ult = Torneo.curva.at(-1).p;
-    return f.ganador === Torneo.estado.campeon && ult[Torneo.estado.campeon] === 1 && Torneo.curva.length === Torneo.rondas.length + 1;
+  await fase("start");
+  afirmar(/START/.test(boton), `Apuesta Mundial jugada hasta el final (${boton.trim()})`);
+  await page.click("#btn-record");
+  await page.waitForSelector("#panel-top.activa");
+  afirmar(await evaluar(() => /MFT/.test(document.querySelector("#tabla-campeones").textContent)), "las iniciales entran al TOP DEL DÍA");
+  await captura("top_del_dia");
+  await page.click("#top-cerrar");
+
+  /* ── 5. ADMIN · MUNDIAL con sorteo MANUAL, hasta el campeón ─────────── */
+  await elegirComp("mundial");
+  await page.click("#sel-admin");
+  await fase("admin");
+  await page.waitForTimeout(500);
+  await captura("admin_sorteo_mundial_vacio");
+  await accion("MANUAL");
+  // bombo por bombo, grupo A → L; anfitriones en A, B y D como en el sorteo real.
+  // Los tres primeros se arrastran (HTML5 drag & drop); el resto, clic en la bandera y clic en el grupo.
+  const destino = await evaluar(() => {
+    const D = DATOS.mundial.equipos;
+    return [1, 2, 3, 4].map((b) => {
+      const lista = D.map((e, i) => [e, i]).filter(([e]) => e.bombo === b);
+      if (b > 1) return lista.map(([, i]) => i);
+      const host = (id) => lista.find(([e]) => e.id === id)[1];
+      const resto = lista.filter(([e]) => !["mex", "can", "usa"].includes(e.id)).map(([, i]) => i);
+      return [host("mex"), host("can"), resto[0], host("usa"), ...resto.slice(1)];
+    });
   });
-  afirmar(coherente, "campeón = ganador de la final y curva de P(campeón) completa");
-  await captura("celebracion");
-  await page.click("#pc-cuadro");
-  await page.waitForSelector("#panel-campeon.oculto", { state: "attached" });
-  await captura("cuadro");
-
-  /* ── 6. TORNEO · MUNDIAL desde cero (+ semilla reproducible) ───── */
-  await page.click("#t-salir");
-  await page.waitForSelector("#pantalla-juego.activa");
-  await page.waitForSelector("#fase-start.activa");
-  await page.click("#btn-start");
-  await page.waitForSelector("#fase-selector.activa");
-  await page.click('[data-comp="mundial"]');
-  await page.waitForSelector("#selector-paso-modo:not(.oculto)");
-  await page.click("#btn-torneo-cero");
-  await page.waitForSelector("#pantalla-torneo.activa");
-  await esperarTorneoQuieto();
-  await page.keyboard.press("Space"); // ESPACIO = siguiente ronda
-  await esperarTorneoQuieto();
-  await page.click("#t-siguiente");
-  await esperarTorneoQuieto();
-  const grupos = await evaluar(() => ({ g: document.querySelectorAll(".t-grupo").length, t: document.querySelectorAll("#t-terceros .t-gfila").length, h: window.__estadoTorneo().hechas }));
-  afirmar(grupos.g === 12 && grupos.t === 12 && grupos.h === 2, "Mundial: 12 grupos y ranking de terceros tras 2 fechas");
-  await captura("grupos_mundial", { fullPage: true });
-  et = await torneoHastaElFinal();
-  afirmar(et.terminado && !!et.campeon, `Torneo Mundial desde cero hasta la final: campeón ${et.campeon}`);
-  await page.click("#pc-cuadro");
-  await captura("cuadro_mundial");
-  // misma semilla = mismo torneo
-  const campeones = [];
-  for (let k = 0; k < 2; k++) {
-    await page.click("#t-nueva"); // otra semilla al azar, para que escribir 4242 sea un cambio
-    await esperarTorneoQuieto();
-    await page.fill("#t-semilla", "4242");
-    await page.press("#t-semilla", "Enter");
-    await esperarTorneoQuieto();
-    const e = await torneoHastaElFinal();
-    campeones.push(e.campeon);
-    await page.click("#pc-cuadro");
+  let arrastres = 0;
+  for (let b = 0; b < 4; b++) for (let g = 0; g < 12; g++) {
+    const i = destino[b][g];
+    if (arrastres < 3) {
+      await page.locator(`.adm-bombo button[data-i="${i}"]`).dragTo(page.locator(`.adm-grupo[data-g="${g}"]`));
+      arrastres++;
+    } else {
+      await page.click(`.adm-bombo button[data-i="${i}"]`);
+      await page.click(`.adm-grupo[data-g="${g}"]`);
+    }
+    if (b === 1 && g === 5) await captura("admin_sorteo_mundial_manual");
   }
-  afirmar(campeones[0] === campeones[1], `semilla 4242 dos veces → mismo campeón (${campeones.join(" = ")})`);
+  const man = await evaluar(() => ({ n: Admin.grupos.flat().length, ok: Admin.grupos.every((g) => g.length === 4), modo: Admin.modo }));
+  afirmar(man.n === 48 && man.ok && man.modo === "manual", "sorteo manual: 48 selecciones arrastradas o colocadas en 12 grupos de 4");
+  await captura("admin_sorteo_mundial_completo");
+  await accion("IR A GRUPOS");
+  await page.waitForTimeout(500);
+  for (let j = 1; j <= 3; j++) {
+    await accion("SIMULAR JORNADA");
+    if (j === 2) { await page.waitForTimeout(700); await captura("admin_grupos_animacion"); }
+    await quieto();
+    await page.waitForTimeout(300);
+  }
+  const filas = await evaluar(() => document.querySelectorAll(".adm-tg .fila").length);
+  afirmar(filas === 48, `fase de grupos: 12 tablas de 4 (${filas} filas)`);
+  await captura("admin_grupos_fin");
+  await page.click('.adm-tg[data-l="A"] .fila >> nth=0');
+  await page.waitForTimeout(300);
+  afirmar(await panelActivo("#adm-panel"), "panel del equipo con su Elo ronda a ronda");
+  await captura("admin_panel_equipo");
+  await page.keyboard.press("Escape");
+  await adminLlaves("mundial", true);
 
-  /* ── 7. TORNEO · MUNDIAL REAL (los 104 partidos reales) ─────────── */
-  await page.click("#t-salir");
-  await page.waitForSelector("#fase-start.activa");
-  await page.click("#btn-start");
-  await page.waitForSelector("#fase-selector.activa");
-  await page.click('[data-comp="mundial"]');
-  await page.waitForSelector("#selector-paso-modo:not(.oculto)");
-  await page.click("#btn-torneo-hoy");
-  await page.waitForSelector("#pantalla-torneo.activa");
-  await esperarTorneoQuieto();
-  et = await torneoHastaElFinal();
-  const real = await evaluar(() => {
-    const f = PARAMS.mundial.torneo.partidos.find(p => p.fase === "final");
-    const gl = f.gl120 != null ? f.gl120 : f.gl, gv = f.gv120 != null ? f.gv120 : f.gv;
-    return gl > gv ? f.local : gl < gv ? f.visita : (f.pen_l > f.pen_v ? f.local : f.visita);
+  /* ── 6. ADMIN · CHAMPIONS con sorteo AUTOMÁTICO, hasta el campeón ────── */
+  await volverAInicio();
+  await elegirComp("champions");
+  await page.click("#sel-admin");
+  await fase("admin");
+  await page.waitForTimeout(400);
+  await accion("SORTEO AUTOMÁTICO");
+  await page.waitForTimeout(1200);
+  await captura("admin_bombos_animacion");
+  await esperar(() => !Admin.corre && Admin.n === 36);
+  await captura("admin_bombos");
+  await accion("VER RIVALES");
+  await page.waitForTimeout(500);
+  await captura("admin_rivales");
+  await accion("REVELAR TODO");
+  await esperar(() => Admin.vistos === 36);
+  await validarRivales();
+  await accion("IR A LA LIGA");
+  await page.waitForTimeout(400);
+  for (let j = 1; j <= 8; j++) {
+    await accion("SIMULAR JORNADA");
+    if (j === 5) { await page.waitForTimeout(500); await captura("admin_liga_animacion"); }
+    await quieto();
+    await page.waitForTimeout(200);
+  }
+  const liga = await evaluar(() => document.querySelectorAll(".adm-liga .fila").length);
+  afirmar(liga === 36, `fase de liga: tabla de 36 (${liga})`);
+  await captura("admin_liga_fin");
+  await adminLlaves("champions", true);
+
+  /* ── 7. ACTUALIZAR DATOS con API-Football simulada ───────────────── */
+  await volverAInicio();
+  await probarActualizarDatos();
+
+  /* ════════════════ PASADA 2: movimiento reducido, los otros sorteos ════════════════ */
+  await page.context().close();
+  page = await nuevaPagina({ reducedMotion: "reduce" });
+  log("pasada 2 (prefers-reduced-motion)");
+  await evaluar(() => { window.__demoMs = 30 * 60 * 1000; programarDemo(); window.__velocidadCombate = 14; });
+  await irAlJuego();
+
+  // Mundial con sorteo AUTOMÁTICO: bombos, anfitriones y confederaciones
+  await elegirComp("mundial");
+  await page.click("#sel-admin");
+  await fase("admin");
+  await accion("SORTEO AUTOMÁTICO");
+  await esperar(() => !Admin.corre && Admin.grupos.flat().length === 48);
+  const reglas = await evaluar(() => {
+    const D = DATOS.mundial.equipos, G = Admin.grupos, malos = [];
+    G.forEach((g, k) => {
+      if (g.map((i) => D[i].bombo).join() !== "1,2,3,4") malos.push(`grupo ${k}: bombos`);
+      const c = {};
+      g.forEach((i) => { c[D[i].confederacion] = (c[D[i].confederacion] || 0) + 1; });
+      for (const [conf, n] of Object.entries(c)) if (conf === "UEFA" ? n > 2 : n > 1) malos.push(`grupo ${k}: ${conf}×${n}`);
+      if (!c.UEFA) malos.push(`grupo ${k}: sin UEFA`);
+    });
+    const de = (id) => G.findIndex((g) => g.some((i) => D[i].id === id));
+    if (de("mex") !== 0 || de("can") !== 1 || de("usa") !== 3) malos.push("anfitriones");
+    return malos;
   });
-  afirmar(et.reales === et.total && et.campeon === real, `Mundial real: ${et.reales}/${et.total} rondas reales y campeón real (${et.campeon})`);
-  await page.click("#pc-salir");
-  await page.waitForSelector("#fase-start.activa");
+  afirmar(!reglas.length, `sorteo automático del Mundial: bombos, anfitriones y confederaciones ${reglas.join("; ") || "OK"}`);
+  await accion("IR A GRUPOS");
+  for (let j = 1; j <= 3; j++) { await accion("SIMULAR JORNADA"); await quieto(); }
+  await adminLlaves("mundial", false);
 
-  /* ── 8. tiempos del Montecarlo en el Web Worker ─────────────────── */
-  const mc = await evaluar(() => window.__mfMetricas.montecarlo);
-  afirmar(mc.length > 0 && mc.every(m => m.worker), `P(campeón): ${mc.length} cálculos de 2000 torneos, todos en el Web Worker`);
-  for (const comp of ["UCL", "MUNDIAL"]) {
-    const ms = mc.filter(m => m.competicion === comp).map(m => m.ms).sort((a, b) => a - b);
-    if (!ms.length) continue;
-    const med = ms[Math.floor(ms.length / 2)], max = ms.at(-1), lentos = ms.filter(v => v > 300).length;
-    log(`⏱ ${comp}: ${ms.length} rondas · mediana ${med} ms · máx ${max} ms · >300 ms: ${lentos}`);
-    afirmar(med < 300, `${comp}: mediana del Montecarlo por ronda < 300 ms (${med} ms)`);
-  }
+  // Champions con bombos MANUALES: dos cambios (uno arrastrando y otro con clic)
+  await volverAInicio();
+  await elegirComp("champions");
+  await page.click("#sel-admin");
+  await fase("admin");
+  await accion("MANUAL");
+  const antes = await evaluar(() => Admin.orden.slice());
+  await page.locator('.adm-bombos .fila button[data-pos="0"]').dragTo(page.locator('.adm-bombos .fila button[data-pos="27"]'));
+  await page.click('.adm-bombos .fila button[data-pos="4"]');
+  await page.click('.adm-bombos .fila button[data-pos="13"]');
+  const despues = await evaluar(() => Admin.orden.slice());
+  afirmar(despues[0] === antes[27] && despues[27] === antes[0] && despues[4] === antes[13] && despues[13] === antes[4],
+    "bombos manuales: un cambio arrastrando y otro con clic");
+  await accion("VER RIVALES");
+  await accion("REVELAR TODO");
+  await esperar(() => Admin.vistos === 36);
+  await validarRivales();
+  await accion("IR A LA LIGA");
+  for (let j = 1; j <= 8; j++) { await accion("SIMULAR JORNADA"); await quieto(); }
+  await adminLlaves("champions", false);
 } catch (e) {
   fallos.push(`la prueba se interrumpió: ${e.message.split("\n")[0]}`);
   log("✘", e.stack);
-  await captura("ERROR").catch(() => {});
+  if (CAPTURAS && page) await page.screenshot({ path: path.join(CAPTURAS, "mf_ERROR.png") }).catch(() => {});
 } finally {
   await navegador.close();
   servidor.close();
 }
 
+/* — Champions: 8 rivales por club, 2 por bombo (casa y fuera), sin compatriotas — */
+async function validarRivales() {
+  const malos = await evaluar(() => {
+    const D = DATOS.champions.equipos, P = Admin.partidosLiga, o = Admin.orden, malos = [];
+    const bombo = (i) => Math.floor(o.indexOf(i) / 9);
+    if (P.length !== 144) malos.push(`${P.length} partidos`);
+    for (let t = 0; t < 36; t++) {
+      const loc = P.filter(([a]) => a === t).map(([, b]) => b), vis = P.filter(([, b]) => b === t).map(([a]) => a);
+      if (loc.map(bombo).sort().join() !== "0,1,2,3" || vis.map(bombo).sort().join() !== "0,1,2,3") malos.push(`${D[t].codigo}: bombos`);
+      const todos = [...loc, ...vis], paises = {};
+      if (new Set(todos).size !== 8) malos.push(`${D[t].codigo}: rival repetido`);
+      todos.forEach((u) => { if (D[u].pais === D[t].pais) malos.push(`${D[t].codigo}-${D[u].codigo}`); paises[D[u].pais] = (paises[D[u].pais] || 0) + 1; });
+      if (Object.values(paises).some((n) => n > 2)) malos.push(`${D[t].codigo}: >2 de un país`);
+    }
+    return malos;
+  });
+  afirmar(!malos.length, `calendario de 8 rivales: 2 por bombo, casa y fuera, sin compatriotas ${malos.slice(0, 4).join("; ") || "OK"}`);
+}
+
+/* — LLAVES → final como combate → celebración → CAMPEÓN → ESTADÍSTICAS — */
+async function adminLlaves(comp, conCapturas) {
+  const cap = (n) => (conCapturas ? captura(n) : null);
+  await accion("IR A LLAVES");
+  await quieto();
+  await page.waitForTimeout(200);
+  await cap(`admin_llaves_${comp}_inicio`);
+  if (comp === "champions") {
+    await llave("SIMULAR PLAYOFF"); await quieto();
+    await cap("admin_llaves_champions_playoff");
+    await llave("VER OCTAVOS"); await quieto();
+  }
+  let rondas = 0;
+  while (await hayLlave("SIMULAR RONDA")) {
+    await llave("SIMULAR RONDA");
+    if (rondas === 1) { await page.waitForTimeout(900); await cap(`admin_llaves_${comp}_animacion`); }
+    await quieto();
+    await page.waitForTimeout(150);
+    rondas++;
+  }
+  afirmar(rondas === (comp === "mundial" ? 4 : 3), `${comp}: llaves en un solo lienzo, ${rondas} rondas antes de la final`);
+  await cap(`admin_llaves_${comp}_final`);
+  await evaluar((v) => { window.__velocidadCombate = v; }, conCapturas ? 1 : 14);
+  await llave("JUGAR FINAL");
+  await fase("combate");
+  if (conCapturas) {
+    await page.waitForTimeout(5200); await cap(`admin_final_${comp}_combate`);
+    await evaluar(() => { window.__velocidadCombate = 14; });
+  }
+  await esperar(() => Combate.celebrado, null, 120000);
+  if (conCapturas) { await page.waitForTimeout(1500); await cap(`admin_final_${comp}_celebracion`); }
+  await fase("resultado");
+  const res = await evaluar(() => [document.querySelector("#res-titulo").textContent, document.querySelector("#res-marcador").textContent]);
+  afirmar(/GANA/.test(res[0]), `${comp}: la final se juega como combate (${res.join(" · ")})`);
+  await page.click("#btn-continuar");
+  await fase("admin");
+  await page.waitForTimeout(conCapturas ? 1200 : 100);
+  await quieto();
+  const campeon = await evaluar(() => Admin.inst.estado().campeon);
+  afirmar(!!campeon, `${comp}: campeón ${campeon}`);
+  await cap(`admin_llaves_${comp}_campeon`);
+  await llave("VER CAMPEÓN");
+  await page.waitForTimeout(conCapturas ? 1500 : 200);
+  const cam = await evaluar(() => ({ h1: document.querySelector("#cam-h1").textContent, rec: document.querySelectorAll(".cam-recorrido li").length }));
+  afirmar(cam.rec >= 5, `${comp}: página del campeón (${cam.h1}, ${cam.rec} pasos del recorrido)`);
+  await cap(`admin_campeon_${comp}`);
+  await accion("ESTADÍSTICAS");
+  await page.waitForTimeout(300);
+  const est = await evaluar(() => ({
+    tabs: [...document.querySelectorAll(".est-tabs button")].filter((b) => !b.disabled).length,
+    lista: document.querySelectorAll("#est-lista button").length, ficha: document.querySelector("#est-ficha").textContent,
+  }));
+  afirmar(est.tabs >= (comp === "mundial" ? 8 : 13) && est.lista > 0 && /goles esp/i.test(est.ficha) && /probabilidad previa/i.test(est.ficha),
+    `${comp}: estadísticas por fase con marcador, goles esperados y probabilidad previa (${est.tabs} pestañas)`);
+  await page.click(".est-tabs button >> nth=0");
+  await page.click("#est-lista button >> nth=2");
+  await page.waitForTimeout(200);
+  await cap(`admin_estadisticas_${comp}`);
+}
+
+/* — ACTUALIZAR DATOS: API-Football y los params publicados, simulados — */
+async function probarActualizarDatos() {
+  const pedidos = [];
+  const pendiente = await evaluar(() => {
+    const corte = PARAMS.champions.fecha_corte;
+    const p = CALENDARIO_UCL.partidos.find((x) => x.fase === "liga" && x.estado !== "jugado");
+    const n = (id) => EQUIPOS.champions.find((e) => e.id === id);
+    return { id: p.id, local: p.local, visita: p.visita, nl: n(p.local).nombre, nv: n(p.visita).nombre,
+      fecha: (p.fecha && p.fecha > corte ? p.fecha : "2027-01-20") + "T20:00:00Z", jornada: p.jornada || 7,
+      elo: [n(p.local).elo, n(p.visita).elo] };
+  });
+  // respuesta sintética con el formato documentado de API-Football (TODO(verificar) con una real)
+  const af = { get: "fixtures", errors: [], results: 1, response: [{
+    fixture: { id: 1, date: pendiente.fecha, status: { short: "FT" } },
+    league: { id: 2, round: `League Stage - ${pendiente.jornada}` },
+    teams: { home: { id: 1, name: pendiente.nl }, away: { id: 2, name: pendiente.nv } },
+    goals: { home: 2, away: 1 },
+    score: { halftime: { home: 1, away: 0 }, fulltime: { home: 2, away: 1 }, extratime: { home: null, away: null }, penalty: { home: null, away: null } },
+  }] };
+  await page.unroute(EXTERNO);
+  await page.route("https://v3.football.api-sports.io/**", (r) => {
+    pedidos.push(r.request().headers()["x-apisports-key"]);
+    const body = r.request().url().includes("league=2") ? af : { errors: [], response: [] };
+    r.fulfill({ status: 200, body: JSON.stringify(body), headers: { "content-type": "application/json", "access-control-allow-origin": "*" } });
+  });
+  await page.route("https://raw.githubusercontent.com/**", (r) => {
+    const f = path.join(RAIZ, "motor2", "datos", path.basename(new URL(r.request().url()).pathname));
+    r.fulfill({ status: 200, body: fs.readFileSync(f), headers: { "content-type": "application/json", "access-control-allow-origin": "*" } });
+  });
+  await page.route(/^https?:\/\/(?!127\.0\.0\.1[:/]|v3\.football\.api-sports\.io\/|raw\.githubusercontent\.com\/)/, (r) => {
+    errores.push(`pedido externo no simulado: ${r.request().url()}`); r.abort();
+  });
+  await page.click("#btn-actualizar");
+  await page.waitForSelector("#modal-datos.activa");
+  afirmar(await evaluar(() => /solo en esta sesión y no se guarda/i.test(document.querySelector("#modal-datos").textContent)),
+    "ACTUALIZAR DATOS: aviso visible de que la clave no se guarda");
+  await page.click("#md-ir");
+  afirmar(/PEGA/.test(await page.textContent("#md-msg")) && !pedidos.length, "sin clave el modal la pide y no llama a la API");
+  await page.selectOption("#md-prov", "api-football");
+  await page.fill("#md-clave", CLAVE);
+  await captura("actualizar_datos");
+  await page.click("#md-ir");
+  await esperar(() => document.querySelector("#md-ir").textContent === "ACTUALIZAR", null, 20000);
+  const tras = await evaluar((pd) => {
+    const n = (id) => EQUIPOS.champions.find((e) => e.id === id);
+    const p = CALENDARIO_UCL.partidos.find((x) => x.id === pd.id);
+    return { msg: document.querySelector("#md-msg").textContent, vacio: document.querySelector("#md-clave").value === "",
+      elo: [n(pd.local).elo, n(pd.visita).elo], p: p && [p.estado, p.gl, p.gv] };
+  }, pendiente);
+  afirmar(/1 PARTIDO NUEVO/.test(tras.msg) && tras.p?.join() === "jugado,2,1" && tras.elo[0] > pendiente.elo[0] && tras.elo[1] < pendiente.elo[1] && tras.vacio,
+    `API-Football (simulada): ${pendiente.nl} 2-1 ${pendiente.nv} entra al calendario y mueve el Elo (${pendiente.elo.join("/")} → ${tras.elo.join("/")}) · ${tras.msg}`);
+  await captura("actualizar_datos_ok");
+  await page.keyboard.press("Escape");
+  const fuga = await evaluar((k) => JSON.stringify(localStorage).includes(k) || JSON.stringify(sessionStorage).includes(k)
+    || document.documentElement.outerHTML.includes(k), CLAVE);
+  afirmar(!fuga && !consola.some((t) => t.includes(CLAVE)) && pedidos.length >= 1 && pedidos.every((k) => k === CLAVE),
+    `la clave solo viaja en la cabecera (${pedidos.length} pedidos): ni storage, ni DOM, ni consola`);
+}
+
 console.log("\n──────── RESUMEN ────────");
-if (capturas.length) console.log(`capturas (${capturas.length}): ${capturas.map(c => path.basename(c)).join(", ")}`);
+if (capturas.length) console.log(`capturas (${capturas.length}): ${capturas.map((c) => path.basename(c)).join(", ")}`);
 if (errores.length) console.log(`errores de la página (${errores.length}):\n  ${errores.join("\n  ")}`);
 if (fallos.length) console.log(`comprobaciones fallidas (${fallos.length}):\n  ${fallos.join("\n  ")}`);
 const ok = !errores.length && !fallos.length;
