@@ -697,7 +697,6 @@ canvas, .pixelado { image-rendering: pixelated; image-rendering: crisp-edges; }
 
 /* ── Pie ─────────────────────────────────────────────────────────── */
 #pie { text-align: center; font-size: 0.68rem; color: #66668a; padding: 18px 10px 26px; letter-spacing: 1px; line-height: 1.9; }
-#pie-musica.credito-capcom { color: #9a9ac0; }
 
 /* ── Responsive ──────────────────────────────────────────────────── */
 @media (max-width: 640px) {
