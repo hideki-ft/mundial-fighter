@@ -174,6 +174,27 @@
       </div>
     </div>
 
+    <!-- ACTUALIZAR DATOS (diseño Modal-Datos): la API key del jugador vive solo en memoria (datosapi.js) -->
+    <div id="modal-datos" class="arcade" aria-hidden="true">
+      <div class="md-velo" aria-hidden="true"></div>
+      <div class="md-caja" role="dialog" aria-modal="true" aria-labelledby="md-titulo">
+        <div class="md-cab"><h1 id="md-titulo">ACTUALIZAR DATOS</h1><button class="b b3" id="md-cerrar" aria-label="Cerrar">X</button></div>
+        <div class="md-campo"><label class="s gris" for="md-prov">Proveedor</label>
+          <select id="md-prov">
+            <option value="football-data">FOOTBALL-DATA.ORG</option>
+            <option value="api-football" selected>API-FOOTBALL</option>
+          </select></div>
+        <div class="md-campo"><label class="s gris" for="md-clave">Tu API key</label>
+          <div class="md-fila"><input id="md-clave" type="password" autocomplete="off" spellcheck="false" placeholder="PEGA TU CLAVE AQUÍ">
+            <button class="b b2" type="button" id="md-ver">VER</button></div>
+          <span class="s md-aviso">Tu clave se usa solo en esta sesión y no se guarda.</span></div>
+        <button class="b b1" type="button" id="md-ir">ACTUALIZAR</button>
+        <p class="s md-msg" id="md-msg" role="status" aria-live="polite"></p>
+        <div class="md-estado"><div><span class="s gris">Última actualización</span><span id="md-ultima">-</span></div>
+          <div class="der"><span class="s gris">Partidos nuevos</span><span class="verde" id="md-nuevos">-</span></div></div>
+      </div>
+    </div>
+
     <!-- TOP DEL DÍA (se abre desde RÉCORD DEL DÍA) -->
     <div id="panel-top">
       <div class="top-caja">
@@ -415,5 +436,6 @@
   <script src="admin.js"></script>
   <script src="llaves.js"></script>
   <script src="cierre.js"></script>
+  <script src="datosapi.js"></script>
 </body>
 </html>

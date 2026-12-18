@@ -492,3 +492,37 @@
 .est-ficha .previa { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 2px solid #3a3a6a; }
 .est-ficha .previa > .s { font-size: 16px; line-height: 20px; }
 @media (prefers-reduced-motion: reduce) { .cf i, .cam-peleador { animation: none !important; } }
+
+/* ACTUALIZAR DATOS (diseño Modal-Datos) */
+#modal-datos { position: absolute; inset: 0; z-index: 95; display: none; }
+#modal-datos.activa { display: block; }
+.md-velo { position: absolute; inset: 0; background: rgba(5, 5, 12, .84); }
+.md-caja {
+  position: absolute; left: 280px; top: 72px; width: 720px; box-sizing: border-box; padding: 32px;
+  display: flex; flex-direction: column; gap: 28px; background: var(--d-panel);
+  box-shadow: 0 -2px 0 #ffd400, 0 2px 0 #ffd400, -2px 0 0 #ffd400, 2px 0 0 #ffd400;
+}
+.md-cab { display: flex; justify-content: space-between; align-items: center; }
+.md-cab h1 { margin: 0; font-size: 32px; font-weight: 400; line-height: 1; color: var(--d-amarillo); }
+.md-cab .b3 { padding: 0 14px; }
+.md-campo { display: flex; flex-direction: column; gap: 14px; }
+.md-campo label { font-size: 16px; }
+.md-fila { display: flex; gap: 16px; }
+#md-prov, #md-clave {
+  width: 100%; height: 48px; box-sizing: border-box; padding: 0 16px; border: 0; border-radius: 0;
+  background: #05050c; color: #ffffff; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; outline-offset: 4px;
+  box-shadow: 0 -2px 0 #6a6a9c, 0 2px 0 #6a6a9c, -2px 0 0 #6a6a9c, 2px 0 0 #6a6a9c;
+}
+#md-clave { flex: 1; min-width: 0; }
+#md-clave::placeholder { color: #6a6a9c; }
+#md-ver { width: 144px; height: 48px; flex: none; }
+.md-aviso { color: var(--d-cian); font-size: 16px; line-height: 20px; }
+#md-ir { height: 64px; padding: 0 24px; }
+.md-msg { margin: -12px 0 0; min-height: 20px; font-size: 16px; line-height: 20px; color: var(--d-gris); }
+.md-msg.ok { color: var(--d-verde); }
+.md-msg.error { color: var(--d-rojo); }
+.md-estado { display: flex; justify-content: space-between; padding-top: 24px; border-top: 2px solid #3a3a6a; }
+.md-estado > div { display: flex; flex-direction: column; gap: 12px; }
+.md-estado > div.der { align-items: flex-end; }
+.md-estado .s { font-size: 16px; line-height: 20px; }
+.md-estado .verde { color: var(--d-verde); }

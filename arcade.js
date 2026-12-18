@@ -259,6 +259,7 @@ function iniciarArcade() {
   // el teclado de las pantallas del diseño va antes que el del juego original
   document.addEventListener("keydown", (e) => {
     if (!$("#pantalla-juego").classList.contains("activa")) return;
+    if ($("#modal-datos").classList.contains("activa")) return;   // el modal maneja su propio teclado
     if (Juego.fase === "start" && !Juego.demo && manejarTeclaInicio(e)) e.stopImmediatePropagation();
     else if (Juego.fase === "seleccion" && !Juego.demo && manejarTeclaSeleccion(e)) e.stopImmediatePropagation();
   }, true);
