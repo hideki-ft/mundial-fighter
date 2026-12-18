@@ -11,23 +11,33 @@ y una **navegación superior** para moverse entre ellas:
 1. **Inicio** — presenta el proyecto y su **impacto**. Es la pantalla de aterrizaje.
 2. **Línea de tiempo** — la **evolución** del proyecto (`customtkinter` + Gauss–Poisson →
    `PyQt6` + motor GLM doble → este minijuego web), en formato timeline.
-3. **Minijuego "Mundial Fighter"** *(lo más importante, máximo pulido)* — juego de pelea 2D
-   pixelart entre selecciones del **Mundial 2026** con mecánica de predicción y **caramelos**.
+3. **Minijuego "Mundial Fighter"** *(lo más importante, máximo pulido)* — **2 competiciones ×
+   2 modos**. Tras START se elige **CHAMPIONS 2026-27** (36 clubes) o **MUNDIAL 2026**
+   (48 selecciones) y luego el modo:
+   - **APUESTA**: juego de pelea 2D pixelart con mecánica de predicción y **caramelos**.
+   - **TORNEO**: la competición entera ronda a ronda (tabla/grupos, cuadro, P(campeón) en vivo),
+     "desde hoy" (resultados reales) o "desde cero" (`torneo.js`, ver sección Modo Torneo).
 
 ## Reglas duras (no negociables)
 
-1. **NO reimplementar la matemática.** `motor.js` ya está programado y probado. Impórtalo
-   con `<script src="motor.js"></script>` (objeto global `window.Motor`) y llámalo. Nunca
-   reescribas Poisson, λ, cuotas ni penales.
-2. **NO crear ni modificar `motor.js` ni `selecciones_mundial2026.json`.** Son entradas fijas.
-   Si algo falla, ajusta la capa de UI, no el motor ni la data.
-3. **Carga de datos por `fetch`** (el proyecto corre con Live Server, hay HTTP):
-   ```js
-   const data = await (await fetch('selecciones_mundial2026.json')).json();
-   const selecciones = data.selecciones;   // 48 países
-   const extras = data.extras;             // Perú (no clasificó) — opcional
-   ```
-   No existe `datos.js`. (Si lo ves, está obsoleto: bórralo.)
+1. **NO reimplementar la matemática.** Toda la matemática (Dixon–Coles, λ, Elo, cuotas,
+   prórroga, penales, torneos, Montecarlo) es de **Motor2**, el motor del proyecto
+   *Simulador Champions*, estimado con datos y validado fuera de muestra. El juego usa una
+   **copia fijada en `motor2/`** (ES modules) que se carga con `import("./motor2/index.js")`
+   dentro de `init()` (global `Motor2`) y el Web Worker `motor2/worker.js`. Nunca reescribas
+   Poisson, λ, cuotas ni penales en la UI.
+2. **`motor2/` NO se edita a mano.** Se actualiza solo con
+   `bash scripts/sincronizar_motor.sh <ruta a mundial-fighter>` desde el repo Simulador
+   Champions (`--verificar` comprueba la copia; `motor2/VERSION` dice de qué commit viene).
+   Si encuentras un bug de Motor2, se arregla allá y se vuelve a sincronizar.
+   Los datos también son de Motor2: `motor2/datos/params_ucl.json`, `calendario_ucl.json`,
+   `params_mundial.json` (con el bloque `torneo`: 12 grupos y los 104 partidos) y `elo.json`.
+   `selecciones_mundial2026.json` sigue siendo entrada fija (solo colores/banderas y el extra
+   Perú) y `motor.js` (motor v1) queda en el repo como **pieza histórica** de la LÍNEA DE
+   TIEMPO: el juego ya no lo carga. No se modifican.
+3. **Carga de datos por `fetch`** (el proyecto corre con Live Server, hay HTTP): `init()` lee
+   los JSON de `motor2/datos/` y `selecciones_mundial2026.json` y arma los equipos del juego
+   (`construirClubes` / `construirSelecciones`). No existe `datos.js`.
 4. **Sin dependencias externas ni CDNs.** Todo local/offline; Live Server solo sirve archivos.
 5. **Sin `localStorage` ni `sessionStorage`.** Todo el estado (caramelos, ronda actual) en
    variables JS en memoria.
@@ -35,14 +45,18 @@ y una **navegación superior** para moverse entre ellas:
 ## Estructura de archivos
 
 ```
-index.html        # nav superior + las 3 pantallas; <script src="motor.js"> antes de la app
+index.html        # nav superior + pantallas (inicio, timeline, juego, fifa, torneo) + paneles
 estilos.css       # estética retro/pixel, responsive razonable (desktop primero)
-app.js            # router de pantallas + lógica del minijuego (ruletas, combate, caramelos)
-motor.js          # [DADO] motor matemático — NO TOCAR
-selecciones_mundial2026.json  # [DADO] 48 selecciones + Perú extra — NO TOCAR
+app.js            # router + selector + Modo Apuesta (ruletas, combate, caramelos) + Modo FIFA
+torneo.js         # Modo Torneo (Champions / Mundial completos) — script clásico tras app.js
+motor2/           # [COPIA FIJADA] Motor2 (ES modules + worker.js + datos/) — NO TOCAR a mano
+motor.js          # [DADO] motor v1, solo pieza histórica de la línea de tiempo — NO TOCAR
+selecciones_mundial2026.json  # [DADO] colores/banderas de las 48 + Perú extra — NO TOCAR
+pruebas/probar_mf.mjs  # prueba de punta a punta con Playwright (las 4 combinaciones)
 CLAUDE.md         # este archivo
 ```
-(Puedes separar `app.js` en `router.js` + `juego.js` si ayuda, pero mantén pocos archivos.)
+Prueba: `node pruebas/probar_mf.mjs [--capturas <carpeta>]` (servidor estático propio; falla
+ante errores de consola, excepciones o HTTP ≥ 400). Mantén pocos archivos.
 
 ## Extras de feria (implementados en app.js)
 
@@ -54,8 +68,10 @@ CLAUDE.md         # este archivo
 - **Marcador del día** (`Dia`): aciertos, victorias totales, caramelos repartidos y mejor racha.
   Solo en memoria (se reinicia al recargar) — regla de no-storage intacta.
 - **Panel "la matemática del duelo"**: botón en el resultado; repite el duelo 400 veces con
-  `Motor.simularDuelo` (Monte Carlo, solo API pública) y muestra % de victoria, prórroga/penales,
-  λ̂ e histogramas de goles con el resultado real resaltado.
+  `Motor2.simularDuelo` (Monte Carlo, solo API pública) y muestra % de victoria, prórroga/penales,
+  λ̂ e histogramas de goles con el resultado real resaltado, más la probabilidad exacta del
+  modelo y las cuotas (`Motor2.calcularCuotas`). Con Perú (sin parámetros en Motor2) explica
+  la leyenda en vez de calcular.
 - **Arenas por confederación** (`ARENAS`): cielo/tribuna/silueta según la confederación de uno
   de los dos países (UEFA ciudad nocturna, CONMEBOL montañas, Concacaf rascacielos, CAF sabana,
   AFC neón, OFC mar) + lluvia ambiental aleatoria (22%). El modo inca de Perú tiene prioridad.
@@ -83,9 +99,10 @@ CLAUDE.md         # este archivo
 - **Bonus de marcador exacto** (`Juego.apuestaExacta`): apuesta opcional en la fase de
   predicción; si acierta ganador Y marcador exacto (goles finales, sin contar penales) gana
   **+1 caramelo extra** sobre el premio de la escalera.
-- **Perfiles de juego** (`mostrarPerfiles`): panel con las 5 stats de ambos países en barras
-  enfrentadas (defensa invertida: menos tiros concedidos = barra más larga). Es la herramienta
-  de scouting del jugador — datos sí, probabilidades no.
+- **Perfiles de juego** (`mostrarPerfiles`): ATAQUE y DEFENSA (goles a favor / en contra
+  esperados ante un rival promedio, de Motor2) y ELO de ambos equipos en barras enfrentadas
+  (defensa invertida: menos goles en contra = barra más larga). Es la herramienta de scouting
+  del jugador — datos sí, probabilidades no.
 - **Pantalla completa** (botón ⛶ en la nav) y **controles de teclado**: ESPACIO/ENTER avanza
   (start/continuar), ←/→ predicen en la fase de predicción.
 - **Código Konami** (↑↑↓↓←→←→BA): alterna el "modo gigante" (peleadores a escala 1.45×,
@@ -100,7 +117,8 @@ CLAUDE.md         # este archivo
   los `eventos` del motor, prórroga y penales, en `#panel-partido`); lo ya visto conserva su
   resultado cuando se simula la ronda. **NUEVO SORTEO** rebaraja las 32 clasificadas (evitando
   cruces del mismo grupo en la primera ronda). Al final: copa, marquesina del campeón y confeti.
-  Todo con `Motor.simularDuelo` y SFX ya existentes; no toca el minijuego ni los caramelos.
+  Todo con `Motor2.simularDuelo` (params del Mundial, sede neutral) y SFX ya existentes; no
+  toca el minijuego ni los caramelos.
 - **Cursor de guante** + **cortinilla pixel** entre pantallas/fases (`transicionPixel`) +
   **CRT enriquecido** (viñeta y flicker en CSS) + **cielo vivo** (nubes a la deriva o
   estrellas con fugaces según la arena).
@@ -112,37 +130,54 @@ CLAUDE.md         # este archivo
 - `window.__comboTest = "directo"|"barrida"|"aereo"|"energia"` → fuerza ese combo.
 - `window.__fatalityTest = 0|1` → fuerza el remate final (0 ráfaga, 1 golazo cósmico).
 - `Sonido.estadoMusica()` → estado de pistas/volumen/fades.
+- `window.__velocidadCombate = 10` → acelera la animación del combate (pruebas).
+- `window.__torneoTurbo = true` → el AUTO del Modo Torneo no hace pausas entre rondas.
+- `window.__mfListo` (true cuando `init()` terminó), `window.__estadoTorneo()` (resumen del
+  torneo en curso) y `window.__mfMetricas.montecarlo` (ms de cada P(campeón)) → para pruebas.
 
-## API de `motor.js` (objeto global `window.Motor`)
+## API de Motor2 (global `Motor2`, cargado con `import()` en `init()`)
 
 ```js
-// Selección = { nombre, code, confederacion, grupo, colorPrimario, colorSecundario,
-//               tiros_arco, conversion, tiros_concedidos, posesion, racha }
+// Equipo del juego = { id, tipo: "club"|"seleccion", nombre, code, confederacion, grupo,
+//                      colorPrimario, colorSecundario, elo, gfEsperados, gcEsperados }
+// OJO: el objeto NO puede tener campos `ataque`/`defensa`/`a`/`d`: Motor2 los leería como
+// parámetros log explícitos (por eso el juego usa gfEsperados/gcEsperados).
 
-// (Opcional, solo como "pista" de probabilidad en la pantalla VS — el premio NO depende de esto)
-Motor.calcularCuotas(teamA, teamB, { nSims: 2000, seed: 7 })
-//   → { probA, probB, cuotaA, cuotaB, favorito }
-
-// Duelo real (1 sola vida: 90' → prórroga → penales). Decide el ganador REAL:
-Motor.simularDuelo(teamA, teamB, { seed: 12345 })
+// Duelo real (90' → prórroga → penales), mismo formato de retorno que el motor v1:
+Motor2.simularDuelo(teamA, teamB, { isNeutral: true, params, seed })
 //   → { golesA, golesB, marcador, ganador, perdedor, ganadorIdx (0=A,1=B),
 //       huboProrroga, huboPenales, marcadorPenales, eventos, seed }
 //   eventos = [{ minuto, lado:"home"|"away" }, ...] ordenado → animar gol a gol.
+Motor2.calcularCuotas(teamA, teamB, { isNeutral: true, params })   // → probA, probB, cuotas…
+
+// Torneos paso a paso (Modo Torneo):
+const inst = Motor2.torneoUCL.crear(params, calendario, { semilla, kSim: 0, desde });
+//   (Mundial: Motor2.torneoMundial.crear(params, params.torneo, …))
+inst.siguiente()   // → { ronda, partidos: [{ id, fase, jornada?, grupo?, pierna, local, visita,
+                   //      neutral, gl, gv, prorroga, penales, eventos, real }], llaves }
+inst.estado()      // → tabla | grupos + terceros, cuadro, elo, equipos (panel), historial, campeon
+inst.instantanea() // → foto serializable; Motor2.torneoX.restaurar(foto) la revive
+Motor2.torneoX.montecarloDesde(foto, 2000, semilla, { desde })  // → { pCampeon, equipos, … }
+// Worker: new Worker("motor2/worker.js", { type: "module" }) y
+//   postMessage({ tipo: "montecarlo", id, competicion: "UCL"|"MUNDIAL", instantanea, n, semilla, opciones })
 ```
+`params` = `PARAMS.champions` (params_ucl.json) o `PARAMS.mundial` (params_mundial.json).
 
 ## El minijuego — flujo exacto
 
-1. **START.** Pantalla 2D con un botón grande **"START"**.
+1. **START.** Pantalla 2D con un botón grande **"START"** → **selector**: competición
+   (CHAMPIONS / MUNDIAL) y modo (APUESTA / TORNEO desde hoy / TORNEO desde cero). Teclado:
+   flechas, ESPACIO/ENTER y ESC para volver. El resto de este flujo es el Modo Apuesta.
 2. **Ruletas a la mitad.** Al iniciar aparecen **dos barras verticales** (izquierda y derecha)
    que giran como *ruletas a la mitad* (carruseles no circulares) mostrando banderas de países
-   al azar, con un **"VS" 2D** en el centro. Cada ruleta se detiene en un país aleatorio
-   (de las 48; extras/Perú opcional).
+   (o camisetas pixel de los clubes) al azar, con un **"VS" 2D** en el centro. Cada ruleta se
+   detiene en un equipo aleatorio (36 clubes o 48 selecciones; Perú, solo en el Mundial).
 3. **Predicción.** El usuario **hace clic en la bandera del país que cree que ganará**. Eso es
    su predicción (no controla la pelea).
 4. **Combate 2D.** Tras elegir, dos peleadores pixelart **con los colores distintivos de cada
    país** empiezan a combatir. Arriba: **dos barras de vida** (una por país) con sus **nombres
    estilo Street Fighter**.
-   - Llama a `Motor.simularDuelo`. Anima la pelea siguiendo `eventos`: cada gol = **daño** a la
+   - Llama a `Motor2.simularDuelo` (sede neutral). Anima la pelea siguiendo `eventos`: cada gol = **daño** a la
      barra del país que lo recibe (ataque del que anota, recoil del que recibe).
    - **El ganador mostrado SIEMPRE debe ser `resultado.ganador`** (lado `ganadorIdx`). Ajusta el
      daño para que la barra del perdedor llegue a 0 (KO) y la del ganador quede con algo de vida.
@@ -163,7 +198,7 @@ Motor.simularDuelo(teamA, teamB, { seed: 12345 })
 - **Factor de riesgo creciente** (a más premio, más riesgo): ronda 1 sin riesgo; ronda 2
   **leve** (15%); ronda 3 **con peso** (35%). Si la predicción del jugador ganó la simulación,
   con esa probabilidad se **re-simula el duelo con el mismo motor** (`RIESGO_POR_RONDA` en
-  `app.js`; nunca se altera la matemática de `motor.js`). Indicador visible en la pantalla de
+  `app.js`; nunca se altera la matemática de Motor2). Indicador visible en la pantalla de
   predicción y en el HUD del combate desde la ronda 2; la ronda 1 no muestra nada. El easter
   egg de Perú lo ignora (la leyenda siempre gana).
 - Muestra siempre el **contador de caramelos** y la **ronda actual (1/2/3)**. Al terminar la
@@ -173,10 +208,42 @@ Motor.simularDuelo(teamA, teamB, { seed: 12345 })
 - (Si quieres usar `calcularCuotas`, solo como pista visual de quién es favorito. El premio es
   fijo según la escalera, no depende de la cuota.)
 
+## Modo Torneo (`torneo.js`)
+
+- **Champions 2026-27**: 8 jornadas de la fase de liga con **tabla animada de 36** (las filas
+  se deslizan a su nueva posición, ▲▼) y zonas **1–8 octavos · 9–24 playoff · 25–36 fuera**;
+  luego playoff → octavos → cuartos → semis → final en el **cuadro** (canvas con la geometría
+  del Modo FIFA: el playoff va en la columna exterior y alimenta a cada cabeza de serie).
+- **Mundial 2026**: 3 fechas de **12 grupos**, **ranking de mejores terceros** (pasan 8 de 12),
+  y dieciseisavos → final en el cuadro.
+- **Desde hoy**: la instancia reproduce los resultados **reales** del calendario y simula el
+  resto (Champions: las jornadas ya jugadas entran solas al abrir; Mundial: "MUNDIAL REAL"
+  revela los 104 partidos reales ronda a ronda). **Desde cero**: todo simulado.
+- **P(campeón) en vivo**: tras cada ronda, 2000 torneos de Montecarlo desde el estado actual
+  en el **Web Worker** `motor2/worker.js` (respaldo en el hilo principal si no hay Worker),
+  top 10 en el lateral y curva por equipo. En "desde hoy" se pasa `desde` = fecha de la
+  próxima ronda: la probabilidad nunca usa resultados posteriores (sin fuga). El Worker se
+  "calienta" (JIT) con dos corridas cortas mientras el jugador elige el modo.
+- **Panel de equipo** (clic en una fila o en el top 10): Elo, λ de ataque y defensa ante un
+  rival promedio, racha V/E/D, PJ/GF/GC, estado (sigue / eliminado / campeón), P(campeón) y
+  su curva, y sus partidos.
+- **Partidos**: lista por ronda (◀ ▶ o los chips de progreso); clic = partido **minuto a
+  minuto** con los `eventos` en `#panel-partido` (compartido con el Modo FIFA) y botón
+  **🥊 VER EN PELEA**, que lo lleva al combate pixel art como **exhibición** (resultado fijado
+  por el torneo, admite empates, sin caramelos ni marcador del día; "VOLVER AL TORNEO").
+- **Controles**: SIGUIENTE (ESPACIO), AUTO (A), VEL ×1/×2/×4, NUEVA SIMULACIÓN y SEMILLA
+  (misma semilla = mismo torneo), SALIR. Cuadro: clic en un cruce = su último partido.
+- **Campeón**: copa, haces de luz y confeti, el camino al título y la curva de P(campeón) del
+  campeón contra los 3 favoritos del arranque; botones ver la final en pelea / cuadro /
+  nueva simulación / salir.
+- El modo demo no interrumpe un torneo en AUTO, calculando o con un panel abierto.
+
 ## Colores dinámicos (clave)
 
 Cada peleador se tiñe con `colorPrimario` (cuerpo/uniforme) y `colorSecundario` (detalles) de su
-país, vía **palette-swap en runtime**. Un único sprite genérico recoloreable, NO 48 sprites.
+país o club, vía **palette-swap en runtime**. Los clubes no tienen bandera: se dibuja una
+**camiseta pixel** con sus dos colores (`getCamiseta`). **Sin escudos ni logos oficiales**
+(UEFA, FIFA, clubes): solo códigos de 3 letras y colores. Un único sprite genérico recoloreable, NO 48 sprites.
 Garantiza contraste si ambos comparten un color (ej. los dos con blanco): usa el secundario o un borde.
 Ejemplo: Perú (rojo/blanco) vs Argentina (celeste/blanco).
 
@@ -203,12 +270,14 @@ Banderas nacionales y colores de selección sí se pueden usar.
 
 ## Calibración y datos
 
-- El motor usa `media_xg_liga = 1.2` (≈ Mundial real). No cambiar salvo petición explícita.
-- **Perú no clasificó**: vive en `data.extras`, opcional para demos de color.
-- Las 5 stats por selección son **estimaciones modeladas** (nivel/ranking/forma ~ene–mar 2026),
-  no oficiales. Editables en el JSON. El motor las consume tal cual.
+- Los parámetros (fuerzas de ataque/defensa, Elo, ρ, ventaja de local, prórroga, penales) son
+  de Motor2, **estimados con datos** en el repo Simulador Champions. El juego no los toca.
+- **Perú no clasificó**: vive en `data.extras` de `selecciones_mundial2026.json`; solo aparece
+  como easter egg del Mundial (no tiene parámetros en Motor2: su duelo es un guion de leyenda).
+- Las 5 stats por selección del JSON (estimaciones modeladas ~ene–mar 2026) eran las entradas
+  del motor v1; el juego ya no las usa para simular.
 
-### Por qué la web no da los mismos números que el script GLM de la tesis
+### (Histórico, motor v1) Por qué `motor.js` no daba los mismos números que el script GLM de la tesis
 
 El script de la tesis (Qatar 2022, tabla λ + % de victoria vs "rival promedio") y `motor.js`
 son **el mismo GLM**, pero no son comparables tal cual. Diferencias, medidas y ordenadas por
@@ -236,6 +305,36 @@ diagnosticarlo:
 
 ## Estilo de código
 
-- Nombres y comentarios en español, consistentes con `motor.js`.
+- Nombres y comentarios en español, consistentes con Motor2 y el motor v1.
 - JS moderno (const/let, async/await para el fetch), sin transpilar.
 - Mantén bajo el número de archivos; no sobre-ingenierices.
+
+## Decisiones (Fase 8: Motor2, 2 competiciones × 2 modos)
+
+- `motor.js` ya no se carga: el juego usa solo Motor2; v1 queda enlazado en la LÍNEA DE
+  TIEMPO (GEN 3) y Motor2 es la GEN 4.
+- Nombres de selecciones y clubes: los de los params de Motor2; colores y banderas de las
+  selecciones: `selecciones_mundial2026.json` (por código); confederación: la liga de
+  params_mundial (así la arena CONMEBOL sí aparece). Clubes: arena UEFA y camiseta pixel.
+- El modo demo alterna al azar Champions y Mundial.
+- El duelo de la Apuesta es en sede neutral (`isNeutral: true`) en ambas competiciones.
+- Las cuotas de Motor2 se muestran solo en el panel de la matemática (después de jugar):
+  antes de predecir no se dan probabilidades (regla de los perfiles: datos sí,
+  probabilidades no).
+- Champions "desde hoy": las jornadas ya jugadas se cargan solas al abrir (con su
+  P(campeón) ronda a ronda sin fuga). El Mundial 2026 está todo jugado: su "desde hoy" se
+  llama **MUNDIAL REAL** y revela los 104 partidos reales ronda a ronda.
+- En los partidos reales los minutos de los goles (`eventos`) son ilustrativos: Motor2 solo
+  conoce el marcador; el panel lo avisa.
+- Sin interruptor de "racha" (k_sim): el torneo se crea con `kSim: 0` y en los params γ = 0,
+  así que el Elo no cambia durante la simulación (el panel lo dice).
+- Antes del sorteo de octavos de la Champions, el cuadro muestra los cruces en un orden
+  provisional ([1,7,3,5,2,8,4,6]) y lo avisa; tras el playoff se usa el orden sorteado.
+- Penales en llaves de ida y vuelta: Motor2 los da como [local, visita] de la vuelta; el
+  cuadro los reorienta a cada equipo.
+- "Ver en pelea" es una exhibición: no cuenta en caramelos, TOP DEL DÍA ni marcador del día.
+- El Montecarlo de P(campeón) se "precalienta" al elegir la competición (dos corridas cortas
+  de 300 torneos en el Worker) para que la primera ronda no pague la compilación JIT.
+  Medido con `pruebas/probar_mf.mjs` (2 000 torneos por ronda, en el Worker): mediana
+  ~60 ms (Champions) y ~35 ms (Mundial), máximo < 150 ms con la máquina libre; con la CPU
+  saturada por otros procesos hubo rondas de 300–450 ms.

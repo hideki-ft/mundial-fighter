@@ -1,0 +1,1941 @@
+{
+ "version": "2.0.0",
+ "fecha_corte": "2026-12-17",
+ "parametros": {
+  "s": 400.0,
+  "k_liga": 20.0,
+  "k_uefa": 25.0,
+  "hfa": 70.0,
+  "regresion": 0.2,
+  "r_inicial": 1500.0,
+  "tope_liga_chica": 1400.0,
+  "min_partidos_intl": 30
+ },
+ "equipos": {
+  "barcelona": {
+   "nombre": "FC Barcelona",
+   "liga": "ESP",
+   "elo": 1854.7
+  },
+  "paris-saint-germain": {
+   "nombre": "Paris Saint-Germain FC",
+   "liga": "FRA",
+   "elo": 1821.8
+  },
+  "real-madrid": {
+   "nombre": "Real Madrid CF",
+   "liga": "ESP",
+   "elo": 1819.0
+  },
+  "arsenal": {
+   "nombre": "Arsenal FC",
+   "liga": "ENG",
+   "elo": 1790.6
+  },
+  "bayern-munchen": {
+   "nombre": "FC Bayern München",
+   "liga": "GER",
+   "elo": 1760.6
+  },
+  "borussia-dortmund": {
+   "nombre": "Borussia Dortmund",
+   "liga": "GER",
+   "elo": 1716.1
+  },
+  "inter": {
+   "nombre": "FC Internazionale Milano",
+   "liga": "ITA",
+   "elo": 1714.1
+  },
+  "manchester-city": {
+   "nombre": "Manchester City FC",
+   "liga": "ENG",
+   "elo": 1710.5
+  },
+  "porto": {
+   "nombre": "FC Porto",
+   "liga": "POR",
+   "elo": 1690.7
+  },
+  "como": {
+   "nombre": "Como 1907",
+   "liga": "ITA",
+   "elo": 1684.0
+  },
+  "union-saint-gilloise": {
+   "nombre": "Royale Union Saint-Gilloise",
+   "liga": "BEL",
+   "elo": 1679.6
+  },
+  "benfica": {
+   "nombre": "Sport Lisboa e Benfica",
+   "liga": "POR",
+   "elo": 1678.6
+  },
+  "psv": {
+   "nombre": "PSV",
+   "liga": "NED",
+   "elo": 1674.8
+  },
+  "atletico-madrid": {
+   "nombre": "Club Atlético de Madrid",
+   "liga": "ESP",
+   "elo": 1674.7
+  },
+  "sporting-cp": {
+   "nombre": "Sporting Clube de Portugal",
+   "liga": "POR",
+   "elo": 1674.4
+  },
+  "liverpool": {
+   "nombre": "Liverpool FC",
+   "liga": "ENG",
+   "elo": 1673.8
+  },
+  "bodo-glimt": {
+   "nombre": "FK Bodø/Glimt",
+   "liga": "NOR",
+   "elo": 1672.7
+  },
+  "viking": {
+   "nombre": "Viking FK",
+   "liga": "NOR",
+   "elo": 1666.1
+  },
+  "galatasaray": {
+   "nombre": "Galatasaray SK",
+   "liga": "TUR",
+   "elo": 1665.9
+  },
+  "roma": {
+   "nombre": "AS Roma",
+   "liga": "ITA",
+   "elo": 1662.6
+  },
+  "bayer-leverkusen": {
+   "nombre": "Bayer 04 Leverkusen",
+   "liga": "GER",
+   "elo": 1656.0
+  },
+  "aston-villa": {
+   "nombre": "Aston Villa FC",
+   "liga": "ENG",
+   "elo": 1654.8
+  },
+  "brentford": {
+   "nombre": "Brentford",
+   "liga": "ENG",
+   "elo": 1648.0
+  },
+  "club-brugge": {
+   "nombre": "Club Brugge KV",
+   "liga": "BEL",
+   "elo": 1644.8
+  },
+  "brighton-hove-albion": {
+   "nombre": "Brighton & Hove Albion",
+   "liga": "ENG",
+   "elo": 1643.1
+  },
+  "lazio": {
+   "nombre": "Lazio Roma",
+   "liga": "ITA",
+   "elo": 1638.6
+  },
+  "olympiakos": {
+   "nombre": "PAE Olympiakos SFP",
+   "liga": "GRE",
+   "elo": 1637.5
+  },
+  "milan": {
+   "nombre": "AC Milan",
+   "liga": "ITA",
+   "elo": 1636.0
+  },
+  "real-betis": {
+   "nombre": "Real Betis",
+   "liga": "ESP",
+   "elo": 1635.3
+  },
+  "panathinaikos": {
+   "nombre": "Panathinaikos",
+   "liga": "GRE",
+   "elo": 1627.0
+  },
+  "fenerbahce": {
+   "nombre": "Fenerbahçe",
+   "liga": "TUR",
+   "elo": 1623.3
+  },
+  "rangers": {
+   "nombre": "Rangers FC",
+   "liga": "SCO",
+   "elo": 1620.6
+  },
+  "celtic": {
+   "nombre": "Celtic FC",
+   "liga": "SCO",
+   "elo": 1620.2
+  },
+  "bournemouth": {
+   "nombre": "Bournemouth",
+   "liga": "ENG",
+   "elo": 1610.0
+  },
+  "hammarby": {
+   "nombre": "Hammarby",
+   "liga": "SWE",
+   "elo": 1608.7
+  },
+  "aek-athen": {
+   "nombre": "AEK Athen",
+   "liga": "GRE",
+   "elo": 1603.0
+  },
+  "ajax": {
+   "nombre": "AFC Ajax",
+   "liga": "NED",
+   "elo": 1602.8
+  },
+  "trabzonspor": {
+   "nombre": "Trabzonspor",
+   "liga": "TUR",
+   "elo": 1596.2
+  },
+  "newcastle-united": {
+   "nombre": "Newcastle United FC",
+   "liga": "ENG",
+   "elo": 1595.0
+  },
+  "villarreal": {
+   "nombre": "Villarreal CF",
+   "liga": "ESP",
+   "elo": 1593.8
+  },
+  "leeds": {
+   "nombre": "Leeds",
+   "liga": "ENG",
+   "elo": 1592.1
+  },
+  "freiburg": {
+   "nombre": "SC Freiburg",
+   "liga": "GER",
+   "elo": 1590.9
+  },
+  "rosenborg": {
+   "nombre": "Rosenborg",
+   "liga": "NOR",
+   "elo": 1590.6
+  },
+  "chelsea": {
+   "nombre": "Chelsea FC",
+   "liga": "ENG",
+   "elo": 1588.6
+  },
+  "twente": {
+   "nombre": "FC Twente",
+   "liga": "NED",
+   "elo": 1587.0
+  },
+  "juventus": {
+   "nombre": "Juventus FC",
+   "liga": "ITA",
+   "elo": 1586.1
+  },
+  "rb-leipzig": {
+   "nombre": "RB Leipzig",
+   "liga": "GER",
+   "elo": 1583.2
+  },
+  "univ-craiova": {
+   "nombre": "Univ. Craiova",
+   "liga": "ROU",
+   "elo": 1582.8
+  },
+  "heart-of-midlothian": {
+   "nombre": "Heart of Midlothian",
+   "liga": "SCO",
+   "elo": 1582.6
+  },
+  "hjk-helsinki": {
+   "nombre": "HJK Helsinki",
+   "liga": "FIN",
+   "elo": 1579.8
+  },
+  "olympique-marseille": {
+   "nombre": "Olympique de Marseille",
+   "liga": "FRA",
+   "elo": 1577.7
+  },
+  "inter-turku": {
+   "nombre": "Inter Turku",
+   "liga": "FIN",
+   "elo": 1576.7
+  },
+  "zenit-st-petersburg": {
+   "nombre": "Zenit St. Petersburg",
+   "liga": "RUS",
+   "elo": 1571.6
+  },
+  "besiktas": {
+   "nombre": "Beşiktaş",
+   "liga": "TUR",
+   "elo": 1570.6
+  },
+  "napoli": {
+   "nombre": "SSC Napoli",
+   "liga": "ITA",
+   "elo": 1570.3
+  },
+  "djurgardens": {
+   "nombre": "Djurgårdens IF",
+   "liga": "SWE",
+   "elo": 1564.4
+  },
+  "lille": {
+   "nombre": "Lille OSC",
+   "liga": "FRA",
+   "elo": 1562.2
+  },
+  "tottenham-hotspur": {
+   "nombre": "Tottenham Hotspur FC",
+   "liga": "ENG",
+   "elo": 1561.8
+  },
+  "hull": {
+   "nombre": "Hull",
+   "liga": "ENG",
+   "elo": 1560.7
+  },
+  "olympique-lyonnais": {
+   "nombre": "Olympique Lyonnais",
+   "liga": "FRA",
+   "elo": 1558.2
+  },
+  "bohemians": {
+   "nombre": "Bohemians",
+   "liga": "IRL",
+   "elo": 1558.2
+  },
+  "stuttgart": {
+   "nombre": "VfB Stuttgart",
+   "liga": "GER",
+   "elo": 1558.0
+  },
+  "monaco": {
+   "nombre": "AS Monaco FC",
+   "liga": "FRA",
+   "elo": 1556.4
+  },
+  "atalanta": {
+   "nombre": "Atalanta BC",
+   "liga": "ITA",
+   "elo": 1556.1
+  },
+  "paok": {
+   "nombre": "PAOK Saloniki",
+   "liga": "GRE",
+   "elo": 1555.9
+  },
+  "shamrock-rovers": {
+   "nombre": "Shamrock Rovers",
+   "liga": "IRL",
+   "elo": 1553.8
+  },
+  "midtjylland": {
+   "nombre": "FC Midtjylland",
+   "liga": "DEN",
+   "elo": 1553.8
+  },
+  "nott-m-forest": {
+   "nombre": "Nott'm Forest",
+   "liga": "ENG",
+   "elo": 1551.4
+  },
+  "manchester-united": {
+   "nombre": "Manchester United",
+   "liga": "ENG",
+   "elo": 1550.6
+  },
+  "heerenveen": {
+   "nombre": "Heerenveen",
+   "liga": "NED",
+   "elo": 1548.2
+  },
+  "athletic": {
+   "nombre": "Athletic Club",
+   "liga": "ESP",
+   "elo": 1547.5
+  },
+  "kups": {
+   "nombre": "KuPS",
+   "liga": "FIN",
+   "elo": 1546.8
+  },
+  "stade-rennais": {
+   "nombre": "Stade Rennais",
+   "liga": "FRA",
+   "elo": 1546.1
+  },
+  "lens": {
+   "nombre": "RC Lens",
+   "liga": "FRA",
+   "elo": 1545.9
+  },
+  "everton": {
+   "nombre": "Everton",
+   "liga": "ENG",
+   "elo": 1540.7
+  },
+  "bologna": {
+   "nombre": "Bologna FC 1909",
+   "liga": "ITA",
+   "elo": 1540.4
+  },
+  "krasnodar": {
+   "nombre": "FK Krasnodar",
+   "liga": "RUS",
+   "elo": 1539.1
+  },
+  "st-patricks": {
+   "nombre": "St. Patricks",
+   "liga": "IRL",
+   "elo": 1535.9
+  },
+  "sirius": {
+   "nombre": "Sirius",
+   "liga": "SWE",
+   "elo": 1532.9
+  },
+  "lech-poznan": {
+   "nombre": "Lech Poznań",
+   "liga": "POL",
+   "elo": 1532.0
+  },
+  "fulham": {
+   "nombre": "Fulham",
+   "liga": "ENG",
+   "elo": 1530.0
+  },
+  "tromso": {
+   "nombre": "Tromso",
+   "liga": "NOR",
+   "elo": 1525.3
+  },
+  "hoffenheim": {
+   "nombre": "1899 Hoffenheim",
+   "liga": "GER",
+   "elo": 1523.8
+  },
+  "sevilla": {
+   "nombre": "Sevilla FC",
+   "liga": "ESP",
+   "elo": 1523.5
+  },
+  "augsburg": {
+   "nombre": "Augsburg",
+   "liga": "GER",
+   "elo": 1523.3
+  },
+  "lask": {
+   "nombre": "LASK",
+   "liga": "AUT",
+   "elo": 1520.9
+  },
+  "feyenoord": {
+   "nombre": "Feyenoord Rotterdam",
+   "liga": "NED",
+   "elo": 1520.2
+  },
+  "az-alkmaar": {
+   "nombre": "AZ Alkmaar",
+   "liga": "NED",
+   "elo": 1518.8
+  },
+  "valencia": {
+   "nombre": "Valencia CF",
+   "liga": "ESP",
+   "elo": 1518.6
+  },
+  "anderlecht": {
+   "nombre": "RSC Anderlecht",
+   "liga": "BEL",
+   "elo": 1517.4
+  },
+  "paris": {
+   "nombre": "Paris FC",
+   "liga": "FRA",
+   "elo": 1517.0
+  },
+  "west-ham-united": {
+   "nombre": "West Ham United",
+   "liga": "ENG",
+   "elo": 1516.7
+  },
+  "ilves": {
+   "nombre": "Ilves",
+   "liga": "FIN",
+   "elo": 1516.2
+  },
+  "eintracht-frankfurt": {
+   "nombre": "Eintracht Frankfurt",
+   "liga": "GER",
+   "elo": 1513.4
+  },
+  "lugano": {
+   "nombre": "FC Lugano",
+   "liga": "SUI",
+   "elo": 1513.2
+  },
+  "istanbul-basaksehir": {
+   "nombre": "İstanbul Başakşehir",
+   "liga": "TUR",
+   "elo": 1510.3
+  },
+  "frosinone": {
+   "nombre": "Frosinone",
+   "liga": "ITA",
+   "elo": 1510.2
+  },
+  "lorient": {
+   "nombre": "Lorient",
+   "liga": "FRA",
+   "elo": 1508.7
+  },
+  "alaves": {
+   "nombre": "Alaves",
+   "liga": "ESP",
+   "elo": 1508.7
+  },
+  "derry-city": {
+   "nombre": "Derry City",
+   "liga": "IRL",
+   "elo": 1507.8
+  },
+  "shelbourne": {
+   "nombre": "Shelbourne",
+   "liga": "IRL",
+   "elo": 1505.9
+  },
+  "sporting-braga": {
+   "nombre": "Sporting Braga",
+   "liga": "POR",
+   "elo": 1505.5
+  },
+  "young-boys": {
+   "nombre": "BSC Young Boys",
+   "liga": "SUI",
+   "elo": 1503.6
+  },
+  "real-sociedad": {
+   "nombre": "Real Sociedad",
+   "liga": "ESP",
+   "elo": 1503.1
+  },
+  "sunderland": {
+   "nombre": "Sunderland",
+   "liga": "ENG",
+   "elo": 1502.7
+  },
+  "salzburg": {
+   "nombre": "FC Red Bull Salzburg",
+   "liga": "AUT",
+   "elo": 1501.9
+  },
+  "hacken": {
+   "nombre": "BK Häcken",
+   "liga": "SWE",
+   "elo": 1501.8
+  },
+  "toulouse": {
+   "nombre": "Toulouse FC",
+   "liga": "FRA",
+   "elo": 1499.0
+  },
+  "molde": {
+   "nombre": "Molde FK",
+   "liga": "NOR",
+   "elo": 1498.6
+  },
+  "gais": {
+   "nombre": "GAIS",
+   "liga": "SWE",
+   "elo": 1498.0
+  },
+  "celta": {
+   "nombre": "Celta",
+   "liga": "ESP",
+   "elo": 1497.9
+  },
+  "dinamo-bucuresti": {
+   "nombre": "Dinamo Bucuresti",
+   "liga": "ROU",
+   "elo": 1497.7
+  },
+  "u-cluj": {
+   "nombre": "U. Cluj",
+   "liga": "ROU",
+   "elo": 1497.1
+  },
+  "nijmegen": {
+   "nombre": "Nijmegen",
+   "liga": "NED",
+   "elo": 1497.0
+  },
+  "shakhtar-donetsk": {
+   "nombre": "FK Shakhtar Donetsk",
+   "liga": "UKR",
+   "elo": 1496.6
+  },
+  "mainz": {
+   "nombre": "Mainz",
+   "liga": "GER",
+   "elo": 1495.6
+  },
+  "santander": {
+   "nombre": "Santander",
+   "liga": "ESP",
+   "elo": 1493.7
+  },
+  "paphos": {
+   "nombre": "Paphos FC",
+   "liga": "CYP",
+   "elo": 1492.9
+  },
+  "charleroi": {
+   "nombre": "Charleroi",
+   "liga": "BEL",
+   "elo": 1492.8
+  },
+  "gent": {
+   "nombre": "KAA Gent",
+   "liga": "BEL",
+   "elo": 1492.6
+  },
+  "rapid-wien": {
+   "nombre": "Rapid Wien",
+   "liga": "AUT",
+   "elo": 1491.5
+  },
+  "coruna": {
+   "nombre": "La Coruna",
+   "liga": "ESP",
+   "elo": 1490.1
+  },
+  "vallecano": {
+   "nombre": "Vallecano",
+   "liga": "ESP",
+   "elo": 1488.7
+  },
+  "rapid-bucuresti": {
+   "nombre": "FC Rapid Bucuresti",
+   "liga": "ROU",
+   "elo": 1486.7
+  },
+  "stade-brestois": {
+   "nombre": "Stade Brestois 29",
+   "liga": "FRA",
+   "elo": 1486.3
+  },
+  "mallorca": {
+   "nombre": "Mallorca",
+   "liga": "ESP",
+   "elo": 1485.6
+  },
+  "goztep": {
+   "nombre": "Goztep",
+   "liga": "TUR",
+   "elo": 1484.0
+  },
+  "gornik-zabrze": {
+   "nombre": "Gornik Zabrze",
+   "liga": "POL",
+   "elo": 1483.2
+  },
+  "werder-bremen": {
+   "nombre": "Werder Bremen",
+   "liga": "GER",
+   "elo": 1483.1
+  },
+  "waterford": {
+   "nombre": "Waterford",
+   "liga": "IRL",
+   "elo": 1482.9
+  },
+  "espanol": {
+   "nombre": "Espanol",
+   "liga": "ESP",
+   "elo": 1479.2
+  },
+  "genk": {
+   "nombre": "KRC Genk",
+   "liga": "BEL",
+   "elo": 1477.4
+  },
+  "kobenhavn": {
+   "nombre": "FC København",
+   "liga": "DEN",
+   "elo": 1475.8
+  },
+  "girona": {
+   "nombre": "Girona FC",
+   "liga": "ESP",
+   "elo": 1474.8
+  },
+  "brann": {
+   "nombre": "Brann",
+   "liga": "NOR",
+   "elo": 1474.8
+  },
+  "crystal-palace": {
+   "nombre": "Crystal Palace",
+   "liga": "ENG",
+   "elo": 1474.2
+  },
+  "malmo": {
+   "nombre": "Malmö FF",
+   "liga": "SWE",
+   "elo": 1473.8
+  },
+  "aris": {
+   "nombre": "Aris",
+   "liga": "GRE",
+   "elo": 1473.5
+  },
+  "strasbourg": {
+   "nombre": "Strasbourg",
+   "liga": "FRA",
+   "elo": 1472.9
+  },
+  "sion": {
+   "nombre": "Sion",
+   "liga": "SUI",
+   "elo": 1471.7
+  },
+  "nice": {
+   "nombre": "OGC Nice",
+   "liga": "FRA",
+   "elo": 1470.8
+  },
+  "osasuna": {
+   "nombre": "Osasuna",
+   "liga": "ESP",
+   "elo": 1470.2
+  },
+  "elversberg": {
+   "nombre": "Elversberg",
+   "liga": "GER",
+   "elo": 1467.9
+  },
+  "elfsborg": {
+   "nombre": "IF Elfsborg",
+   "liga": "SWE",
+   "elo": 1466.8
+  },
+  "koln": {
+   "nombre": "1. FC Köln",
+   "liga": "GER",
+   "elo": 1466.5
+  },
+  "sabah": {
+   "nombre": "Sabah FK",
+   "liga": "AZE",
+   "elo": 1465.1
+  },
+  "gnistan": {
+   "nombre": "Gnistan",
+   "liga": "FIN",
+   "elo": 1464.2
+  },
+  "spartak-moskva": {
+   "nombre": "Spartak Moskva",
+   "liga": "RUS",
+   "elo": 1463.9
+  },
+  "legia-warszawa": {
+   "nombre": "Legia Warszawa",
+   "liga": "POL",
+   "elo": 1461.9
+  },
+  "famalicao": {
+   "nombre": "Famalicao",
+   "liga": "POR",
+   "elo": 1460.1
+  },
+  "torino": {
+   "nombre": "Torino",
+   "liga": "ITA",
+   "elo": 1458.3
+  },
+  "standard-liege": {
+   "nombre": "Standard Liège",
+   "liga": "BEL",
+   "elo": 1458.0
+  },
+  "kasimpasa": {
+   "nombre": "Kasimpasa",
+   "liga": "TUR",
+   "elo": 1457.8
+  },
+  "lahti": {
+   "nombre": "Lahti",
+   "liga": "FIN",
+   "elo": 1457.5
+  },
+  "levante": {
+   "nombre": "Levante",
+   "liga": "ESP",
+   "elo": 1456.9
+  },
+  "st-truiden": {
+   "nombre": "St Truiden",
+   "liga": "BEL",
+   "elo": 1456.9
+  },
+  "elche": {
+   "nombre": "Elche",
+   "liga": "ESP",
+   "elo": 1454.3
+  },
+  "rizespor": {
+   "nombre": "Rizespor",
+   "liga": "TUR",
+   "elo": 1453.8
+  },
+  "vasteras": {
+   "nombre": "Vasteras SK",
+   "liga": "SWE",
+   "elo": 1452.9
+  },
+  "slavia-praha": {
+   "nombre": "SK Slavia Praha",
+   "liga": "CZE",
+   "elo": 1452.9
+  },
+  "sandefjord": {
+   "nombre": "Sandefjord",
+   "liga": "NOR",
+   "elo": 1452.9
+  },
+  "amedspor": {
+   "nombre": "Amedspor",
+   "liga": "TUR",
+   "elo": 1452.6
+  },
+  "paderborn": {
+   "nombre": "Paderborn",
+   "liga": "GER",
+   "elo": 1451.6
+  },
+  "genoa": {
+   "nombre": "Genoa",
+   "liga": "ITA",
+   "elo": 1450.7
+  },
+  "utrecht": {
+   "nombre": "Utrecht",
+   "liga": "NED",
+   "elo": 1450.0
+  },
+  "nordsjaelland": {
+   "nombre": "FC Nordsjælland",
+   "liga": "DEN",
+   "elo": 1449.9
+  },
+  "lillestrom": {
+   "nombre": "Lillestrom",
+   "liga": "NOR",
+   "elo": 1449.7
+  },
+  "sjk": {
+   "nombre": "SJK",
+   "liga": "FIN",
+   "elo": 1449.5
+  },
+  "hamburg": {
+   "nombre": "Hamburg",
+   "liga": "GER",
+   "elo": 1448.2
+  },
+  "fiorentina": {
+   "nombre": "ACF Fiorentina",
+   "liga": "ITA",
+   "elo": 1448.1
+  },
+  "goteborg": {
+   "nombre": "Goteborg",
+   "liga": "SWE",
+   "elo": 1447.8
+  },
+  "wolfsburg": {
+   "nombre": "VfL Wolfsburg",
+   "liga": "GER",
+   "elo": 1445.8
+  },
+  "oulu": {
+   "nombre": "AC Oulu",
+   "liga": "FIN",
+   "elo": 1443.5
+  },
+  "aarhus": {
+   "nombre": "Aarhus",
+   "liga": "DEN",
+   "elo": 1443.4
+  },
+  "groningen": {
+   "nombre": "Groningen",
+   "liga": "NED",
+   "elo": 1442.9
+  },
+  "santa-clara": {
+   "nombre": "Santa Clara",
+   "liga": "POR",
+   "elo": 1442.1
+  },
+  "fcsb": {
+   "nombre": "FCSB",
+   "liga": "ROU",
+   "elo": 1441.7
+  },
+  "galway": {
+   "nombre": "Galway",
+   "liga": "IRL",
+   "elo": 1439.9
+  },
+  "viborg": {
+   "nombre": "Viborg",
+   "liga": "DEN",
+   "elo": 1439.7
+  },
+  "sturm-graz": {
+   "nombre": "SK Sturm Graz",
+   "liga": "AUT",
+   "elo": 1439.1
+  },
+  "getafe": {
+   "nombre": "Getafe",
+   "liga": "ESP",
+   "elo": 1436.7
+  },
+  "cska-moskva": {
+   "nombre": "CSKA Moskva",
+   "liga": "RUS",
+   "elo": 1435.8
+  },
+  "ofi-crete": {
+   "nombre": "OFI Crete",
+   "liga": "GRE",
+   "elo": 1433.4
+  },
+  "kocaelispor": {
+   "nombre": "Kocaelispor",
+   "liga": "TUR",
+   "elo": 1432.3
+  },
+  "schalke": {
+   "nombre": "FC Schalke 04",
+   "liga": "GER",
+   "elo": 1431.9
+  },
+  "fredrikstad": {
+   "nombre": "Fredrikstad",
+   "liga": "NOR",
+   "elo": 1431.7
+  },
+  "arouca": {
+   "nombre": "Arouca",
+   "liga": "POR",
+   "elo": 1431.4
+  },
+  "wolves": {
+   "nombre": "Wolves",
+   "liga": "ENG",
+   "elo": 1431.4
+  },
+  "coventry": {
+   "nombre": "Coventry",
+   "liga": "ENG",
+   "elo": 1430.4
+  },
+  "falkirk": {
+   "nombre": "Falkirk",
+   "liga": "SCO",
+   "elo": 1428.3
+  },
+  "gks-katowice": {
+   "nombre": "GKS Katowice",
+   "liga": "POL",
+   "elo": 1425.2
+  },
+  "mjallby": {
+   "nombre": "Mjallby",
+   "liga": "SWE",
+   "elo": 1425.1
+  },
+  "aik": {
+   "nombre": "AIK",
+   "liga": "SWE",
+   "elo": 1424.5
+  },
+  "bor-monchengladbach": {
+   "nombre": "Bor. Mönchengladbach",
+   "liga": "GER",
+   "elo": 1424.4
+  },
+  "auxerre": {
+   "nombre": "Auxerre",
+   "liga": "FRA",
+   "elo": 1424.1
+  },
+  "drogheda": {
+   "nombre": "Drogheda",
+   "liga": "IRL",
+   "elo": 1424.0
+  },
+  "gil-vicente": {
+   "nombre": "Gil Vicente",
+   "liga": "POR",
+   "elo": 1423.5
+  },
+  "cagliari": {
+   "nombre": "Cagliari",
+   "liga": "ITA",
+   "elo": 1422.4
+  },
+  "dynamo-moscow": {
+   "nombre": "Dynamo Moscow",
+   "liga": "RUS",
+   "elo": 1421.6
+  },
+  "for-sittard": {
+   "nombre": "For Sittard",
+   "liga": "NED",
+   "elo": 1420.7
+  },
+  "jagiellonia-bialystok": {
+   "nombre": "Jagiellonia Białystok",
+   "liga": "POL",
+   "elo": 1420.6
+  },
+  "st-gallen": {
+   "nombre": "FC St. Gallen",
+   "liga": "SUI",
+   "elo": 1420.0
+  },
+  "cfr-cluj": {
+   "nombre": "CFR Cluj",
+   "liga": "ROU",
+   "elo": 1418.8
+  },
+  "rakow-czestochowa": {
+   "nombre": "Raków Częstochowa",
+   "liga": "POL",
+   "elo": 1416.7
+  },
+  "piast-gliwice": {
+   "nombre": "Piast Gliwice",
+   "liga": "POL",
+   "elo": 1416.3
+  },
+  "dundalk": {
+   "nombre": "Dundalk FC",
+   "liga": "IRL",
+   "elo": 1416.2
+  },
+  "go-ahead-eagles": {
+   "nombre": "Go Ahead Eagles",
+   "liga": "NED",
+   "elo": 1415.2
+  },
+  "lokomotiv-moskva": {
+   "nombre": "Lokomotiv Moskva",
+   "liga": "RUS",
+   "elo": 1415.2
+  },
+  "pogon-szczecin": {
+   "nombre": "Pogon Szczecin",
+   "liga": "POL",
+   "elo": 1414.2
+  },
+  "heidenheim": {
+   "nombre": "1. FC Heidenheim 1846",
+   "liga": "GER",
+   "elo": 1413.3
+  },
+  "kristiansund": {
+   "nombre": "Kristiansund",
+   "liga": "NOR",
+   "elo": 1412.3
+  },
+  "qarabag": {
+   "nombre": "Qarabağ Ağdam FK",
+   "liga": "AZE",
+   "elo": 1412.2
+  },
+  "valerenga": {
+   "nombre": "Valerenga",
+   "liga": "NOR",
+   "elo": 1411.8
+  },
+  "waregem": {
+   "nombre": "Waregem",
+   "liga": "BEL",
+   "elo": 1410.9
+  },
+  "monza": {
+   "nombre": "Monza",
+   "liga": "ITA",
+   "elo": 1410.2
+  },
+  "excelsior": {
+   "nombre": "Excelsior",
+   "liga": "NED",
+   "elo": 1409.5
+  },
+  "sassuolo": {
+   "nombre": "Sassuolo",
+   "liga": "ITA",
+   "elo": 1408.7
+  },
+  "parma": {
+   "nombre": "Parma",
+   "liga": "ITA",
+   "elo": 1408.1
+  },
+  "udinese": {
+   "nombre": "Udinese",
+   "liga": "ITA",
+   "elo": 1407.3
+  },
+  "kfum-oslo": {
+   "nombre": "KFUM Oslo",
+   "liga": "NOR",
+   "elo": 1405.5
+  },
+  "union-berlin": {
+   "nombre": "1. FC Union Berlin",
+   "liga": "GER",
+   "elo": 1405.4
+  },
+  "motherwell": {
+   "nombre": "Motherwell",
+   "liga": "SCO",
+   "elo": 1404.1
+  },
+  "hibernian": {
+   "nombre": "Hibernian",
+   "liga": "SCO",
+   "elo": 1403.9
+  },
+  "oviedo": {
+   "nombre": "Oviedo",
+   "liga": "ESP",
+   "elo": 1403.7
+  },
+  "cambuur": {
+   "nombre": "Cambuur",
+   "liga": "NED",
+   "elo": 1403.4
+  },
+  "burnley": {
+   "nombre": "Burnley",
+   "liga": "ENG",
+   "elo": 1403.0
+  },
+  "tps": {
+   "nombre": "TPS",
+   "liga": "FIN",
+   "elo": 1401.4
+  },
+  "iraklis": {
+   "nombre": "Iraklis",
+   "liga": "GRE",
+   "elo": 1398.7
+  },
+  "beveren": {
+   "nombre": "Beveren",
+   "liga": "BEL",
+   "elo": 1397.3
+  },
+  "cremonese": {
+   "nombre": "Cremonese",
+   "liga": "ITA",
+   "elo": 1396.5
+  },
+  "samsunspor": {
+   "nombre": "Samsunspor",
+   "liga": "TUR",
+   "elo": 1395.8
+  },
+  "sarpsborg": {
+   "nombre": "Sarpsborg 08",
+   "liga": "NOR",
+   "elo": 1395.3
+  },
+  "kifisia": {
+   "nombre": "Kifisia",
+   "liga": "GRE",
+   "elo": 1394.8
+  },
+  "hamkam": {
+   "nombre": "HamKam",
+   "liga": "NOR",
+   "elo": 1394.5
+  },
+  "royal-antwerp": {
+   "nombre": "Royal Antwerp FC",
+   "liga": "BEL",
+   "elo": 1393.3
+  },
+  "alverca": {
+   "nombre": "Alverca",
+   "liga": "POR",
+   "elo": 1392.2
+  },
+  "vitoria-guimaraes": {
+   "nombre": "Vitória Guimarães",
+   "liga": "POR",
+   "elo": 1391.3
+  },
+  "vps": {
+   "nombre": "VPS",
+   "liga": "FIN",
+   "elo": 1391.2
+  },
+  "lecce": {
+   "nombre": "Lecce",
+   "liga": "ITA",
+   "elo": 1390.6
+  },
+  "nantes": {
+   "nombre": "FC Nantes",
+   "liga": "FRA",
+   "elo": 1389.8
+  },
+  "dundee-united": {
+   "nombre": "Dundee United",
+   "liga": "SCO",
+   "elo": 1389.2
+  },
+  "brondby": {
+   "nombre": "Brøndby IF",
+   "liga": "DEN",
+   "elo": 1388.9
+  },
+  "oud-heverlee-leuven": {
+   "nombre": "Oud-Heverlee Leuven",
+   "liga": "BEL",
+   "elo": 1388.8
+  },
+  "zaglebie": {
+   "nombre": "Zaglebie",
+   "liga": "POL",
+   "elo": 1388.7
+  },
+  "st-pauli": {
+   "nombre": "St Pauli",
+   "liga": "GER",
+   "elo": 1387.8
+  },
+  "malaga": {
+   "nombre": "Málaga CF",
+   "liga": "ESP",
+   "elo": 1386.9
+  },
+  "ipswich": {
+   "nombre": "Ipswich",
+   "liga": "ENG",
+   "elo": 1386.7
+  },
+  "hartberg": {
+   "nombre": "Hartberg",
+   "liga": "AUT",
+   "elo": 1385.8
+  },
+  "luzern": {
+   "nombre": "Luzern",
+   "liga": "SUI",
+   "elo": 1385.5
+  },
+  "westerlo": {
+   "nombre": "Westerlo",
+   "liga": "BEL",
+   "elo": 1385.4
+  },
+  "cercle-brugge": {
+   "nombre": "Cercle Brugge",
+   "liga": "BEL",
+   "elo": 1385.2
+  },
+  "troyes": {
+   "nombre": "Troyes",
+   "liga": "FRA",
+   "elo": 1384.7
+  },
+  "brommapojkarna": {
+   "nombre": "Brommapojkarna",
+   "liga": "SWE",
+   "elo": 1382.1
+  },
+  "bryne": {
+   "nombre": "Bryne",
+   "liga": "NOR",
+   "elo": 1382.0
+  },
+  "zwolle": {
+   "nombre": "Zwolle",
+   "liga": "NED",
+   "elo": 1381.1
+  },
+  "konyaspor": {
+   "nombre": "Konyaspor",
+   "liga": "TUR",
+   "elo": 1380.6
+  },
+  "baltika": {
+   "nombre": "Baltika",
+   "liga": "RUS",
+   "elo": 1380.4
+  },
+  "mans": {
+   "nombre": "Le Mans",
+   "liga": "FRA",
+   "elo": 1379.1
+  },
+  "corvinul": {
+   "nombre": "Corvinul",
+   "liga": "ROU",
+   "elo": 1377.8
+  },
+  "rubin-kazan": {
+   "nombre": "Rubin Kazan",
+   "liga": "RUS",
+   "elo": 1376.5
+  },
+  "levadeiakos": {
+   "nombre": "Levadeiakos",
+   "liga": "GRE",
+   "elo": 1376.2
+  },
+  "servette": {
+   "nombre": "Servette FC",
+   "liga": "SUI",
+   "elo": 1374.9
+  },
+  "karagumruk": {
+   "nombre": "Karagumruk",
+   "liga": "TUR",
+   "elo": 1374.7
+  },
+  "aalesund": {
+   "nombre": "Aalesund",
+   "liga": "NOR",
+   "elo": 1373.4
+  },
+  "erzurumspor": {
+   "nombre": "Erzurumspor",
+   "liga": "TUR",
+   "elo": 1372.0
+  },
+  "venezia": {
+   "nombre": "Venezia",
+   "liga": "ITA",
+   "elo": 1371.8
+  },
+  "havre": {
+   "nombre": "Le Havre",
+   "liga": "FRA",
+   "elo": 1369.8
+  },
+  "widzew-lodz": {
+   "nombre": "Widzew Lodz",
+   "liga": "POL",
+   "elo": 1369.6
+  },
+  "moreirense": {
+   "nombre": "Moreirense",
+   "liga": "POR",
+   "elo": 1366.6
+  },
+  "mechelen": {
+   "nombre": "Mechelen",
+   "liga": "BEL",
+   "elo": 1363.1
+  },
+  "wisla": {
+   "nombre": "Wisla",
+   "liga": "POL",
+   "elo": 1362.5
+  },
+  "petrolul": {
+   "nombre": "Petrolul",
+   "liga": "ROU",
+   "elo": 1361.6
+  },
+  "odense": {
+   "nombre": "Odense",
+   "liga": "DEN",
+   "elo": 1361.3
+  },
+  "kalmar": {
+   "nombre": "Kalmar",
+   "liga": "SWE",
+   "elo": 1360.9
+  },
+  "academico-viseu": {
+   "nombre": "Academico Viseu",
+   "liga": "POR",
+   "elo": 1360.7
+  },
+  "jaro": {
+   "nombre": "Jaro",
+   "liga": "FIN",
+   "elo": 1360.6
+  },
+  "kalamata": {
+   "nombre": "Kalamata",
+   "liga": "GRE",
+   "elo": 1360.5
+  },
+  "telstar": {
+   "nombre": "Telstar",
+   "liga": "NED",
+   "elo": 1360.4
+  },
+  "genclerbirligi": {
+   "nombre": "Genclerbirligi",
+   "liga": "TUR",
+   "elo": 1360.4
+  },
+  "thun": {
+   "nombre": "Thun",
+   "liga": "SUI",
+   "elo": 1359.5
+  },
+  "atromitos": {
+   "nombre": "Atromitos",
+   "liga": "GRE",
+   "elo": 1358.2
+  },
+  "corum": {
+   "nombre": "Corum",
+   "liga": "TUR",
+   "elo": 1358.1
+  },
+  "alanyaspor": {
+   "nombre": "Alanyaspor",
+   "liga": "TUR",
+   "elo": 1357.0
+  },
+  "uta-arad": {
+   "nombre": "UTA Arad",
+   "liga": "ROU",
+   "elo": 1356.6
+  },
+  "nac-breda": {
+   "nombre": "NAC Breda",
+   "liga": "NED",
+   "elo": 1356.4
+  },
+  "kayserispor": {
+   "nombre": "Kayserispor",
+   "liga": "TUR",
+   "elo": 1356.1
+  },
+  "angers": {
+   "nombre": "Angers",
+   "liga": "FRA",
+   "elo": 1355.8
+  },
+  "den-haag": {
+   "nombre": "Den Haag",
+   "liga": "NED",
+   "elo": 1355.7
+  },
+  "sparta-rotterdam": {
+   "nombre": "Sparta Rotterdam",
+   "liga": "NED",
+   "elo": 1355.3
+  },
+  "lommel": {
+   "nombre": "Lommel SK",
+   "liga": "BEL",
+   "elo": 1354.9
+  },
+  "verona": {
+   "nombre": "Verona",
+   "liga": "ITA",
+   "elo": 1353.5
+  },
+  "antalyaspor": {
+   "nombre": "Antalyaspor",
+   "liga": "TUR",
+   "elo": 1353.0
+  },
+  "kilmarnock": {
+   "nombre": "Kilmarnock",
+   "liga": "SCO",
+   "elo": 1352.4
+  },
+  "st-johnstone": {
+   "nombre": "St Johnstone",
+   "liga": "SCO",
+   "elo": 1352.1
+  },
+  "volendam": {
+   "nombre": "Volendam",
+   "liga": "NED",
+   "elo": 1351.6
+  },
+  "mariehamn": {
+   "nombre": "Mariehamn",
+   "liga": "FIN",
+   "elo": 1351.2
+  },
+  "orgryte": {
+   "nombre": "Orgryte",
+   "liga": "SWE",
+   "elo": 1349.1
+  },
+  "arges": {
+   "nombre": "FC Arges",
+   "liga": "ROU",
+   "elo": 1349.0
+  },
+  "aberdeen": {
+   "nombre": "Aberdeen FC",
+   "liga": "SCO",
+   "elo": 1348.1
+  },
+  "rostov": {
+   "nombre": "FK Rostov",
+   "liga": "RUS",
+   "elo": 1347.6
+  },
+  "korona-kielce": {
+   "nombre": "Korona Kielce",
+   "liga": "POL",
+   "elo": 1347.5
+  },
+  "stromsgodset": {
+   "nombre": "Stromsgodset",
+   "liga": "NOR",
+   "elo": 1347.0
+  },
+  "start": {
+   "nombre": "Start",
+   "liga": "NOR",
+   "elo": 1346.5
+  },
+  "halmstad": {
+   "nombre": "Halmstad",
+   "liga": "SWE",
+   "elo": 1346.2
+  },
+  "nacional": {
+   "nombre": "Nacional",
+   "liga": "POR",
+   "elo": 1345.5
+  },
+  "cracovia": {
+   "nombre": "Cracovia",
+   "liga": "POL",
+   "elo": 1344.6
+  },
+  "uc-dublin": {
+   "nombre": "UC Dublin",
+   "liga": "IRL",
+   "elo": 1343.7
+  },
+  "lechia-gdansk": {
+   "nombre": "Lechia Gdansk",
+   "liga": "POL",
+   "elo": 1341.5
+  },
+  "ried": {
+   "nombre": "Ried",
+   "liga": "AUT",
+   "elo": 1339.6
+  },
+  "motor-lublin": {
+   "nombre": "Motor Lublin",
+   "liga": "POL",
+   "elo": 1339.5
+  },
+  "otelul-galati": {
+   "nombre": "Oţelul Galaţi",
+   "liga": "ROU",
+   "elo": 1339.0
+  },
+  "dundee": {
+   "nombre": "Dundee",
+   "liga": "SCO",
+   "elo": 1338.6
+  },
+  "zurich": {
+   "nombre": "FC Zürich",
+   "liga": "SUI",
+   "elo": 1337.9
+  },
+  "farul-constanta": {
+   "nombre": "Farul Constanta",
+   "liga": "ROU",
+   "elo": 1335.8
+  },
+  "tondela": {
+   "nombre": "Tondela",
+   "liga": "POR",
+   "elo": 1334.3
+  },
+  "raal-louviere": {
+   "nombre": "RAAL La Louviere",
+   "liga": "BEL",
+   "elo": 1333.9
+  },
+  "larisa": {
+   "nombre": "Larisa",
+   "liga": "GRE",
+   "elo": 1333.0
+  },
+  "metz": {
+   "nombre": "Metz",
+   "liga": "FRA",
+   "elo": 1332.2
+  },
+  "sligo-rovers": {
+   "nombre": "Sligo Rovers",
+   "liga": "IRL",
+   "elo": 1332.2
+  },
+  "kairat": {
+   "nombre": "FK Kairat",
+   "liga": "KAZ",
+   "elo": 1331.9
+  },
+  "chindia-targoviste": {
+   "nombre": "Chindia Targoviste",
+   "liga": "ROU",
+   "elo": 1331.3
+  },
+  "pk": {
+   "nombre": "PK-35",
+   "liga": "FIN",
+   "elo": 1331.1
+  },
+  "st-mirren": {
+   "nombre": "St Mirren",
+   "liga": "SCO",
+   "elo": 1330.8
+  },
+  "estoril": {
+   "nombre": "Estoril",
+   "liga": "POR",
+   "elo": 1329.8
+  },
+  "akhmat-grozny": {
+   "nombre": "Akhmat Grozny",
+   "liga": "RUS",
+   "elo": 1329.1
+  },
+  "estrela": {
+   "nombre": "Estrela",
+   "liga": "POR",
+   "elo": 1328.5
+  },
+  "panetolikos": {
+   "nombre": "Panetolikos",
+   "liga": "GRE",
+   "elo": 1328.4
+  },
+  "krylya-sovetov": {
+   "nombre": "Krylya Sovetov",
+   "liga": "RUS",
+   "elo": 1327.0
+  },
+  "rio-ave": {
+   "nombre": "Rio Ave",
+   "liga": "POR",
+   "elo": 1326.7
+  },
+  "austria-wien": {
+   "nombre": "Austria Wien",
+   "liga": "AUT",
+   "elo": 1325.5
+  },
+  "hermannstadt": {
+   "nombre": "FC Hermannstadt",
+   "liga": "ROU",
+   "elo": 1323.8
+  },
+  "pisa": {
+   "nombre": "Pisa",
+   "liga": "ITA",
+   "elo": 1322.4
+  },
+  "asteras-tripolis": {
+   "nombre": "Asteras Tripolis",
+   "liga": "GRE",
+   "elo": 1322.2
+  },
+  "basel": {
+   "nombre": "FC Basel 1893",
+   "liga": "SUI",
+   "elo": 1321.8
+  },
+  "horsens": {
+   "nombre": "Horsens",
+   "liga": "DEN",
+   "elo": 1319.3
+  },
+  "casa-pia": {
+   "nombre": "Casa Pia",
+   "liga": "POR",
+   "elo": 1316.4
+  },
+  "vaduz-2": {
+   "nombre": "Vaduz",
+   "liga": "SUI",
+   "elo": 1314.7
+  },
+  "dynamo-makhachkala": {
+   "nombre": "Dynamo Makhachkala",
+   "liga": "RUS",
+   "elo": 1313.0
+  },
+  "sepsi-sf-gheorghe": {
+   "nombre": "Sepsi Sf. Gheorghe",
+   "liga": "ROU",
+   "elo": 1312.1
+  },
+  "arka-gdynia": {
+   "nombre": "Arka Gdynia",
+   "liga": "POL",
+   "elo": 1309.8
+  },
+  "dender": {
+   "nombre": "Dender",
+   "liga": "BEL",
+   "elo": 1309.6
+  },
+  "avs": {
+   "nombre": "AVS",
+   "liga": "POR",
+   "elo": 1309.5
+  },
+  "wisla-plock": {
+   "nombre": "Wisla Plock",
+   "liga": "POL",
+   "elo": 1308.3
+  },
+  "altach": {
+   "nombre": "Altach",
+   "liga": "AUT",
+   "elo": 1306.9
+  },
+  "maritimo": {
+   "nombre": "Maritimo",
+   "liga": "POR",
+   "elo": 1306.5
+  },
+  "slovan-bratislava": {
+   "nombre": "ŠK Slovan Bratislava",
+   "liga": "SVK",
+   "elo": 1305.6
+  },
+  "rodina-moscow": {
+   "nombre": "Rodina Moscow",
+   "liga": "RUS",
+   "elo": 1304.6
+  },
+  "kortrijk": {
+   "nombre": "Kortrijk",
+   "liga": "BEL",
+   "elo": 1304.2
+  },
+  "termalica-b-b": {
+   "nombre": "Termalica B-B.",
+   "liga": "POL",
+   "elo": 1303.3
+  },
+  "botosani": {
+   "nombre": "FC Botosani",
+   "liga": "ROU",
+   "elo": 1299.1
+  },
+  "slask-wroclaw": {
+   "nombre": "Slask Wroclaw",
+   "liga": "POL",
+   "elo": 1298.6
+  },
+  "gaziantep": {
+   "nombre": "Gaziantep",
+   "liga": "TUR",
+   "elo": 1298.4
+  },
+  "panserraikos": {
+   "nombre": "Panserraikos",
+   "liga": "GRE",
+   "elo": 1297.1
+  },
+  "haugesund": {
+   "nombre": "Haugesund",
+   "liga": "NOR",
+   "elo": 1295.2
+  },
+  "degerfors": {
+   "nombre": "Degerfors",
+   "liga": "SWE",
+   "elo": 1293.8
+  },
+  "heracles": {
+   "nombre": "Heracles",
+   "liga": "NED",
+   "elo": 1293.3
+  },
+  "willem-ii": {
+   "nombre": "Willem II",
+   "liga": "NED",
+   "elo": 1292.3
+  },
+  "orenburg": {
+   "nombre": "Orenburg",
+   "liga": "RUS",
+   "elo": 1291.2
+  },
+  "radomiak-radom": {
+   "nombre": "Radomiak Radom",
+   "liga": "POL",
+   "elo": 1290.1
+  },
+  "randers": {
+   "nombre": "Randers FC",
+   "liga": "DEN",
+   "elo": 1282.9
+  },
+  "bw-linz": {
+   "nombre": "BW Linz",
+   "liga": "AUT",
+   "elo": 1282.7
+  },
+  "livingston": {
+   "nombre": "Livingston",
+   "liga": "SCO",
+   "elo": 1279.0
+  },
+  "silkeborg": {
+   "nombre": "Silkeborg IF",
+   "liga": "DEN",
+   "elo": 1278.6
+  },
+  "sonderjyske": {
+   "nombre": "Sonderjyske",
+   "liga": "DEN",
+   "elo": 1278.4
+  },
+  "wieczysta-krakow": {
+   "nombre": "Wieczysta Krakow",
+   "liga": "POL",
+   "elo": 1274.0
+  },
+  "fredericia": {
+   "nombre": "Fredericia",
+   "liga": "DEN",
+   "elo": 1273.9
+  },
+  "wolfsberger": {
+   "nombre": "Wolfsberger AC",
+   "liga": "AUT",
+   "elo": 1273.5
+  },
+  "eyupspor": {
+   "nombre": "Eyupspor",
+   "liga": "TUR",
+   "elo": 1273.2
+  },
+  "sochi": {
+   "nombre": "Sochi",
+   "liga": "RUS",
+   "elo": 1272.2
+  },
+  "unirea-slobozia": {
+   "nombre": "Unirea Slobozia",
+   "liga": "ROU",
+   "elo": 1270.3
+  },
+  "fakel-voronezh": {
+   "nombre": "Fakel Voronezh",
+   "liga": "RUS",
+   "elo": 1267.7
+  },
+  "tirol": {
+   "nombre": "Tirol",
+   "liga": "AUT",
+   "elo": 1264.2
+  },
+  "pari-nn": {
+   "nombre": "Pari NN",
+   "liga": "RUS",
+   "elo": 1261.8
+  },
+  "volos-nfc": {
+   "nombre": "Volos NFC",
+   "liga": "GRE",
+   "elo": 1261.4
+  },
+  "vejle": {
+   "nombre": "Vejle",
+   "liga": "DEN",
+   "elo": 1260.4
+  },
+  "grasshoppers": {
+   "nombre": "Grasshoppers",
+   "liga": "SUI",
+   "elo": 1259.6
+  },
+  "akron-togliatti": {
+   "nombre": "Akron Togliatti",
+   "liga": "RUS",
+   "elo": 1258.4
+  },
+  "lyngby": {
+   "nombre": "Lyngby",
+   "liga": "DEN",
+   "elo": 1256.2
+  },
+  "grazer-ak": {
+   "nombre": "Grazer AK",
+   "liga": "AUT",
+   "elo": 1254.8
+  },
+  "voluntari": {
+   "nombre": "FC Voluntari",
+   "liga": "ROU",
+   "elo": 1254.6
+  },
+  "lausanne": {
+   "nombre": "Lausanne",
+   "liga": "SUI",
+   "elo": 1252.2
+  },
+  "csikszereda-m-ciuc": {
+   "nombre": "Csikszereda M. Ciuc",
+   "liga": "ROU",
+   "elo": 1246.5
+  },
+  "metaloglobus-bucharest": {
+   "nombre": "Metaloglobus Bucharest",
+   "liga": "ROU",
+   "elo": 1229.2
+  },
+  "a-lustenau": {
+   "nombre": "A. Lustenau",
+   "liga": "AUT",
+   "elo": 1227.7
+  },
+  "winterthur": {
+   "nombre": "Winterthur",
+   "liga": "SUI",
+   "elo": 1216.7
+  }
+ }
+}
