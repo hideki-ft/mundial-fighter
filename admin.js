@@ -407,23 +407,29 @@ const eqPorId = (id) => equiposAdmin().find((e) => e.id === id);
 
 // Una realización del torneo con el sorteo del admin. desde 'cero': el sorteo es propio, así que
 // no hay resultados reales que respetar; incertidumbre false: se juega con θ̂ (los params publicados).
-function crearTorneoAdmin() {
+// Con `fijos` (partidos de grupos / liga ya jugados) esos resultados quedan fijos (desde 'hoy') y solo
+// se vuelven a sortear y jugar las llaves: es el REINICIAR de la pantalla LLAVES.
+function crearTorneoAdmin(fijos = null) {
   const D = datosAdmin(), semilla = (Math.random() * 4294967296) >>> 0;
-  const op = { desde: "cero", semilla, incertidumbre: false };
+  const op = { desde: fijos ? "hoy" : "cero", semilla, incertidumbre: false };
+  const jugado = new Map((fijos || []).map((p) => [p.id, p]));
   if (Admin.comp === "mundial") {
     const grupos = {};
     LETRAS_G.split("").forEach((l, g) => { grupos[l] = Admin.grupos[g].map((i) => D[i].id); });
+    const partidos = (fijos || []).map((p) => ({ id: p.id, fase: "grupos", grupo: p.grupo, local: p.local, visita: p.visita,
+      fecha: null, estado: "jugado", gl: p.gl, gv: p.gv }));
     return Motor2.torneoMundial.crear(PARAMS.mundial,
-      { formato: 48, grupos, anfitriones: ["mex", "usa", "can"], partidos: [] }, op);
+      { formato: 48, grupos, anfitriones: ["mex", "usa", "can"], partidos }, op);
   }
   const porId = new Map(CALENDARIO_UCL.equipos.map((e) => [e.id, e]));
   const cal = {
     esquema: CALENDARIO_UCL.esquema, competicion: CALENDARIO_UCL.competicion, temporada: CALENDARIO_UCL.temporada,
     equipos: D.map((e) => porId.get(e.id)),
-    partidos: Admin.partidosLiga.map(([l, v], k) => ({
-      id: `J${Admin.jornadas[k]}-${D[l].id}-${D[v].id}`, fase: "liga", jornada: Admin.jornadas[k], pierna: 0,
-      fecha: null, local: D[l].id, visita: D[v].id, neutral: false, estado: "pendiente", gl: null, gv: null,
-    })),
+    partidos: Admin.partidosLiga.map(([l, v], k) => {
+      const id = `J${Admin.jornadas[k]}-${D[l].id}-${D[v].id}`, j = jugado.get(id);
+      return { id, fase: "liga", jornada: Admin.jornadas[k], pierna: 0, fecha: null, local: D[l].id, visita: D[v].id,
+        neutral: false, estado: j ? "jugado" : "pendiente", gl: j ? j.gl : null, gv: j ? j.gv : null };
+    }),
   };
   return Motor2.torneoUCL.crear(PARAMS.champions, cal, op);
 }
@@ -431,6 +437,7 @@ function crearTorneoAdmin() {
 function empezarTorneoAdmin(quedarse = false) {
   Admin.inst = crearTorneoAdmin();
   Admin.registro = [];
+  Object.assign(Admin, { finGrupos: null, verOctavos: false, llavesVistas: false, animarFinal: false });
   const elo = Admin.inst.estado().elo;
   Admin.eloVista = { ...elo };
   Admin.historialElo = Object.fromEntries(Object.entries(elo).map(([id, e]) => [id, [{ ronda: "inicio", elo: e }]]));
@@ -450,7 +457,7 @@ function jugarRondaAdmin() {
   for (const p of r.partidos) {
     const pr = Motor2.probPartido(p.local, p.visita, { neutral: p.neutral, params: P, elo: eloAntes });
     Admin.registro.push({
-      ronda: r.ronda, fase: p.fase, jornada: p.jornada ?? null, grupo: p.grupo ?? null, pierna: p.pierna,
+      id: p.id, ronda: r.ronda, fase: p.fase, jornada: p.jornada ?? null, grupo: p.grupo ?? null, pierna: p.pierna,
       local: p.local, visita: p.visita, neutral: p.neutral, gl: p.gl, gv: p.gv,
       prorroga: p.prorroga, penales: p.penales, eventos: p.eventos,
       lambdas: pr.lambdas, prob: [pr.pL, pr.pE, pr.pV],
@@ -463,7 +470,22 @@ function jugarRondaAdmin() {
     jugaron.add(p.local); jugaron.add(p.visita);
   }
   for (const id of jugaron) Admin.historialElo[id].push({ ronda: r.ronda, elo: E[id] });
+  // foto al cerrar grupos / liga: REINICIAR de las llaves vuelve aquí
+  if (!Admin.finGrupos && !rondaEsDeGrupos(Admin.inst.rondaActual)) {
+    Admin.finGrupos = { n: Admin.registro.length, elo: { ...E }, hist: JSON.parse(JSON.stringify(Admin.historialElo)),
+      firma: firmaTabla(Admin.inst) };
+  }
   return r;
+}
+
+// Orden final de grupos / liga (y de los terceros): REINICIAR lo exige igual, porque un empate total
+// se decide por sorteo y otra semilla podría ordenar distinto a los equipos empatados.
+function firmaTabla(inst) {
+  const e = inst.estado();
+  if (Admin.comp === "mundial") {
+    return JSON.stringify([Object.values(e.grupos).map((f) => f.map((r) => r.id)), (e.terceros || []).map((t) => t.id)]);
+  }
+  return JSON.stringify(e.tabla.map((r) => r.id));
 }
 
 const rondaEsDeGrupos = (r) => !!r && (r.startsWith("grupos_") || r.startsWith("jornada_"));
@@ -705,17 +727,14 @@ function dibujarEloPanel(cv, h) {
   });
 }
 
-function paginaPendiente(nombre) {
-  return () => { titulo(nombre); pista("En construcción"); };
-}
-
 const PAGINAS = {
   sorteo: () => (Admin.comp === "mundial" ? paginaSorteoMundial() : paginaBombos()),
   rivales: paginaRivales,
   grupos: paginaGrupos,
-  llaves: paginaPendiente("LLAVES"),
-  campeon: paginaPendiente("CAMPEÓN"),
-  stats: paginaPendiente("ESTADÍSTICAS"),
+  // definidas en llaves.js y cierre.js, que cargan después
+  llaves: () => paginaLlaves(),
+  campeon: () => paginaCampeon(),
+  stats: () => paginaStats(),
 };
 
 /* ── enlaces fijos ───────────────────────────────────────────────── */

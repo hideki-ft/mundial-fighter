@@ -408,3 +408,17 @@
   font: 700 16px/1 'Silkscreen', monospace; font-style: normal; color: var(--d-fondo);
 }
 @media (prefers-reduced-motion: reduce) { .fila.sube, .fila.baja, .cae, .giro { animation: none !important; } }
+
+/* LLAVES: el cuadro entero en un canvas 1280×720; título, detalle y botones en el centro */
+.adm-cabecera { z-index: 5; }
+.llv-lienzo { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; image-rendering: pixelated; }
+.llv-titulo {
+  position: absolute; left: 490px; top: 88px; width: 300px; margin: 0; z-index: 2;
+  text-align: center; font-size: 16px; font-weight: 400; line-height: 24px; pointer-events: none;
+}
+.llv-detalle {
+  position: absolute; left: 490px; top: 536px; width: 300px; z-index: 2; min-height: 48px;
+  text-align: center; font-size: 16px; line-height: 24px; color: var(--d-cian); white-space: pre-line; pointer-events: none;
+}
+.llv-botones { position: absolute; left: 490px; top: 584px; width: 300px; z-index: 2; display: flex; flex-direction: column; gap: 20px; }
+.llv-botones .b { width: 100%; }

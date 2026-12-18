@@ -983,7 +983,7 @@ function iniciarDemo() {
   // ni una pelea de exhibición (final del Modo Admin)
   const exhibicionEnCurso = Juego.exhibicion && Juego.fase === "combate" && Combate.activo;
   // ni el Modo Admin: es del operador y su torneo sigue a medias
-  const enAdmin = Juego.fase === "admin" || (Juego.exhibicion && Juego.fase === "resultado");
+  const enAdmin = Juego.fase === "admin" || !!Juego.exhibicion;
   if (accionEnCurso || panelAbierto || fifaOcupado || exhibicionEnCurso || enAdmin) {
     programarDemo();
     return;
@@ -2345,7 +2345,8 @@ function dibujarKO(ctx, paso) {
 /* ════════════════════════════════════════════════════════════════════
    CELEBRACIÓN DE VICTORIA TOTAL — podio, copa, fuegos y lluvia dulce
    ════════════════════════════════════════════════════════════════════ */
-function iniciarCelebracion(alTerminar) {
+// textos = { titulo, sub } para la final del Modo Admin; sin textos, la escalera de caramelos.
+function iniciarCelebracion(alTerminar, textos = null) {
   const cv = $("#lienzo-combate");
   const ctx = cv.getContext("2d");
   const { W, H, SUELO } = LIENZO;
@@ -2449,12 +2450,14 @@ function iniciarCelebracion(alTerminar) {
     ctx.fillStyle = "#fff8d0"; ctx.fillRect(px - 9, cy + 2, 4, 7);
 
     // títulos
+    const tit = textos ? textos.titulo : "¡CAMPEÓN DE LA ESCALERA!";
+    const sub = textos ? textos.sub : `${ganador.eq.nombre.toUpperCase()} · 🍬 × 4`;
     ctx.font = "900 30px Consolas, monospace";
-    ctx.fillStyle = "#000"; ctx.fillText("¡CAMPEÓN DE LA ESCALERA!", W / 2 + 3, 53);
-    ctx.fillStyle = "#ffd400"; ctx.fillText("¡CAMPEÓN DE LA ESCALERA!", W / 2, 50);
+    ctx.fillStyle = "#000"; ctx.fillText(tit, W / 2 + 3, 53);
+    ctx.fillStyle = "#ffd400"; ctx.fillText(tit, W / 2, 50);
     ctx.font = "900 16px Consolas, monospace";
     ctx.fillStyle = "#fff";
-    ctx.fillText(`${ganador.eq.nombre.toUpperCase()} · 🍬 × 4`, W / 2, 78);
+    ctx.fillText(sub, W / 2, 78);
 
     if (t < 4600) requestAnimationFrame(ciclo);
     else alTerminar();
@@ -2586,6 +2589,12 @@ function verEnPelea(res, info) {
 function finalExhibicion() {
   Combate.activo = false;
   const res = Juego.resultado, ex = Juego.exhibicion;
+  // la final del Modo Admin pasa primero por la celebración de siempre (copa, cohetes, confeti dulce)
+  if (ex.celebrar && res.ganadorIdx != null && !Combate.celebrado) {
+    Combate.celebrado = true;
+    iniciarCelebracion(finalExhibicion, ex.celebrar);
+    return;
+  }
   const titulo = $("#res-titulo");
   titulo.textContent = res.ganadorIdx == null ? "¡EMPATE!" : `¡GANA ${res.ganador.nombre.toUpperCase()}!`;
   titulo.className = "res-titulo gana";
