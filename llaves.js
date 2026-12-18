@@ -376,6 +376,7 @@ function reiniciarLlaves() {
   Admin.registro = fijos;
   Admin.eloVista = { ...fin.elo };
   Admin.historialElo = JSON.parse(JSON.stringify(fin.hist));
-  Object.assign(Admin, { verOctavos: false, llavesVistas: false, alcanzada: PAGINA_TAB.llaves });
+  Object.assign(Admin, { verOctavos: false, llavesVistas: false, alcanzada: PAGINA_TAB.llaves,
+    campeonVisto: false, statsTab: null, statsSel: 0 });
   irPagina("llaves");
 }

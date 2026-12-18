@@ -437,7 +437,8 @@ function crearTorneoAdmin(fijos = null) {
 function empezarTorneoAdmin(quedarse = false) {
   Admin.inst = crearTorneoAdmin();
   Admin.registro = [];
-  Object.assign(Admin, { finGrupos: null, verOctavos: false, llavesVistas: false, animarFinal: false });
+  Object.assign(Admin, { finGrupos: null, verOctavos: false, llavesVistas: false, animarFinal: false,
+    campeonVisto: false, statsTab: null, statsSel: 0 });
   const elo = Admin.inst.estado().elo;
   Admin.eloVista = { ...elo };
   Admin.historialElo = Object.fromEntries(Object.entries(elo).map(([id, e]) => [id, [{ ronda: "inicio", elo: e }]]));

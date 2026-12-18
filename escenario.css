@@ -422,3 +422,73 @@
 }
 .llv-botones { position: absolute; left: 490px; top: 584px; width: 300px; z-index: 2; display: flex; flex-direction: column; gap: 20px; }
 .llv-botones .b { width: 100%; }
+/* la barra queda encima de las páginas a lienzo completo; solo sus botones reciben el mouse */
+.adm-barra { z-index: 4; pointer-events: none; }
+.adm-barra > * { pointer-events: auto; }
+.oculto-lector { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+
+/* CAMPEÓN */
+.cam-fondo { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: url(img/fondo-estadio.png) 0 0 / 1280px 720px; image-rendering: pixelated; }
+.cf i { position: absolute; animation: confeti 2400ms steps(24) infinite; }
+@keyframes confeti { 0% { transform: translate(0, -160px); } 50% { transform: translate(16px, 0); } 100% { transform: translate(-8px, 160px); } }
+.cam-nombre { position: absolute; left: 34px; top: 176px; width: 500px; display: flex; flex-direction: column; gap: 28px; }
+.cam-etq { font-size: 32px; line-height: 1; color: var(--d-amarillo); text-shadow: 4px 4px 0 #000000; }
+.cam-nombre h1 { margin: 0; font-size: 64px; font-weight: 400; line-height: 80px; text-shadow: 8px 8px 0 #8a0f26; overflow-wrap: normal; }
+.cam-copa { position: absolute; left: 576px; top: 100px; width: 128px; height: 136px; image-rendering: pixelated; }
+.cam-peleador { position: absolute; left: 544px; top: 240px; width: 192px; height: 264px; image-rendering: pixelated; animation: bote 640ms steps(2) infinite; }
+@keyframes bote { 50% { transform: translateY(-12px); } }
+.cam-ins { position: absolute; left: 848px; width: 398px; display: flex; justify-content: center; }
+.cam-marco { padding: 8px; background: #000000; }
+.cam-ins .ins, .cam-marco .ins { display: block; }
+.cam-linea { position: absolute; top: 610px; height: 4px; background: var(--d-amarillo); }
+.cam-recorrido { position: absolute; top: 548px; margin: 0; padding: 0; list-style: none; display: flex; gap: 12px; }
+.cam-recorrido li {
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 124px;
+  box-sizing: border-box; padding: 12px 0; background: var(--d-panel);
+  box-shadow: 0 -2px 0 #3a3a6a, 0 2px 0 #3a3a6a, -2px 0 0 #3a3a6a, 2px 0 0 #3a3a6a;
+}
+.cam-recorrido li.final { box-shadow: 0 -2px 0 #ffd400, 0 2px 0 #ffd400, -2px 0 0 #ffd400, 2px 0 0 #ffd400; }
+.cam-recorrido .s { font-size: 16px; line-height: 20px; }
+.cam-pos { font-size: 32px; line-height: 1; color: var(--d-amarillo); }
+
+/* ESTADÍSTICAS */
+.est-tabs { position: absolute; left: 34px; top: 84px; width: 1212px; display: flex; gap: 12px; z-index: 5; }
+.est-tabs.ucl { gap: 8px; }
+.est-tabs button {
+  flex: 1 1 auto; height: 44px; padding: 0 10px; border: 0; background: var(--d-panel); color: var(--d-gris);
+  font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; cursor: pointer;
+  box-shadow: 0 -2px 0 #3a3a6a, 0 2px 0 #3a3a6a, -2px 0 0 #3a3a6a, 2px 0 0 #3a3a6a;
+}
+.est-tabs.ucl button { padding: 0 6px; }
+.est-tabs button.on { background: var(--d-amarillo); color: var(--d-fondo); }
+.est-tabs button:disabled { color: #3a3a6a; cursor: default; }
+.est-tabs button:not(:disabled):not(.on):hover { color: #ffffff; }
+.est-lista { position: absolute; left: 34px; top: 152px; width: 876px; display: grid; grid-template-columns: repeat(3, 284px); column-gap: 12px; row-gap: 20px; }
+.est-lista.ucl { row-gap: 24px; }
+.est-lista button {
+  display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 8px; border: 0;
+  background: var(--d-panel); color: #ffffff; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; cursor: pointer;
+  box-shadow: 0 -2px 0 #3a3a6a, 0 2px 0 #3a3a6a, -2px 0 0 #3a3a6a, 2px 0 0 #3a3a6a;
+}
+.est-lista.ucl button { height: 60px; }
+.est-lista button.on { background: #2b2400; box-shadow: 0 -2px 0 #ffd400, 0 2px 0 #ffd400, -2px 0 0 #ffd400, 2px 0 0 #ffd400; }
+.est-lista button:not(.on):hover { box-shadow: 0 -2px 0 #29d3ff, 0 2px 0 #29d3ff, -2px 0 0 #29d3ff, 2px 0 0 #29d3ff; }
+.est-lista .cod { width: 48px; }
+.est-lista .marc { font-size: 32px; }
+.est-ficha {
+  position: absolute; left: 936px; top: 152px; width: 310px; height: 546px; box-sizing: border-box; padding: 24px 20px;
+  display: flex; flex-direction: column; justify-content: space-between; background: var(--d-panel);
+  box-shadow: 0 -2px 0 #ffd400, 0 2px 0 #ffd400, -2px 0 0 #ffd400, 2px 0 0 #ffd400;
+}
+.est-ficha .fila-ins { display: flex; justify-content: space-between; }
+.est-ficha .marcador { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.est-ficha .grande { font-size: 48px; line-height: 1; white-space: nowrap; }
+.est-ficha .extra { height: 20px; font-size: 16px; line-height: 20px; white-space: nowrap; }
+.est-ficha .dato { display: flex; flex-direction: column; gap: 8px; }
+.est-ficha .fila { display: flex; justify-content: space-between; align-items: center; }
+.est-ficha .fila .s { font-size: 16px; }
+.est-ficha .barra { display: flex; height: 8px; gap: 2px; }
+.est-ficha .barra.alta { height: 16px; }
+.est-ficha .previa { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 2px solid #3a3a6a; }
+.est-ficha .previa > .s { font-size: 16px; line-height: 20px; }
+@media (prefers-reduced-motion: reduce) { .cf i, .cam-peleador { animation: none !important; } }
