@@ -1,0 +1,551 @@
+{
+ "esquema": 1,
+ "fecha_corte": "2026-12-17",
+ "forma_corte": "2026-12-17",
+ "modelo": "dixon_coles__neutral=True",
+ "motor2": "simulador_champions bd56e6bb9141 · 2026-12-18T07:47:07Z",
+ "competicion": "champions",
+ "temporada": "2026-27",
+ "equipos": [
+  {
+   "id": "paris-saint-germain",
+   "nombre": "París Saint-Germain",
+   "codigo": "PSG",
+   "pais": "FRA",
+   "colores": [
+    "#004170",
+    "#da291c"
+   ],
+   "bombo": 1,
+   "elo": 1822,
+   "ataque": 1.903,
+   "defensa": 1.058,
+   "forma": "EVVEV"
+  },
+  {
+   "id": "bayern-munchen",
+   "nombre": "Bayern Múnich",
+   "codigo": "BAY",
+   "pais": "GER",
+   "colores": [
+    "#dc052d",
+    "#ffffff"
+   ],
+   "bombo": 1,
+   "elo": 1761,
+   "ataque": 2.159,
+   "defensa": 1.125,
+   "forma": "DEVDD"
+  },
+  {
+   "id": "real-madrid",
+   "nombre": "Real Madrid",
+   "codigo": "RMA",
+   "pais": "ESP",
+   "colores": [
+    "#ffffff",
+    "#febe10"
+   ],
+   "bombo": 1,
+   "elo": 1819,
+   "ataque": 1.887,
+   "defensa": 1.002,
+   "forma": "DVEVV"
+  },
+  {
+   "id": "liverpool",
+   "nombre": "Liverpool",
+   "codigo": "LIV",
+   "pais": "ENG",
+   "colores": [
+    "#c8102e",
+    "#ffffff"
+   ],
+   "bombo": 1,
+   "elo": 1674,
+   "ataque": 1.941,
+   "defensa": 0.992,
+   "forma": "EVDDE"
+  },
+  {
+   "id": "inter",
+   "nombre": "Inter",
+   "codigo": "INT",
+   "pais": "ITA",
+   "colores": [
+    "#0068a8",
+    "#111111"
+   ],
+   "bombo": 1,
+   "elo": 1714,
+   "ataque": 1.71,
+   "defensa": 1.017,
+   "forma": "VVEDE"
+  },
+  {
+   "id": "manchester-city",
+   "nombre": "Manchester City",
+   "codigo": "MCI",
+   "pais": "ENG",
+   "colores": [
+    "#6cabdd",
+    "#1c2c5b"
+   ],
+   "bombo": 1,
+   "elo": 1711,
+   "ataque": 2.139,
+   "defensa": 0.893,
+   "forma": "EVEDE"
+  },
+  {
+   "id": "arsenal",
+   "nombre": "Arsenal",
+   "codigo": "ARS",
+   "pais": "ENG",
+   "colores": [
+    "#db0007",
+    "#ffffff"
+   ],
+   "bombo": 1,
+   "elo": 1791,
+   "ataque": 1.89,
+   "defensa": 0.751,
+   "forma": "EEEDV"
+  },
+  {
+   "id": "barcelona",
+   "nombre": "Barcelona",
+   "codigo": "BAR",
+   "pais": "ESP",
+   "colores": [
+    "#a50044",
+    "#004d98"
+   ],
+   "bombo": 1,
+   "elo": 1855,
+   "ataque": 2.063,
+   "defensa": 1.134,
+   "forma": "VVVVV"
+  },
+  {
+   "id": "atletico-madrid",
+   "nombre": "Atlético de Madrid",
+   "codigo": "ATM",
+   "pais": "ESP",
+   "colores": [
+    "#cb3524",
+    "#272e61"
+   ],
+   "bombo": 1,
+   "elo": 1675,
+   "ataque": 1.547,
+   "defensa": 1.128,
+   "forma": "VDDEE"
+  },
+  {
+   "id": "borussia-dortmund",
+   "nombre": "Borussia Dortmund",
+   "codigo": "BVB",
+   "pais": "GER",
+   "colores": [
+    "#fde100",
+    "#111111"
+   ],
+   "bombo": 2,
+   "elo": 1716,
+   "ataque": 1.619,
+   "defensa": 1.255,
+   "forma": "EDVVV"
+  },
+  {
+   "id": "roma",
+   "nombre": "Roma",
+   "codigo": "ROM",
+   "pais": "ITA",
+   "colores": [
+    "#8e1f2f",
+    "#f0bc42"
+   ],
+   "bombo": 2,
+   "elo": 1663,
+   "ataque": 1.281,
+   "defensa": 1.101,
+   "forma": "EVDED"
+  },
+  {
+   "id": "sporting-cp",
+   "nombre": "Sporting CP",
+   "codigo": "SCP",
+   "pais": "POR",
+   "colores": [
+    "#008057",
+    "#ffffff"
+   ],
+   "bombo": 2,
+   "elo": 1674,
+   "ataque": 1.47,
+   "defensa": 1.27,
+   "forma": "EDVEV"
+  },
+  {
+   "id": "aston-villa",
+   "nombre": "Aston Villa",
+   "codigo": "AVL",
+   "pais": "ENG",
+   "colores": [
+    "#670e36",
+    "#95bfe5"
+   ],
+   "bombo": 2,
+   "elo": 1655,
+   "ataque": 1.534,
+   "defensa": 1.185,
+   "forma": "EVEEV"
+  },
+  {
+   "id": "porto",
+   "nombre": "Porto",
+   "codigo": "FCP",
+   "pais": "POR",
+   "colores": [
+    "#00428c",
+    "#ffffff"
+   ],
+   "bombo": 2,
+   "elo": 1691,
+   "ataque": 1.275,
+   "defensa": 1.091,
+   "forma": "VVEVV"
+  },
+  {
+   "id": "manchester-united",
+   "nombre": "Manchester United",
+   "codigo": "MUN",
+   "pais": "ENG",
+   "colores": [
+    "#da291c",
+    "#111111"
+   ],
+   "bombo": 2,
+   "elo": 1551,
+   "ataque": 1.446,
+   "defensa": 1.249,
+   "forma": "DDVED"
+  },
+  {
+   "id": "club-brugge",
+   "nombre": "Club Brujas",
+   "codigo": "BRU",
+   "pais": "BEL",
+   "colores": [
+    "#0067b1",
+    "#111111"
+   ],
+   "bombo": 2,
+   "elo": 1645,
+   "ataque": 1.262,
+   "defensa": 1.477,
+   "forma": "VDDDV"
+  },
+  {
+   "id": "real-betis",
+   "nombre": "Real Betis",
+   "codigo": "BET",
+   "pais": "ESP",
+   "colores": [
+    "#00954c",
+    "#ffffff"
+   ],
+   "bombo": 2,
+   "elo": 1635,
+   "ataque": 1.153,
+   "defensa": 1.309,
+   "forma": "VDVEE"
+  },
+  {
+   "id": "psv",
+   "nombre": "PSV",
+   "codigo": "PSV",
+   "pais": "NED",
+   "colores": [
+    "#ed1c24",
+    "#ffffff"
+   ],
+   "bombo": 2,
+   "elo": 1675,
+   "ataque": 1.627,
+   "defensa": 1.509,
+   "forma": "DVVEV"
+  },
+  {
+   "id": "feyenoord",
+   "nombre": "Feyenoord",
+   "codigo": "FEY",
+   "pais": "NED",
+   "colores": [
+    "#e2001a",
+    "#ffffff"
+   ],
+   "bombo": 3,
+   "elo": 1520,
+   "ataque": 1.347,
+   "defensa": 1.575,
+   "forma": "DEDDD"
+  },
+  {
+   "id": "lille",
+   "nombre": "Lille",
+   "codigo": "LIL",
+   "pais": "FRA",
+   "colores": [
+    "#e01e13",
+    "#20325f"
+   ],
+   "bombo": 3,
+   "elo": 1562,
+   "ataque": 1.14,
+   "defensa": 1.222,
+   "forma": "VDEVD"
+  },
+  {
+   "id": "bodo-glimt",
+   "nombre": "Bodø/Glimt",
+   "codigo": "BOD",
+   "pais": "NOR",
+   "colores": [
+    "#ffd700",
+    "#111111"
+   ],
+   "bombo": 3,
+   "elo": 1673,
+   "ataque": 1.297,
+   "defensa": 1.647,
+   "forma": "VVVDV"
+  },
+  {
+   "id": "napoli",
+   "nombre": "Napoli",
+   "codigo": "NAP",
+   "pais": "ITA",
+   "colores": [
+    "#12a0d7",
+    "#ffffff"
+   ],
+   "bombo": 3,
+   "elo": 1570,
+   "ataque": 1.391,
+   "defensa": 1.106,
+   "forma": "EEDVE"
+  },
+  {
+   "id": "rb-leipzig",
+   "nombre": "RB Leipzig",
+   "codigo": "RBL",
+   "pais": "GER",
+   "colores": [
+    "#ffffff",
+    "#dd0741"
+   ],
+   "bombo": 3,
+   "elo": 1583,
+   "ataque": 1.491,
+   "defensa": 1.36,
+   "forma": "VEDED"
+  },
+  {
+   "id": "villarreal",
+   "nombre": "Villarreal",
+   "codigo": "VIL",
+   "pais": "ESP",
+   "colores": [
+    "#ffe667",
+    "#005187"
+   ],
+   "bombo": 3,
+   "elo": 1594,
+   "ataque": 1.462,
+   "defensa": 1.446,
+   "forma": "VVVVV"
+  },
+  {
+   "id": "fenerbahce",
+   "nombre": "Fenerbahçe",
+   "codigo": "FEN",
+   "pais": "TUR",
+   "colores": [
+    "#ffed00",
+    "#00205b"
+   ],
+   "bombo": 3,
+   "elo": 1623,
+   "ataque": 1.231,
+   "defensa": 1.754,
+   "forma": "VVEEV"
+  },
+  {
+   "id": "shakhtar-donetsk",
+   "nombre": "Shakhtar Donetsk",
+   "codigo": "SHA",
+   "pais": "UKR",
+   "colores": [
+    "#f26522",
+    "#111111"
+   ],
+   "bombo": 3,
+   "elo": 1497,
+   "ataque": 1.049,
+   "defensa": 1.567,
+   "forma": "VDDDV"
+  },
+  {
+   "id": "galatasaray",
+   "nombre": "Galatasaray",
+   "codigo": "GAL",
+   "pais": "TUR",
+   "colores": [
+    "#a90432",
+    "#fdb912"
+   ],
+   "bombo": 3,
+   "elo": 1666,
+   "ataque": 1.18,
+   "defensa": 1.61,
+   "forma": "VEVEV"
+  },
+  {
+   "id": "slavia-praha",
+   "nombre": "Slavia Praga",
+   "codigo": "SLA",
+   "pais": "CZE",
+   "colores": [
+    "#e30613",
+    "#ffffff"
+   ],
+   "bombo": 4,
+   "elo": 1453,
+   "ataque": 1.11,
+   "defensa": 1.954,
+   "forma": "DEDDV"
+  },
+  {
+   "id": "slovan-bratislava",
+   "nombre": "Slovan Bratislava",
+   "codigo": "SLO",
+   "pais": "SVK",
+   "colores": [
+    "#6cace4",
+    "#ffffff"
+   ],
+   "bombo": 4,
+   "elo": 1306,
+   "ataque": 0.662,
+   "defensa": 2.911,
+   "forma": "DDDDD"
+  },
+  {
+   "id": "stuttgart",
+   "nombre": "Stuttgart",
+   "codigo": "VFB",
+   "pais": "GER",
+   "colores": [
+    "#ffffff",
+    "#e32219"
+   ],
+   "bombo": 4,
+   "elo": 1558,
+   "ataque": 1.32,
+   "defensa": 1.535,
+   "forma": "DEDDV"
+  },
+  {
+   "id": "aek-athen",
+   "nombre": "AEK Atenas",
+   "codigo": "AEK",
+   "pais": "GRE",
+   "colores": [
+    "#f7d117",
+    "#111111"
+   ],
+   "bombo": 4,
+   "elo": 1603,
+   "ataque": 0.876,
+   "defensa": 1.65,
+   "forma": "DVEVV"
+  },
+  {
+   "id": "lask",
+   "nombre": "LASK",
+   "codigo": "LAS",
+   "pais": "AUT",
+   "colores": [
+    "#111111",
+    "#ffffff"
+   ],
+   "bombo": 4,
+   "elo": 1521,
+   "ataque": 0.754,
+   "defensa": 2.307,
+   "forma": "DEVEV"
+  },
+  {
+   "id": "como",
+   "nombre": "Como",
+   "codigo": "COM",
+   "pais": "ITA",
+   "colores": [
+    "#1c3f94",
+    "#ffffff"
+   ],
+   "bombo": 4,
+   "elo": 1684,
+   "ataque": 1.391,
+   "defensa": 1.159,
+   "forma": "VVDEV"
+  },
+  {
+   "id": "lens",
+   "nombre": "Lens",
+   "codigo": "LEN",
+   "pais": "FRA",
+   "colores": [
+    "#ffd400",
+    "#e10612"
+   ],
+   "bombo": 4,
+   "elo": 1546,
+   "ataque": 1.187,
+   "defensa": 1.271,
+   "forma": "DVDVV"
+  },
+  {
+   "id": "viking",
+   "nombre": "Viking",
+   "codigo": "VIK",
+   "pais": "NOR",
+   "colores": [
+    "#002f6c",
+    "#ffffff"
+   ],
+   "bombo": 4,
+   "elo": 1666,
+   "ataque": 1.136,
+   "defensa": 2.184,
+   "forma": "DVVVV"
+  },
+  {
+   "id": "sabah",
+   "nombre": "Sabah",
+   "codigo": "SAB",
+   "pais": "AZE",
+   "colores": [
+    "#1e3a8a",
+    "#ffffff"
+   ],
+   "bombo": 4,
+   "elo": 1465,
+   "ataque": 0.929,
+   "defensa": 2.501,
+   "forma": "VDDDD"
+  }
+ ]
+}
