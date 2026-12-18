@@ -1043,7 +1043,14 @@ const Ruletas = {
   detenidas: [false, false],
   anims: [],
   y: [0, 0], // último desplazamiento aplicado por lado (para re-pintar el embudo)
+  giro: 0,   // número de giro vigente: uno viejo (demo cortado) ya no toca la fase
 };
+
+// Anula el giro en curso: sus callbacks pendientes ya no muestran la predicción.
+function cancelarRuletas() {
+  Ruletas.giro++;
+  Ruletas.girando = false;
+}
 
 function construirTira(ventanaEl, equipoObjetivo) {
   const tira = ventanaEl.querySelector(".ruleta-tira");
@@ -1100,9 +1107,11 @@ function aplicarEscalera(ventanaEl, lado, yScroll) {
 
 function girarRuleta(ventanaEl, lado, idxObjetivo, duracion, alTerminar) {
   const tira = ventanaEl.querySelector(".ruleta-tira");
+  const giro = Ruletas.giro;
   let celdaH = 0, destinoY = 0, t0 = null;
   let ultimaCelda = -1;
   function paso(ahora) {
+    if (giro !== Ruletas.giro) return; // giro anulado
     if (t0 === null) {
       // medir recién en el primer frame con la pantalla visible: si el round
       // arrancó con el juego oculto (nav en otra pestaña), las medidas dan 0
@@ -1160,6 +1169,7 @@ function iniciarRuletas() {
   actualizarApuestaExacta();
   $("#zona-extra-prediccion").classList.add("oculto");
 
+  cancelarRuletas();
   Ruletas.girando = true;
   Ruletas.detenidas = [false, false];
 
@@ -1169,7 +1179,9 @@ function iniciarRuletas() {
   aplicarEscalera($("#ruleta-a"), 0, 0);
   aplicarEscalera($("#ruleta-b"), 1, 0);
 
+  const giro = Ruletas.giro;
   requestAnimationFrame(() => {
+    if (giro !== Ruletas.giro) return; // anulado antes del primer cuadro
     girarRuleta($("#ruleta-a"), 0, idxA, 2400, () => ruletaDetenida(0));
     girarRuleta($("#ruleta-b"), 1, idxB, 3200, () => ruletaDetenida(1));
   });
@@ -1181,7 +1193,8 @@ function ruletaDetenida(lado) {
   if (Ruletas.detenidas[0] && Ruletas.detenidas[1]) {
     Ruletas.girando = false;
     $("#vs-centro").classList.add("golpe");
-    setTimeout(mostrarPrediccion, 420);
+    const giro = Ruletas.giro;
+    setTimeout(() => { if (giro === Ruletas.giro) mostrarPrediccion(); }, 420);
   }
 }
 
@@ -2618,6 +2631,7 @@ function finalExhibicion() {
 }
 
 function reiniciarJuego() {
+  cancelarRuletas(); // p. ej. el demo cortado a mitad de giro
   Juego.ronda = 1;
   Juego.caramelos = 0;
   actualizarHUD();
@@ -3736,7 +3750,7 @@ async function init() {
   EXTRAS = (data.extras || []).map(e => ({ ...e, tipo: "seleccion" }));
   elegirCompeticion("mundial");
 
-  // banderitas y camisetas decorativas del hero (las dos competiciones)
+  // banderas y escudos decorativos del hero (las dos competiciones)
   const cont = $("#hero-banderitas");
   const barajar = (arr, n) => [...arr].sort(() => Math.random() - 0.5).slice(0, n);
   const muestra = barajar([...barajar(EQUIPOS.mundial, 8), ...barajar(EQUIPOS.champions, 6)], 14);
