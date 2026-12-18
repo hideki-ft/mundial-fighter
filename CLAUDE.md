@@ -148,10 +148,10 @@ ante errores de consola, excepciones o HTTP ≥ 400). Tests del sorteo: `node --
 ## Flags de prueba (consola del navegador)
 
 - `window.__demoMs = 1500` → acelera la espera del modo demo.
-- `window.__peruTest = true` → fuerza el easter egg de Perú en la próxima ruleta.
+- `window.__peruTest = true` → fuerza la leyenda de Perú en el próximo PLAY del Mundial (o en la próxima ruleta del demo).
 - `window.__comboTest = "directo"|"barrida"|"aereo"|"energia"` → fuerza ese combo.
 - `window.__fatalityTest = 0|1` → fuerza el remate final (0 ráfaga, 1 golazo cósmico).
-- `Sonido.estadoMusica()` → estado de pistas/volumen/fades.
+- `Sonido.estadoMusica()` → `{ chiptune, muteado }` (el chiptune procedural suena y si está en silencio).
 - `window.__velocidadCombate = 10` → acelera la animación del combate (pruebas).
 - `window.__mfListo` (true cuando `init()` terminó) → para pruebas.
 
