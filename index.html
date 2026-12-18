@@ -243,6 +243,27 @@
       </div>
     </div>
 
+    <!-- FASE: MODO ADMIN (diseño 3 · Admin): torneo pantalla por pantalla con Motor2 -->
+    <div id="fase-admin" class="fase arcade">
+      <header class="adm-cabecera">
+        <span class="adm-comp amarillo" id="adm-comp"></span>
+        <nav class="adm-nav" id="adm-nav" aria-label="Fases del torneo">
+          <button data-tab="0">SORTEO</button>
+          <button data-tab="1" id="adm-tab-grupos">GRUPOS</button>
+          <button data-tab="2">LLAVES</button>
+          <button data-tab="3">CAMPEÓN</button>
+          <button data-tab="4">ESTADÍSTICAS</button>
+        </nav>
+        <div class="adm-salir"><button class="b b2" id="adm-salir">SALIR</button></div>
+      </header>
+      <div class="adm-barra">
+        <h1 id="adm-titulo"></h1>
+        <span class="s gris" id="adm-pista"></span>
+        <div class="adm-acciones" id="adm-acciones"></div>
+      </div>
+      <div id="adm-cuerpo"></div>
+    </div>
+
     <!-- FASE: RULETAS + PREDICCIÓN (solo el modo demo y la leyenda de Perú) -->
     <div id="fase-ruletas" class="fase">
       <div class="ruletas-marco">
@@ -389,6 +410,8 @@
        motor.js (motor v1) queda en el repo como pieza histórica (ver LÍNEA DE TIEMPO). -->
   <script src="pixelart.js"></script>
   <script src="app.js"></script>
+  <script src="sorteo.js"></script>
   <script src="arcade.js"></script>
+  <script src="admin.js"></script>
 </body>
 </html>

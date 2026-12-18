@@ -222,3 +222,124 @@
 .sel-riesgo.alto { color: var(--d-rojo); }
 /* la leyenda de Perú reutiliza las cartas de predicción, sin ruletas */
 #fase-ruletas.leyenda .ruletas-marco { display: none; }
+
+/* ── 3 · MODO ADMIN ────────────────────────────────────────────────── */
+.adm-cabecera {
+  position: absolute; left: 32px; top: 16px; width: 1216px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.adm-comp { width: 180px; }
+.adm-salir { width: 180px; display: flex; justify-content: flex-end; }
+.adm-nav { display: flex; gap: 8px; }
+.adm-nav button {
+  display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; border: 0;
+  background: transparent; color: var(--d-gris); cursor: pointer;
+}
+.adm-nav button.on { background: var(--d-amarillo); color: var(--d-fondo); }
+.adm-nav button:disabled { color: #3a3a6a; cursor: default; }
+.adm-nav button:not(:disabled):not(.on):hover { color: #ffffff; }
+.adm-barra {
+  position: absolute; left: 32px; top: 80px; width: 1216px; height: 48px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.adm-barra h1 { margin: 0; font-size: 16px; font-weight: 400; white-space: nowrap; }
+#adm-pista { font-size: 16px; line-height: 20px; white-space: nowrap; }
+.adm-acciones { display: flex; gap: 20px; }
+.adm-acciones .b1 { padding: 0 24px; }
+.b3 {
+  height: 44px; padding: 0 16px; background: var(--d-panel); color: #ffffff !important;
+  box-shadow: 0 -2px 0 #6a6a9c, 0 2px 0 #6a6a9c, -2px 0 0 #6a6a9c, 2px 0 0 #6a6a9c;
+}
+.b3.on { background: var(--d-cian); color: var(--d-fondo) !important; }
+.ins { display: block; image-rendering: pixelated; flex: none; }
+.ins.f48 { width: 48px; height: 32px; }
+@keyframes caida {
+  0% { transform: translateY(var(--y)); } 25% { transform: translateY(calc(var(--y) * .8)); }
+  50% { transform: translateY(calc(var(--y) * .35)); } 70% { transform: none; }
+  82% { transform: translateY(-8px); } 100% { transform: none; }
+}
+.cae { animation: caida 420ms steps(3) both; }
+@keyframes g1 { 0% { transform: scaleX(0); } 50% { transform: scaleX(.5); } 100% { transform: none; } }
+.giro { animation: g1 240ms steps(2) both; }
+
+/* sorteo del Mundial: 12 grupos + bombo */
+.adm-grupos {
+  position: absolute; left: 34px; top: 148px; width: 1212px;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px;
+}
+.adm-grupo {
+  display: flex; align-items: stretch; height: 200px; padding: 0; border: 0; background: var(--d-panel);
+  color: #ffffff; text-align: left; cursor: pointer; --borde: #3a3a6a;
+  box-shadow: 0 -2px 0 var(--borde), 0 2px 0 var(--borde), -2px 0 0 var(--borde), 2px 0 0 var(--borde);
+}
+.adm-grupo.destino { --borde: var(--d-cian); }
+.adm-letra {
+  display: flex; align-items: center; justify-content: center; width: 52px; flex: none;
+  background: #1d1d3d; color: var(--d-amarillo); font-size: 32px;
+}
+.adm-casillas {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between;
+  padding: 20px 10px; overflow: hidden;
+}
+.adm-casilla { position: relative; display: flex; align-items: center; gap: 10px; height: 34px; }
+.adm-casilla > span { display: flex; align-items: center; gap: 10px; }
+.adm-vacio { display: block; width: 44px; height: 28px; margin: 2px; box-shadow: 0 0 0 2px var(--d-inactivo); }
+.adm-bombo {
+  position: absolute; left: 34px; top: 596px; width: 1212px; height: 104px; box-sizing: border-box;
+  padding: 14px 8px; display: grid; grid-template-columns: repeat(24, 48px); column-gap: 1.9px; row-gap: 8px;
+  background: #0f0f1e; box-shadow: 0 -2px 0 #3a3a6a, 0 2px 0 #3a3a6a, -2px 0 0 #3a3a6a, 2px 0 0 #3a3a6a;
+}
+.adm-bombo button {
+  display: block; width: 48px; height: 34px; padding: 1px 0; border: 0; background: transparent; cursor: default;
+}
+.adm-bombo button.usado { opacity: 0.12; }
+.adm-bombo.manual button:not(.usado) { cursor: grab; }
+.adm-bombo button.sel { box-shadow: 0 0 0 2px var(--d-cian); }
+
+/* bombos de la Champions */
+.adm-bombos { position: absolute; left: 34px; top: 148px; width: 1212px; display: flex; flex-direction: column; gap: 14px; }
+.adm-bombos section {
+  display: flex; align-items: center; height: 124px; background: var(--d-panel);
+  box-shadow: 0 -2px 0 #3a3a6a, 0 2px 0 #3a3a6a, -2px 0 0 #3a3a6a, 2px 0 0 #3a3a6a;
+}
+.adm-bombos .cab {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  width: 116px; height: 124px; flex: none; background: #1d1d3d;
+}
+.adm-bombos .cab b { font-weight: 400; font-size: 32px; color: var(--d-amarillo); }
+.adm-bombos .fila { flex: 1; display: flex; justify-content: space-evenly; height: 124px; align-items: center; overflow: hidden; }
+.adm-bombos .fila button {
+  position: relative; width: 108px; height: 108px; padding: 6px; border: 0; background: #0f0f1e;
+  box-shadow: inset 0 0 0 2px var(--d-inactivo); cursor: default;
+}
+.adm-bombos.manual .fila button { cursor: grab; }
+.adm-bombos .fila button.sel { box-shadow: inset 0 0 0 2px var(--d-cian); }
+.adm-bombos .fila .ins { width: 96px; height: 96px; }
+
+/* rivales de la Champions */
+.adm-club {
+  position: absolute; left: 34px; top: 148px; width: 504px; height: 552px; box-sizing: border-box; padding: 24px 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: var(--d-panel);
+  box-shadow: 0 -2px 0 #3a3a6a, 0 2px 0 #3a3a6a, -2px 0 0 #3a3a6a, 2px 0 0 #3a3a6a;
+}
+.adm-club .grande { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.adm-club .grande .ins { width: 192px; height: 192px; }
+.adm-club .grande span { font-size: 32px; white-space: nowrap; color: var(--d-amarillo); text-transform: uppercase; }
+.adm-club .mini { display: grid; grid-template-columns: repeat(9, 52px); gap: 4px; }
+.adm-club .mini button {
+  width: 52px; height: 52px; padding: 2px; border: 0; background: #0f0f1e; cursor: pointer;
+  box-shadow: inset 0 0 0 2px var(--marco, #2c2c4e);
+}
+.adm-club .mini .ins { width: 48px; height: 48px; }
+.adm-club .mini button.oculto-aun .ins { opacity: 0.22; }
+.adm-rivales { position: absolute; left: 562px; top: 148px; width: 684px; display: flex; flex-direction: column; gap: 14px; }
+.adm-rivales .fila { display: grid; grid-template-columns: 48px 1fr 1fr; gap: 14px; height: 118px; }
+.adm-rivales .fila.cab { height: 20px; }
+.adm-rivales .fila.cab span { font-size: 16px; line-height: 20px; }
+.adm-rivales .num { display: flex; align-items: center; justify-content: center; background: #1d1d3d; color: var(--d-amarillo); font-size: 32px; }
+.adm-rivales .carta {
+  display: flex; align-items: center; gap: 8px; padding-left: 8px; min-width: 0; background: var(--d-panel);
+  box-shadow: 0 -2px 0 #3a3a6a, 0 2px 0 #3a3a6a, -2px 0 0 #3a3a6a, 2px 0 0 #3a3a6a;
+}
+.adm-rivales .carta .ins { width: 96px; height: 96px; }
+.adm-rivales .carta span { font-size: 16px; line-height: 24px; text-transform: uppercase; }

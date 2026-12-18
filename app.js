@@ -982,7 +982,9 @@ function iniciarDemo() {
   const fifaOcupado = Fifa.activo && (Fifa.anim || Fifa.panel);
   // ni una pelea de exhibición (final del Modo Admin)
   const exhibicionEnCurso = Juego.exhibicion && Juego.fase === "combate" && Combate.activo;
-  if (accionEnCurso || panelAbierto || fifaOcupado || exhibicionEnCurso) {
+  // ni el Modo Admin: es del operador y su torneo sigue a medias
+  const enAdmin = Juego.fase === "admin" || (Juego.exhibicion && Juego.fase === "resultado");
+  if (accionEnCurso || panelAbierto || fifaOcupado || exhibicionEnCurso || enAdmin) {
     programarDemo();
     return;
   }
@@ -1014,7 +1016,7 @@ function salirDemo() {
 function setFase(nombre) {
   Juego.fase = nombre;
   $("#escenario").dataset.fase = nombre;
-  ["start", "seleccion", "ruletas", "combate", "resultado"].forEach(f => {
+  ["start", "seleccion", "admin", "ruletas", "combate", "resultado"].forEach(f => {
     const el = $(`#fase-${f}`);
     if (el) el.classList.toggle("activa", f === nombre || (nombre === "prediccion" && f === "ruletas") ||
       (nombre === "resultado" && f === "combate")); // el combate queda de fondo bajo el resultado
