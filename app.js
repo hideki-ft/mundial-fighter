@@ -3,7 +3,6 @@
    Router de pantallas + ruletas + combate 2D + caramelos + audio.
    La matemática vive en Motor2 (motor2/, copia fijada de Simulador
    Champions; se carga con import() en init) — aquí solo UI/animación.
-   El Modo Torneo está en torneo.js.
    ════════════════════════════════════════════════════════════════════ */
 "use strict";
 
@@ -83,58 +82,7 @@ const Sonido = (() => {
     jingleDerrota:  () => [392, 330, 262, 196].forEach((f, i) => tono(f, 0.25, "sawtooth", 0.2, i * 0.22)),
   };
 
-  /* — música de combate —
-     Si el usuario subió pistas 8-bit a ./musica (combate1..8.mp3/ogg/wav),
-     se reproduce una al azar por pelea (con su crédito en el pie de página).
-     Si no hay archivos, suena el loop chiptune procedural de respaldo. */
-  let pistas = [];           // rutas de archivos disponibles
-  let pistaActual = null;    // HTMLAudioElement en reproducción
-  let fadeTimer = null;      // fundido de volumen en curso
-  const VOL_PISTA = 0.55;
-
-  // fundido de volumen (respeta el mute: con mute activo el volumen queda en 0)
-  let audioEnFundido = null; // visible en estadoMusica() para depuración
-  function fundir(audio, desde, hasta, ms, alTerminar) {
-    if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
-    if (!audio) { if (alTerminar) alTerminar(); return; }
-    const pasos = 18;
-    let i = 0;
-    audioEnFundido = audio;
-    audio.volume = muteado ? 0 : clamp(desde, 0, 1);
-    fadeTimer = setInterval(() => {
-      i++;
-      audio.volume = muteado ? 0 : clamp(desde + (hasta - desde) * (i / pasos), 0, 1);
-      if (i >= pasos) {
-        clearInterval(fadeTimer); fadeTimer = null; audioEnFundido = null;
-        if (alTerminar) alTerminar();
-      }
-    }, ms / pasos);
-  }
-
-  let sfxKoUrl = null;       // efecto de K.O. en archivo (opcional, vía manifiesto)
-
-  async function detectarPistas() {
-    // manifiesto: musica/pistas.json lista los archivos subidos por el usuario
-    try {
-      const r = await fetch("musica/pistas.json");
-      if (!r.ok) return 0;
-      const data = await r.json();
-      pistas = (data.pistas || []).map(nombre => `musica/${nombre}`);
-      sfxKoUrl = data.sfx_ko ? `musica/${data.sfx_ko}` : null;
-    } catch { pistas = []; sfxKoUrl = null; }
-    return pistas.length;
-  }
-
-  // Reproduce el K.O. en archivo si existe; devuelve false para usar el respaldo procedural.
-  function reproducirKO() {
-    if (!sfxKoUrl) return false;
-    if (muteado) return true; // hay archivo pero estamos en silencio: tampoco suena el respaldo
-    const a = new Audio(sfxKoUrl);
-    a.volume = 0.28; // bien atenuado: el clip original viene masterizado muy fuerte
-    a.play().catch(() => {});
-    return true;
-  }
-
+  /* — música de combate: loop chiptune 100% procedural (sin archivos de audio) — */
   const BAJO  = [55, 55, 65.41, 55, 82.41, 55, 65.41, 73.42];
   const LEAD  = [220, 0, 262, 330, 0, 392, 330, 262, 440, 0, 392, 330, 262, 0, 330, 0];
   function iniciarChiptune() {
@@ -151,51 +99,22 @@ const Sonido = (() => {
     }, 125);
   }
 
-  function iniciarMusica() {
-    if (pistas.length) {
-      if (pistaActual) return;
-      pistaActual = new Audio(pistas[Math.floor(Math.random() * pistas.length)]);
-      pistaActual.loop = true;
-      pistaActual.volume = 0;
-      const audio = pistaActual;
-      audio.play()
-        .then(() => fundir(audio, 0, VOL_PISTA, 500))      // entra en fade-in suave
-        .catch(() => { if (pistaActual === audio) { pistaActual = null; iniciarChiptune(); } });
-      return;
-    }
-    iniciarChiptune();
-  }
+  function iniciarMusica() { iniciarChiptune(); }
 
-  // suave=true (K.O.): fade-out de ~700 ms; suave=false: corte inmediato
-  function detenerMusica(suave = true) {
+  function detenerMusica() {
     if (timerMusica) { clearInterval(timerMusica); timerMusica = null; }
-    if (!pistaActual) return;
-    const audio = pistaActual;
-    pistaActual = null; // libre para que la siguiente pelea arranque otra pista
-    if (suave) fundir(audio, audio.volume, 0, 700, () => audio.pause());
-    else { audio.pause(); }
   }
 
   function toggleMute() {
     muteado = !muteado;
     if (master) master.gain.value = muteado ? 0 : 0.32;
-    if (pistaActual) pistaActual.volume = muteado ? 0 : VOL_PISTA;
     return muteado;
   }
 
   // estado para depuración/pruebas
-  function estadoMusica() {
-    return {
-      pistas: pistas.length,
-      pistaSonando: !!(pistaActual && !pistaActual.paused),
-      volumen: pistaActual ? +pistaActual.volume.toFixed(2) : 0,
-      pista: pistaActual ? decodeURIComponent(pistaActual.src.split("/").pop()) : null,
-      fade: audioEnFundido ? +audioEnFundido.volume.toFixed(2) : null,
-      chiptune: !!timerMusica,
-    };
-  }
+  const estadoMusica = () => ({ chiptune: !!timerMusica, muteado });
 
-  return { asegurar, sfx, iniciarMusica, detenerMusica, toggleMute, detectarPistas, estadoMusica, reproducirKO };
+  return { asegurar, sfx, iniciarMusica, detenerMusica, toggleMute, estadoMusica };
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -857,8 +776,7 @@ function transicionPixel(accion) {
    ════════════════════════════════════════════════════════════════════ */
 function irAPantalla(nombre) {
   $$(".pantalla").forEach(p => p.classList.toggle("activa", p.id === `pantalla-${nombre}`));
-  const nav = nombre === "torneo" ? "juego" : nombre; // el Modo Torneo vive dentro del MINIJUEGO
-  $$(".nav-btn").forEach(b => b.classList.toggle("activo", b.dataset.pantalla === nav));
+  $$(".nav-btn").forEach(b => b.classList.toggle("activo", b.dataset.pantalla === nombre));
   window.scrollTo(0, 0);
   // si las ruletas giraron (o frenaron) mientras la pantalla estaba oculta,
   // el embudo no se pudo pintar (medidas en 0): re-aplicarlo ya visible
@@ -870,7 +788,6 @@ function irAPantalla(nombre) {
   }
   // el cuadro del modo FIFA solo se anima mientras su pantalla está a la vista
   if (nombre === "fifa") arrancarBucleFifa(); else detenerBucleFifa();
-  if (typeof alCambiarPantallaTorneo === "function") alCambiarPantallaTorneo(nombre);
 }
 
 /* ════════════════════════════════════════════════════════════════════
@@ -885,8 +802,8 @@ const ETIQUETA_RIESGO = [null, "RIESGO LEVE", "RIESGO ALTO"];
 const Juego = {
   ronda: 1,
   caramelos: 0,
-  fase: "start",          // start | selector | ruletas | prediccion | combate | resultado
-  competicion: "mundial", // "champions" (36 clubes) | "mundial" (48 selecciones), elegida en el selector
+  fase: "start",          // start | ruletas | prediccion | combate | resultado
+  competicion: "mundial", // "champions" (36 clubes) | "mundial" (48 selecciones)
   equipoA: null,
   equipoB: null,
   prediccion: null,       // 0 | 1
@@ -1061,10 +978,9 @@ function iniciarDemo() {
     ((Juego.fase === "combate" && Combate.activo) || (Juego.fase === "ruletas" && Ruletas.girando));
   // tampoco se corta el modo FIFA mientras una ronda se anima o hay un partido abierto
   const fifaOcupado = Fifa.activo && (Fifa.anim || Fifa.panel);
-  // ni el Modo Torneo mientras juega (AUTO, ronda animándose, panel abierto o pelea de exhibición)
-  const torneoOcupado = typeof torneoOcupadoParaDemo === "function" && torneoOcupadoParaDemo();
+  // ni una pelea de exhibición (final del Modo Admin)
   const exhibicionEnCurso = Juego.exhibicion && Juego.fase === "combate" && Combate.activo;
-  if (accionEnCurso || panelAbierto || fifaOcupado || torneoOcupado || exhibicionEnCurso) {
+  if (accionEnCurso || panelAbierto || fifaOcupado || exhibicionEnCurso) {
     programarDemo();
     return;
   }
@@ -1095,7 +1011,7 @@ function salirDemo() {
 
 function setFase(nombre) {
   Juego.fase = nombre;
-  ["start", "selector", "ruletas", "combate", "resultado"].forEach(f => {
+  ["start", "ruletas", "combate", "resultado"].forEach(f => {
     const el = $(`#fase-${f}`);
     if (el) el.classList.toggle("activa", f === nombre || (nombre === "prediccion" && f === "ruletas") ||
       (nombre === "resultado" && f === "combate")); // el combate queda de fondo bajo el resultado
@@ -1234,7 +1150,6 @@ function iniciarRuletas() {
 
   Juego.equipoA = a; Juego.equipoB = b;
   Juego.prediccion = null; Juego.resultado = null;
-  $("#comp-chip").textContent = `${Juego.competicion === "champions" ? "⭐" : "🌎"} ${COMPETICIONES[Juego.competicion].nombre} · ${COMPETICIONES[Juego.competicion].equipos}`;
   Juego.apuestaExacta = [null, null];
   actualizarApuestaExacta();
   $("#zona-extra-prediccion").classList.add("oculto");
@@ -1337,78 +1252,6 @@ function elegirPrediccion(lado) {
   Juego.prediccion = lado;
   Sonido.sfx.seleccion();
   transicionPixel(iniciarCombate);
-}
-
-/* ════════════════════════════════════════════════════════════════════
-   SELECTOR — START → competición (Champions / Mundial) → modo (Apuesta / Torneo)
-   ════════════════════════════════════════════════════════════════════ */
-// Rondas ya jugadas en la realidad (para rotular "DESDE HOY" / "MUNDIAL REAL")
-function resumenReal(comp) {
-  if (comp === "champions") {
-    const jug = CALENDARIO_UCL.partidos.filter(p => p.estado === "jugado");
-    const jornadas = new Set(jug.filter(p => p.fase === "liga").map(p => p.jornada));
-    const n = jornadas.size;
-    return {
-      boton: "DESDE HOY",
-      texto: n ? `DESDE HOY: las jornadas 1–${n} son reales (fijas) y se simula lo pendiente`
-               : "DESDE HOY: aún no hay partidos reales; se simula todo",
-    };
-  }
-  const ps = PARAMS.mundial.torneo?.partidos ?? [];
-  const jug = ps.filter(p => p.estado === "jugado").length;
-  const todo = ps.length > 0 && jug === ps.length;
-  return {
-    boton: todo ? "MUNDIAL REAL" : "DESDE HOY",
-    texto: todo ? `MUNDIAL REAL: repite los ${jug} partidos reales del Mundial 2026, ronda a ronda`
-                : `DESDE HOY: ${jug} partidos reales fijos y se simula lo pendiente`,
-  };
-}
-
-function mostrarSelector(paso = "comp") {
-  Juego.exhibicion = null;
-  $("#fase-resultado").classList.remove("exhibicion");
-  setFase("selector");
-  $("#selector-paso-comp").classList.toggle("oculto", paso !== "comp");
-  $("#selector-paso-modo").classList.toggle("oculto", paso !== "modo");
-  if (paso === "modo") {
-    const c = Juego.competicion, C = COMPETICIONES[c], real = resumenReal(c);
-    $("#selector-modo-titulo").textContent = `${C.nombre} · ELIGE EL MODO`;
-    $("#btn-torneo-hoy").textContent = real.boton;
-    $("#sel-detalle-torneo").innerHTML = `${real.texto}<br>DESDE CERO: ${c === "champions"
-      ? "las 8 jornadas, el playoff y las eliminatorias, todo simulado" : "los 104 partidos simulados"}`;
-    $("#sel-detalle-apuesta").textContent = `Las ruletas eligen 2 de los ${C.equipos.toLowerCase()}: predice, pelea y dobla tus caramelos (1 → 2 → 4)`;
-    // mientras se elige el modo, el Web Worker del Modo Torneo ya va calentando (torneo.js)
-    if (typeof precalentarMontecarlo === "function") precalentarMontecarlo(c);
-  }
-  requestAnimationFrame(() => {
-    const destino = paso === "comp" ? $(`.carta-modo[data-comp="${Juego.competicion}"]`) : $('.carta-modo[data-modo="apuesta"]');
-    if (destino) destino.focus();
-  });
-}
-
-function elegirModo(modo, desde) {
-  Sonido.asegurar(); Sonido.sfx.seleccion();
-  if (modo === "apuesta") transicionPixel(() => { reiniciarJuego(); iniciarRuletas(); });
-  else transicionPixel(() => abrirTorneo(Juego.competicion, desde || "hoy")); // torneo.js
-}
-
-// ←/→ recorren las opciones visibles; ENTER/ESPACIO elige; ESC vuelve atrás
-function manejarTeclaSelector(e) {
-  const botones = $$(".selector-paso:not(.oculto) .carta-modo[data-comp], .selector-paso:not(.oculto) [data-modo]");
-  if (!botones.length) return;
-  const i = botones.indexOf(document.activeElement);
-  if (e.code === "ArrowRight" || e.code === "ArrowDown" || e.code === "ArrowLeft" || e.code === "ArrowUp") {
-    e.preventDefault();
-    const d = e.code === "ArrowRight" || e.code === "ArrowDown" ? 1 : -1;
-    botones[(i + d + botones.length) % botones.length].focus();
-    Sonido.sfx.tick();
-  } else if (e.code === "Space" || e.code === "Enter") {
-    e.preventDefault();
-    (i >= 0 ? botones[i] : botones[0]).click();
-  } else if (e.code === "Escape") {
-    e.preventDefault();
-    if ($("#selector-paso-modo").classList.contains("oculto")) setFase("start"); else mostrarSelector("comp");
-  }
 }
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1959,8 +1802,8 @@ function actualizarCombate(dt, ahora) {
         caido.dy = 0; caido.herido = 0;
         Combate.proyectiles = [];
         // K.O.: archivo del usuario si existe; si no, el respaldo procedural
-        if (!Sonido.reproducirKO()) { Sonido.sfx.ko(); Sonido.sfx.koGolpe(); }
-        Sonido.detenerMusica(); // la pista sale con fade-out, no de golpe
+        Sonido.sfx.ko(); Sonido.sfx.koGolpe();
+        Sonido.detenerMusica();
       }
       caido.rot = lerp(0, (paso.lado === 0 ? -1 : 1) * Math.PI / 2, easeOutCubic(clamp(t / 380, 0, 1)));
       caido.frame = "hit";
@@ -3725,7 +3568,6 @@ function abrirPartidoFifa(p) {
   $("#partido-eventos").innerHTML = "";
   $("#partido-pie").innerHTML = "";
   $("#partido-reloj").textContent = "0'";
-  $("#partido-pelea").classList.add("oculto"); // "ver en pelea" es del Modo Torneo
   $("#partido-cerrar").textContent = "VOLVER AL CUADRO";
   $("#panel-partido").classList.add("activa");
 
@@ -3872,16 +3714,6 @@ async function init() {
   EXTRAS = (data.extras || []).map(e => ({ ...e, tipo: "seleccion" }));
   elegirCompeticion("mundial");
 
-  // música externa (covers 8-bit subidos por el usuario a ./musica)
-  Sonido.detectarPistas().then(n => {
-    if (n > 0) {
-      const pie = $("#pie-musica");
-      pie.classList.add("credito-capcom");
-      pie.textContent = "🎵 Música de combate: temas de Street Fighter® en versión 8-bit — © CAPCOM Co., Ltd. " +
-        "Uso exclusivamente educativo y sin fines de lucro; todos los derechos de las melodías pertenecen a sus titulares.";
-    }
-  });
-
   // banderitas y camisetas decorativas del hero (las dos competiciones)
   const cont = $("#hero-banderitas");
   const barajar = (arr, n) => [...arr].sort(() => Math.random() - 0.5).slice(0, n);
@@ -3932,10 +3764,8 @@ async function init() {
       else if ((e.code === "Space" || e.code === "Enter") && !panelPartido) { e.preventDefault(); $("#fifa-siguiente").click(); }
       return;
     }
-    if ($("#pantalla-torneo").classList.contains("activa")) { manejarTeclaTorneo(e); return; }
     const enJuego = $("#pantalla-juego").classList.contains("activa");
     if (!enJuego) return;
-    if (Juego.fase === "selector") { manejarTeclaSelector(e); return; }
     if (e.code === "Space" || e.code === "Enter") {
       if ($("#fase-start").classList.contains("activa")) { e.preventDefault(); $("#btn-start").click(); }
       else if ($("#fase-resultado").classList.contains("activa")) { e.preventDefault(); $("#btn-continuar").click(); }
@@ -3959,21 +3789,11 @@ async function init() {
     }
   });
 
-  // minijuego: START → competición → modo
+  // minijuego
   $("#btn-start").addEventListener("click", () => {
     Sonido.asegurar(); Sonido.sfx.seleccion();
-    transicionPixel(() => mostrarSelector("comp"));
+    transicionPixel(() => { reiniciarJuego(); iniciarRuletas(); });
   });
-  $$("[data-comp]").forEach(b => b.addEventListener("click", () => {
-    Sonido.asegurar(); Sonido.sfx.seleccion();
-    elegirCompeticion(b.dataset.comp);
-    mostrarSelector("modo");
-  }));
-  $$("[data-modo]").forEach(b => b.addEventListener("click", (e) => {
-    e.stopPropagation();
-    elegirModo(b.dataset.modo, b.dataset.desde);
-  }));
-  $("#selector-volver").addEventListener("click", () => { Sonido.sfx.bloqueo(); mostrarSelector("comp"); });
   $("#carta-a").addEventListener("click", () => elegirPrediccion(0));
   $("#carta-b").addEventListener("click", () => elegirPrediccion(1));
   $("#ruleta-a").addEventListener("click", () => elegirPrediccion(0));
