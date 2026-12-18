@@ -1021,7 +1021,7 @@ function salirDemo() {
 function setFase(nombre) {
   Juego.fase = nombre;
   $("#escenario").dataset.fase = nombre;
-  ["start", "ruletas", "combate", "resultado"].forEach(f => {
+  ["start", "seleccion", "ruletas", "combate", "resultado"].forEach(f => {
     const el = $(`#fase-${f}`);
     if (el) el.classList.toggle("activa", f === nombre || (nombre === "prediccion" && f === "ruletas") ||
       (nombre === "resultado" && f === "combate")); // el combate queda de fondo bajo el resultado
@@ -1134,6 +1134,7 @@ function girarRuleta(ventanaEl, lado, idxObjetivo, duracion, alTerminar) {
 function iniciarRuletas() {
   Juego.exhibicion = null; // una pelea de exhibición del Modo Torneo nunca sigue en la escalera
   $("#fase-resultado").classList.remove("exhibicion");
+  $("#fase-ruletas").classList.remove("leyenda");
   setFase("ruletas");
   actualizarHUD();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1245,8 +1246,8 @@ function mostrarPrediccion() {
 /* — apuesta opcional de marcador exacto (+1 caramelo si la clava) — */
 function actualizarApuestaExacta() {
   const [ga, gb] = Juego.apuestaExacta || [null, null];
-  $("#goles-apuesta-a").textContent = ga == null ? "–" : ga;
-  $("#goles-apuesta-b").textContent = gb == null ? "–" : gb;
+  $("#goles-apuesta-a").textContent = ga == null ? "-" : ga;
+  $("#goles-apuesta-b").textContent = gb == null ? "-" : gb;
 }
 
 function ajustarApuesta(eq, d) {
@@ -2514,7 +2515,8 @@ function finalDelCombate() {
       titulo.className = "res-titulo gana";
       caramelos.textContent = `🍬 Bote actual: ${Juego.caramelos} caramelo${Juego.caramelos > 1 ? "s" : ""} — si sigues, doblas… o pierdes todo${notaExacta}`;
       boton.textContent = `SIGUIENTE PELEA ▶ (RONDA ${Juego.ronda + 1}/3)`;
-      boton.onclick = () => transicionPixel(() => { Juego.ronda++; actualizarHUD(); iniciarRuletas(); });
+      // la siguiente pelea se elige en la rejilla; el demo sigue con las ruletas
+      boton.onclick = () => transicionPixel(() => { Juego.ronda++; actualizarHUD(); Juego.demo ? iniciarRuletas() : mostrarSeleccion(); });
       // opción de asegurar el bote y empezar de cero
       btnRetiro.innerHTML = `💰<br>RETIRARSE<br>CON ${Juego.caramelos} 🍬`;
       btnRetiro.classList.remove("oculto");

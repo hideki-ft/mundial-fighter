@@ -195,7 +195,55 @@
       </div>
     </div>
 
-    <!-- FASE: RULETAS + PREDICCIÓN -->
+    <!-- FASE: SELECCIÓN (diseño 2 · Selección): rejilla arcade. 1P = el equipo que crees que GANARÁ -->
+    <div id="fase-seleccion" class="fase arcade">
+      <header class="sel-cabecera">
+        <button class="b b2" id="sel-inicio">INICIO</button>
+        <button class="b b2" id="sel-admin">MODO ADMIN</button>
+      </header>
+      <h1 id="sel-nombre" class="sel-nombre"></h1>
+      <section class="sel-jugador sel-1p" aria-label="Jugador 1P">
+        <canvas class="px sel-luchador" id="sel-luchador-1" width="16" height="22" aria-hidden="true"></canvas>
+        <div class="sel-barra"></div><div class="sel-barra2"></div>
+        <div class="sel-etiqueta"><span class="etq p1">1P</span><span id="sel-n1"></span></div>
+      </section>
+      <section class="sel-jugador sel-2p" aria-label="Jugador 2P">
+        <canvas class="px sel-luchador" id="sel-luchador-2" width="16" height="22" aria-hidden="true"></canvas>
+        <div class="sel-barra"></div><div class="sel-barra2"></div>
+        <div class="sel-etiqueta"><span class="etq p2">2P</span><span id="sel-n2"></span></div>
+      </section>
+      <div id="sel-rejilla" class="sel-rejilla">
+        <!-- las casillas las genera arcade.js; los cursores van encima -->
+        <div class="sel-cursor c1" id="sel-cursor-1" aria-hidden="true"><div class="bl"></div><span class="etq p1">1P</span></div>
+        <div class="sel-cursor c2" id="sel-cursor-2" aria-hidden="true"><div class="bl"></div><span class="etq p2">2P</span></div>
+      </div>
+      <section id="sel-ficha" class="sel-ficha" aria-label="Ficha del equipo">
+        <div><span class="s gris">Elo</span><span id="ficha-elo"></span></div>
+        <div><span class="s gris">Ataque</span><span id="ficha-atq"></span></div>
+        <div><span class="s gris">Defensa</span><span id="ficha-def"></span></div>
+        <div class="ficha-forma"><span class="s gris">Forma</span><div id="ficha-forma"></div></div>
+      </section>
+      <div class="sel-play"><button class="b b1 grande" id="sel-play">PLAY</button></div>
+      <!-- apuesta opcional de marcador exacto (1P : 2P) y factor de riesgo de la ronda -->
+      <div class="sel-pie">
+        <div id="apuesta-exacta">
+          <span class="s gris apuesta-titulo">MARCADOR EXACTO <span class="amarillo">+1</span></span>
+          <div class="apuesta-controles">
+            <button class="paso-gol" data-eq="0" data-d="-1" aria-label="Un gol menos para 1P">-</button>
+            <span class="gol-apuesta" id="goles-apuesta-a">-</span>
+            <button class="paso-gol" data-eq="0" data-d="1" aria-label="Un gol más para 1P">+</button>
+            <span class="apuesta-sep">:</span>
+            <button class="paso-gol" data-eq="1" data-d="-1" aria-label="Un gol menos para 2P">-</button>
+            <span class="gol-apuesta" id="goles-apuesta-b">-</span>
+            <button class="paso-gol" data-eq="1" data-d="1" aria-label="Un gol más para 2P">+</button>
+            <button id="apuesta-borrar" title="Quitar la apuesta" aria-label="Quitar la apuesta">X</button>
+          </div>
+        </div>
+        <span id="sel-riesgo" class="s sel-riesgo"></span>
+      </div>
+    </div>
+
+    <!-- FASE: RULETAS + PREDICCIÓN (solo el modo demo y la leyenda de Perú) -->
     <div id="fase-ruletas" class="fase">
       <div class="ruletas-marco">
         <div class="ruleta-col">
@@ -218,22 +266,9 @@
         <button class="carta-pais" id="carta-b"></button>
       </div>
 
-      <!-- herramientas de predicción: perfiles + apuesta de marcador exacto -->
+      <!-- herramientas de predicción (demo y leyenda): perfiles de juego -->
       <div id="zona-extra-prediccion" class="oculto">
         <button class="btn-mate" id="btn-perfiles">📋 VER PERFILES DE JUEGO</button>
-        <div id="apuesta-exacta">
-          <div class="apuesta-titulo">🎯 MARCADOR EXACTO <span>(opcional: +1 🍬 extra si lo clavas)</span></div>
-          <div class="apuesta-controles">
-            <button class="paso-gol" data-eq="0" data-d="-1">−</button>
-            <span class="gol-apuesta" id="goles-apuesta-a">–</span>
-            <button class="paso-gol" data-eq="0" data-d="1">+</button>
-            <span class="apuesta-sep">:</span>
-            <button class="paso-gol" data-eq="1" data-d="-1">−</button>
-            <span class="gol-apuesta" id="goles-apuesta-b">–</span>
-            <button class="paso-gol" data-eq="1" data-d="1">+</button>
-            <button id="apuesta-borrar" title="Quitar la apuesta">✕</button>
-          </div>
-        </div>
       </div>
     </div>
 

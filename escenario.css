@@ -138,3 +138,85 @@
 .top-caja .start-reglas { margin: 0; }
 .top-caja #marcador-dia { grid-column: 1 / -1; margin: 0; font-size: 0.8rem; color: #b8b8d8; }
 .top-caja #top-cerrar { grid-column: 1 / -1; }
+
+/* ── 2 · SELECCIÓN (rejilla arcade) ────────────────────────────────── */
+#fase-seleccion { --sel-h1: 108px; --sel-rejilla: 168px; --sel-ficha: 436px; --sel-play: 572px; --sel-pie: 670px; }
+#fase-seleccion.champions { --sel-h1: 136px; --sel-rejilla: 200px; --sel-ficha: 408px; --sel-play: 544px; --sel-pie: 646px; }
+.sel-cabecera {
+  position: absolute; left: 32px; top: 24px; width: 1216px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.sel-nombre {
+  position: absolute; left: 282px; top: var(--sel-h1); width: 716px; margin: 0;
+  text-align: center; font-size: 32px; font-weight: 400; line-height: 32px; white-space: nowrap;
+  text-transform: uppercase; color: var(--d-rojo);
+}
+.sel-nombre.t2 { color: var(--d-cian); }
+.sel-jugador {
+  position: absolute; top: 184px; width: 258px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.sel-1p { left: 16px; } .sel-2p { left: 1006px; }
+.sel-luchador { width: 256px; height: 352px; }
+.sel-2p .sel-luchador { transform: scaleX(-1); }
+.sel-barra { width: 224px; height: 8px; background: var(--d-rojo); }
+.sel-barra2 { width: 208px; height: 4px; background: var(--d-rojo); opacity: 0.45; }
+.sel-2p .sel-barra, .sel-2p .sel-barra2 { background: var(--d-cian); }
+.sel-etiqueta {
+  display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 20px;
+  text-transform: uppercase; white-space: nowrap;
+}
+.sel-rejilla {
+  position: absolute; left: 282px; top: var(--sel-rejilla); width: 716px;
+  display: grid; grid-template-columns: repeat(12, 56px); gap: 4px;
+}
+.sel-casilla {
+  display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; padding: 0;
+  border: 0; background: var(--d-panel); box-shadow: inset 0 0 0 2px var(--d-inactivo); cursor: pointer;
+}
+.sel-casilla:hover { box-shadow: inset 0 0 0 2px var(--d-amarillo); }
+.sel-casilla:focus-visible { outline: 2px solid #ffffff; }
+.sel-casilla canvas { width: 48px; height: 32px; image-rendering: pixelated; }
+.sel-casilla canvas.escudo { height: 48px; }
+.sel-cursor { position: absolute; left: 0; top: 0; width: 64px; height: 64px; pointer-events: none; }
+.sel-cursor .bl { position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--d-rojo); }
+.sel-cursor.c2 .bl { box-shadow: inset 0 0 0 4px var(--d-cian); animation-delay: -400ms; }
+.sel-cursor .etq { position: absolute; top: -14px; left: 0; }
+.sel-cursor.c2 .etq { left: auto; right: 0; }
+.sel-ficha {
+  position: absolute; left: 282px; top: var(--sel-ficha); width: 716px; height: 100px;
+  box-sizing: border-box; padding: 18px 24px; display: flex; justify-content: space-between;
+  background: var(--d-panel); box-shadow: 0 -2px 0 #3a3a6a, 0 2px 0 #3a3a6a, -2px 0 0 #3a3a6a, 2px 0 0 #3a3a6a;
+}
+.sel-ficha > div { display: flex; flex-direction: column; gap: 12px; width: 160px; }
+.sel-ficha > div > span:first-child { font-size: 16px; line-height: 20px; }
+.sel-ficha > div > span:last-child { font-size: 32px; }
+.sel-ficha > .ficha-forma { width: 152px; }
+#ficha-forma { display: flex; gap: 4px; }
+#ficha-forma span {
+  display: flex; align-items: center; justify-content: center; width: 26px; height: 28px;
+  font: 700 16px/1 'Silkscreen', monospace; color: var(--d-fondo);
+}
+.sel-play {
+  position: absolute; left: 282px; top: var(--sel-play); width: 716px; display: flex; justify-content: center;
+}
+.sel-pie {
+  position: absolute; left: 282px; top: var(--sel-pie); width: 716px; height: 32px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+#fase-seleccion #apuesta-exacta { display: flex; align-items: center; gap: 16px; margin: 0; padding: 0; background: none; border: 0; }
+#fase-seleccion .apuesta-titulo { font-size: 16px; margin: 0; }
+#fase-seleccion .apuesta-controles { display: flex; align-items: center; gap: 6px; margin: 0; }
+#fase-seleccion .paso-gol, #fase-seleccion #apuesta-borrar {
+  width: 28px; height: 28px; padding: 0; border: 0; cursor: pointer;
+  background: var(--d-panel); color: var(--d-gris); font: 16px/1 'Mundial Pixel', monospace;
+  box-shadow: 0 -2px 0 #9a9ac0, 0 2px 0 #9a9ac0, -2px 0 0 #9a9ac0, 2px 0 0 #9a9ac0;
+}
+#fase-seleccion .paso-gol:hover, #fase-seleccion #apuesta-borrar:hover { color: #ffffff; }
+#fase-seleccion .gol-apuesta { min-width: 24px; text-align: center; font-size: 16px; color: var(--d-amarillo); }
+#fase-seleccion .apuesta-sep { font-size: 16px; }
+.sel-riesgo { font-size: 16px; font-weight: 700; }
+.sel-riesgo.leve { color: var(--d-amarillo); }
+.sel-riesgo.alto { color: var(--d-rojo); }
+/* la leyenda de Perú reutiliza las cartas de predicción, sin ruletas */
+#fase-ruletas.leyenda .ruletas-marco { display: none; }
