@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Bombos · Champions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Mundial Pixel';src:url(/_blob/06acaf77f9e708dd9be772aa8e6cb85f) format('woff2');font-display:swap}
+@font-face{font-family:'Silkscreen';font-weight:400;src:url(/_blob/f433e8dc884c76cb15b2f3b304737c3f) format('woff2');font-display:swap}
+@font-face{font-family:'Silkscreen';font-weight:700;src:url(/_blob/d49c239db69b8e398984e0f1c463a285) format('woff2');font-display:swap}
+body{margin:0;background:#0a0a14}
+a{color:#ffd400}a:hover{color:#ffffff}
+.s{font-family:'Silkscreen','Press Start 2P',monospace}
+.b:hover{filter:brightness(1.15);transform:translateY(-2px)}.b:active{transform:translateY(4px)}
+.b:focus-visible{outline:2px solid #ffffff;outline-offset:4px}
+@keyframes parpadeo{50%{opacity:.35}}.bl{animation:parpadeo 800ms steps(1) infinite}
+.c{background-image:url(/_blob/d2a349318f3a865531215bc64051fb62);background-size:1200% 300%;image-rendering:pixelated}
+@keyframes caida{0%{transform:translateY(var(--y))}25%{transform:translateY(calc(var(--y)*.8))}50%{transform:translateY(calc(var(--y)*.35))}70%{transform:none}82%{transform:translateY(-8px)}100%{transform:none}}.cae{animation:caida 420ms steps(3) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; box-sizing: border-box; overflow: hidden; background: #0a0a14; color: #ffffff; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; -webkit-font-smoothing: none">
+<header style="position: absolute; left: 32px; top: 16px; width: 1216px; display: flex; justify-content: space-between; align-items: center">
+<span style="width: 180px; color: #ffd400">CHAMPIONS</span><nav aria-label="Fases" style="display: flex; gap: 8px"><a href="Admin-Sorteo-Champions.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #0a0a14; background: #ffd400">SORTEO</a><a href="Admin-Liga-Champions.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #9a9ac0; background: transparent">LIGA</a><a href="Admin-Llaves-Champions.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #9a9ac0; background: transparent">LLAVES</a><a href="Admin-Campeon-Champions.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #9a9ac0; background: transparent">CAMPEÓN</a><a href="Admin-Stats-Champions.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #9a9ac0; background: transparent">ESTADÍSTICAS</a></nav><div style="width: 180px; display: flex; justify-content: flex-end"><a class="b" href="Seleccion-Champions.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 16px; box-sizing: border-box; border: 0; background: #14142b; color: #9a9ac0; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #9a9ac0, 0 2px 0 #9a9ac0, -2px 0 0 #9a9ac0, 2px 0 0 #9a9ac0; ">SALIR</a></div>
+</header>
+<div style="position: absolute; left: 32px; top: 80px; width: 1216px; height: 48px; display: flex; justify-content: space-between; align-items: center"><h1 style="margin: 0; font-size: 16px; font-weight: 400; white-space: nowrap">BOMBOS</h1><span class="s" style="color: #9a9ac0; font-size: 16px; line-height: 20px; font-weight: 400; white-space: nowrap">{{ pista }}</span><div style="display: flex; gap: 20px"><sc-if value="{{ listo }}" hint-placeholder-val="{{ false }}"><a class="b" href="Admin-Rivales-Champions.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 24px; box-sizing: border-box; border: 0; background: #ffd400; color: #0a0a14; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #fff3a6, -2px 0 0 #ffd400, 2px 0 0 #ffd400, 0 2px 0 #a37f00, 0 4px 0 #a37f00; ">VER RIVALES</a></sc-if><button class="b" onClick="{{ auto }}" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 24px; box-sizing: border-box; border: 0; background: #ffd400; color: #0a0a14; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #fff3a6, -2px 0 0 #ffd400, 2px 0 0 #ffd400, 0 2px 0 #a37f00, 0 4px 0 #a37f00; ">{{ txtAuto }}</button><button class="b" onClick="{{ manual }}" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 16px; box-sizing: border-box; border: 0; background: #14142b; color: #ffffff; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #6a6a9c, 0 2px 0 #6a6a9c, -2px 0 0 #6a6a9c, 2px 0 0 #6a6a9c; background: {{ manFondo }}; color: {{ manTexto }}">MANUAL</button></div></div>
+<div style="position: absolute; left: 34px; top: 148px; width: 1212px; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{ bombos }}" as="b" hint-placeholder-count="4"><section aria-label="Bombo {{ b.t }}" style="display: flex; align-items: center; height: 124px; background: #14142b; box-shadow: 0 -2px 0 #3a3a6a, 0 2px 0 #3a3a6a, -2px 0 0 #3a3a6a, 2px 0 0 #3a3a6a">
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; width: 116px; height: 124px; flex: none; background: #1d1d3d"><span style="font-size: 32px; color: #ffd400">{{ b.t }}</span><span class="s" style="color: #9a9ac0; font-size: 16px; line-height: 20px; font-weight: 400; ">Bombo</span></div>
+<div style="flex: 1; display: flex; justify-content: space-evenly; height: 124px; align-items: center; overflow: hidden">
+<sc-for list="{{ b.cas }}" as="q" hint-placeholder-count="9"><button aria-label="{{ q.n }}" draggable="{{ q.drag }}" onClick="{{ q.clic }}" onDragStart="{{ q.toma }}" onDragOver="{{ q.sobre }}" onDrop="{{ q.suelta }}" style="position: relative; width: 108px; height: 108px; padding: 6px; border: 0; background: #0f0f1e; box-shadow: inset 0 0 0 2px {{ q.marco }}; cursor: {{ q.cur }}">
+<sc-if value="{{ q.hay }}" hint-placeholder-val="{{ true }}"><span class="c {{ q.cls }}" style="--y: -128px; display: block; width: 96px; height: 96px; background-position: {{ q.bp }}"></span></sc-if>
+<sc-if value="{{ q.f }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 22px; top: 0; width: 66px; height: 36px; background: repeating-linear-gradient(90deg, #ffd400 0 4px, transparent 4px 20px)"></span><span class="c" style="position: absolute; left: 6px; top: 36px; display: block; width: 96px; height: 72px; background-position: {{ q.bp }}; background-size: 1152px 288px"></span></sc-if>
+</button></sc-for></div></section></sc-for>
+</div>
+<img src="/_blob/b357cf8f873a9eae53edfef1e93fa159" alt="" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; image-rendering: pixelated; pointer-events: none">
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 720}}'>
+const E=[["PSG","París Saint-Germain"],["BAY","Bayern Múnich"],["RMA","Real Madrid"],["LIV","Liverpool"],["INT","Inter"],["MCI","Manchester City"],["ARS","Arsenal"],["BAR","Barcelona"],["ATM","Atlético de Madrid"],["BVB","Borussia Dortmund"],["ROM","Roma"],["SCP","Sporting CP"],["AVL","Aston Villa"],["FCP","Porto"],["MUN","Manchester United"],["BRU","Club Brujas"],["BET","Real Betis"],["PSV","PSV"],["FEY","Feyenoord"],["LIL","Lille"],["BOD","Bodø/Glimt"],["NAP","Napoli"],["RBL","RB Leipzig"],["VIL","Villarreal"],["FEN","Fenerbahçe"],["SHA","Shakhtar Donetsk"],["GAL","Galatasaray"],["SLA","Slavia Praga"],["SLO","Slovan Bratislava"],["VFB","Stuttgart"],["AEK","AEK Atenas"],["LAS","LASK"],["COM","Como"],["LEN","Lens"],["VIK","Viking"],["SAB","Sabah"]];
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { o: E.map((_, i) => i), n: 32, modo: 'auto', sel: null, corre: false, demo: true, desde: 32 }; }
+componentWillUnmount() { clearTimeout(this.t); }
+auto() {
+if (this.state.corre) return; const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let n = this.state.n === 36 ? 0 : this.state.n;
+this.setState({ n, desde: n, corre: true, modo: 'auto', sel: null, demo: false, o: E.map((_, i) => i) });
+const paso = () => { if (n === 36) { this.setState({ corre: false }); return; } n++; this.setState({ n }); this.t = setTimeout(paso, rm ? 0 : 90); };
+this.t = setTimeout(paso, 60);
+}
+cambiar(a, b) { const o = this.state.o.slice(); [o[a], o[b]] = [o[b], o[a]]; this.setState({ o, sel: null }); }
+renderVals() {
+const s = this.state, man = s.modo === 'manual', bp = (i) => '-' + (i % 12) * 96 + 'px -' + Math.floor(i / 12) * 96 + 'px';
+return {
+listo: s.n === 36 && !s.corre, txtAuto: s.n === 36 ? 'REPETIR SORTEO' : 'SORTEO AUTOMÁTICO', auto: () => this.auto(),
+manual: () => { clearTimeout(this.t); this.setState({ modo: man ? 'auto' : 'manual', n: 36, desde: 36, corre: false, sel: null, demo: false }); },
+manFondo: man ? '#29d3ff' : '#14142b', manTexto: man ? '#0a0a14' : '#ffffff',
+pista: man ? (s.sel === null ? 'Elige un escudo' : 'Elige el cambio') : 'Escudos: ' + s.n + '/36',
+bombos: [0, 1, 2, 3].map((b) => ({ t: b + 1, cas: Array.from({ length: 9 }, (_, k) => { const p = b * 9 + k, i = s.o[p], hay = p < s.n, f = s.demo && p === s.n;
+return { n: E[i][1], bp: bp(i), hay, f, cls: hay && p >= s.desde ? 'cae' : '', marco: s.sel === p ? '#29d3ff' : '#2c2c4e', cur: man ? 'grab' : 'default', drag: man,
+clic: () => { if (!man) return; if (s.sel === null) this.setState({ sel: p }); else this.cambiar(s.sel, p); },
+toma: (e) => { if (e.dataTransfer) e.dataTransfer.setData('text/plain', String(p)); this.setState({ sel: p }); }, sobre: (e) => { if (man) e.preventDefault(); }, suelta: (e) => { e.preventDefault(); if (man && s.sel !== null) this.cambiar(s.sel, p); } }; }) }))
+};
+}
+}
+</script>
+</body>
+</html>

@@ -3,7 +3,6 @@
    Router de pantallas + ruletas + combate 2D + caramelos + audio.
    La matemática vive en Motor2 (motor2/, copia fijada de Simulador
    Champions; se carga con import() en init) — aquí solo UI/animación.
-   El Modo Torneo está en torneo.js.
    ════════════════════════════════════════════════════════════════════ */
 "use strict";
 
@@ -83,58 +82,7 @@ const Sonido = (() => {
     jingleDerrota:  () => [392, 330, 262, 196].forEach((f, i) => tono(f, 0.25, "sawtooth", 0.2, i * 0.22)),
   };
 
-  /* — música de combate —
-     Si el usuario subió pistas 8-bit a ./musica (combate1..8.mp3/ogg/wav),
-     se reproduce una al azar por pelea (con su crédito en el pie de página).
-     Si no hay archivos, suena el loop chiptune procedural de respaldo. */
-  let pistas = [];           // rutas de archivos disponibles
-  let pistaActual = null;    // HTMLAudioElement en reproducción
-  let fadeTimer = null;      // fundido de volumen en curso
-  const VOL_PISTA = 0.55;
-
-  // fundido de volumen (respeta el mute: con mute activo el volumen queda en 0)
-  let audioEnFundido = null; // visible en estadoMusica() para depuración
-  function fundir(audio, desde, hasta, ms, alTerminar) {
-    if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
-    if (!audio) { if (alTerminar) alTerminar(); return; }
-    const pasos = 18;
-    let i = 0;
-    audioEnFundido = audio;
-    audio.volume = muteado ? 0 : clamp(desde, 0, 1);
-    fadeTimer = setInterval(() => {
-      i++;
-      audio.volume = muteado ? 0 : clamp(desde + (hasta - desde) * (i / pasos), 0, 1);
-      if (i >= pasos) {
-        clearInterval(fadeTimer); fadeTimer = null; audioEnFundido = null;
-        if (alTerminar) alTerminar();
-      }
-    }, ms / pasos);
-  }
-
-  let sfxKoUrl = null;       // efecto de K.O. en archivo (opcional, vía manifiesto)
-
-  async function detectarPistas() {
-    // manifiesto: musica/pistas.json lista los archivos subidos por el usuario
-    try {
-      const r = await fetch("musica/pistas.json");
-      if (!r.ok) return 0;
-      const data = await r.json();
-      pistas = (data.pistas || []).map(nombre => `musica/${nombre}`);
-      sfxKoUrl = data.sfx_ko ? `musica/${data.sfx_ko}` : null;
-    } catch { pistas = []; sfxKoUrl = null; }
-    return pistas.length;
-  }
-
-  // Reproduce el K.O. en archivo si existe; devuelve false para usar el respaldo procedural.
-  function reproducirKO() {
-    if (!sfxKoUrl) return false;
-    if (muteado) return true; // hay archivo pero estamos en silencio: tampoco suena el respaldo
-    const a = new Audio(sfxKoUrl);
-    a.volume = 0.28; // bien atenuado: el clip original viene masterizado muy fuerte
-    a.play().catch(() => {});
-    return true;
-  }
-
+  /* — música de combate: loop chiptune 100% procedural (sin archivos de audio) — */
   const BAJO  = [55, 55, 65.41, 55, 82.41, 55, 65.41, 73.42];
   const LEAD  = [220, 0, 262, 330, 0, 392, 330, 262, 440, 0, 392, 330, 262, 0, 330, 0];
   function iniciarChiptune() {
@@ -151,51 +99,22 @@ const Sonido = (() => {
     }, 125);
   }
 
-  function iniciarMusica() {
-    if (pistas.length) {
-      if (pistaActual) return;
-      pistaActual = new Audio(pistas[Math.floor(Math.random() * pistas.length)]);
-      pistaActual.loop = true;
-      pistaActual.volume = 0;
-      const audio = pistaActual;
-      audio.play()
-        .then(() => fundir(audio, 0, VOL_PISTA, 500))      // entra en fade-in suave
-        .catch(() => { if (pistaActual === audio) { pistaActual = null; iniciarChiptune(); } });
-      return;
-    }
-    iniciarChiptune();
-  }
+  function iniciarMusica() { iniciarChiptune(); }
 
-  // suave=true (K.O.): fade-out de ~700 ms; suave=false: corte inmediato
-  function detenerMusica(suave = true) {
+  function detenerMusica() {
     if (timerMusica) { clearInterval(timerMusica); timerMusica = null; }
-    if (!pistaActual) return;
-    const audio = pistaActual;
-    pistaActual = null; // libre para que la siguiente pelea arranque otra pista
-    if (suave) fundir(audio, audio.volume, 0, 700, () => audio.pause());
-    else { audio.pause(); }
   }
 
   function toggleMute() {
     muteado = !muteado;
     if (master) master.gain.value = muteado ? 0 : 0.32;
-    if (pistaActual) pistaActual.volume = muteado ? 0 : VOL_PISTA;
     return muteado;
   }
 
   // estado para depuración/pruebas
-  function estadoMusica() {
-    return {
-      pistas: pistas.length,
-      pistaSonando: !!(pistaActual && !pistaActual.paused),
-      volumen: pistaActual ? +pistaActual.volume.toFixed(2) : 0,
-      pista: pistaActual ? decodeURIComponent(pistaActual.src.split("/").pop()) : null,
-      fade: audioEnFundido ? +audioEnFundido.volume.toFixed(2) : null,
-      chiptune: !!timerMusica,
-    };
-  }
+  const estadoMusica = () => ({ chiptune: !!timerMusica, muteado });
 
-  return { asegurar, sfx, iniciarMusica, detenerMusica, toggleMute, detectarPistas, estadoMusica, reproducirKO };
+  return { asegurar, sfx, iniciarMusica, detenerMusica, toggleMute, estadoMusica };
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -257,42 +176,16 @@ const SPECS_BANDERA = {
 
 const _cacheBanderas = new Map();
 
-// Camiseta pixel art de un club (36×24, cacheada). Sin escudos ni logos: solo
-// los dos colores propios del club (cuerpo = primario; mangas y cuello = secundario).
-function getCamiseta(eq) {
-  const clave = `club:${eq.code}:${eq.colorPrimario}:${eq.colorSecundario}`;
-  if (_cacheBanderas.has(clave)) return _cacheBanderas.get(clave);
-  const W = 36, H = 24;
-  const cv = document.createElement("canvas");
-  cv.width = W; cv.height = H;
-  const ctx = cv.getContext("2d");
-  const [r, g, b] = hexARgb(eq.colorPrimario);
-  const claro = 0.299 * r + 0.587 * g + 0.114 * b > 110;
-  ctx.fillStyle = claro ? "#24244a" : "#b9b9d6"; // fondo que contrasta con el cuerpo
-  ctx.fillRect(0, 0, W, H);
-  const cuerpo = [11, 5, 14, 19], hombros = [9, 4, 18, 3], mangaI = [4, 5, 7, 8], mangaD = [25, 5, 7, 8];
-  ctx.fillStyle = "#000";
-  for (const [x, y, w, h] of [cuerpo, hombros, mangaI, mangaD]) ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
-  ctx.fillStyle = eq.colorSecundario;
-  for (const [x, y, w, h] of [mangaI, mangaD, hombros]) ctx.fillRect(x, y, w, h);
-  ctx.fillStyle = eq.colorPrimario;
-  ctx.fillRect(...cuerpo);
-  ctx.fillRect(11, 4, 14, 3);
-  ctx.fillStyle = eq.colorSecundario;               // cuello en V
-  ctx.fillRect(15, 4, 6, 1); ctx.fillRect(16, 5, 4, 1); ctx.fillRect(17, 6, 2, 1);
-  ctx.fillStyle = "rgba(0,0,0,0.22)";               // sombra lateral (volumen)
-  ctx.fillRect(22, 7, 3, 17);
-  _cacheBanderas.set(clave, cv);
-  return cv;
-}
-
-// Devuelve un canvas 36×24 con la bandera pixelart del país (cacheado).
-// Acepta el código o el equipo; si el equipo es un club, devuelve su camiseta.
+// Insignia pixel art del equipo (pixelart.js): bandera 24×16 de una selección o
+// escudo original 24×24 de un club. Acepta el código o el equipo. Un código sin
+// matriz cae en la bandera generada de 36×24 de siempre (SPECS_BANDERA).
 function getBandera(code) {
   if (code && typeof code === "object") {
-    if (code.tipo === "club") return getCamiseta(code);
+    if (code.tipo === "club") return PIXELART.escudo(code.code);
     code = code.code;
   }
+  const px = PIXELART.bandera(code);
+  if (px) return px;
   if (_cacheBanderas.has(code)) return _cacheBanderas.get(code);
   const W = 36, H = 24;
   const cv = document.createElement("canvas");
@@ -396,12 +289,31 @@ function dibujarEstrella(ctx, cx, cy, r, color) {
   ctx.closePath(); ctx.fill();
 }
 
-// Pinta la bandera de un país (o la camiseta de un club) en un <canvas> destino (modo pixelado).
+// Pinta la bandera (24×16) o el escudo (24×24, centrado en un lienzo 36×24 para
+// conservar la proporción 3:2 de las cajas) en un <canvas> destino (modo pixelado).
 function pintarBanderaEn(canvasEl, code) {
-  canvasEl.width = 36; canvasEl.height = 24;
+  const src = getBandera(code);
+  const cuadrado = src.width === src.height;
+  canvasEl.width = cuadrado ? 36 : src.width; canvasEl.height = cuadrado ? 24 : src.height;
   const ctx = canvasEl.getContext("2d");
   ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(getBandera(code), 0, 0);
+  ctx.drawImage(src, cuadrado ? 6 : 0, 0);
+}
+
+// Dibuja la insignia a escala entera: bandera 24×16 ×esc en (x, y), o el escudo 24×24
+// a la escala que entre en el mismo alto, centrado en el ancho de la bandera.
+// marco = grosor del marco negro de la bandera (los escudos ya traen su contorno).
+function dibujarInsignia(ctx, eq, x, y, esc, marco = 0) {
+  const src = getBandera(eq);
+  ctx.imageSmoothingEnabled = false;
+  if (src.width === src.height) {
+    const e = Math.max(1, Math.floor((16 * esc) / 24));
+    ctx.drawImage(src, x + (24 * esc - 24 * e) / 2, y + (16 * esc - 24 * e) / 2, 24 * e, 24 * e);
+    return;
+  }
+  const w = 24 * esc, h = 16 * esc; // la bandera de respaldo (36×24) se escala a la misma caja 3:2
+  if (marco) { ctx.fillStyle = "#000"; ctx.fillRect(x - marco, y - marco, w + 2 * marco, h + 2 * marco); }
+  ctx.drawImage(src, x, y, w, h);
 }
 
 /* ════════════════════════════════════════════════════════════════════
@@ -857,8 +769,7 @@ function transicionPixel(accion) {
    ════════════════════════════════════════════════════════════════════ */
 function irAPantalla(nombre) {
   $$(".pantalla").forEach(p => p.classList.toggle("activa", p.id === `pantalla-${nombre}`));
-  const nav = nombre === "torneo" ? "juego" : nombre; // el Modo Torneo vive dentro del MINIJUEGO
-  $$(".nav-btn").forEach(b => b.classList.toggle("activo", b.dataset.pantalla === nav));
+  $$(".nav-btn").forEach(b => b.classList.toggle("activo", b.dataset.pantalla === nombre));
   window.scrollTo(0, 0);
   // si las ruletas giraron (o frenaron) mientras la pantalla estaba oculta,
   // el embudo no se pudo pintar (medidas en 0): re-aplicarlo ya visible
@@ -870,7 +781,6 @@ function irAPantalla(nombre) {
   }
   // el cuadro del modo FIFA solo se anima mientras su pantalla está a la vista
   if (nombre === "fifa") arrancarBucleFifa(); else detenerBucleFifa();
-  if (typeof alCambiarPantallaTorneo === "function") alCambiarPantallaTorneo(nombre);
 }
 
 /* ════════════════════════════════════════════════════════════════════
@@ -885,8 +795,8 @@ const ETIQUETA_RIESGO = [null, "RIESGO LEVE", "RIESGO ALTO"];
 const Juego = {
   ronda: 1,
   caramelos: 0,
-  fase: "start",          // start | selector | ruletas | prediccion | combate | resultado
-  competicion: "mundial", // "champions" (36 clubes) | "mundial" (48 selecciones), elegida en el selector
+  fase: "start",          // start | ruletas | prediccion | combate | resultado
+  competicion: "mundial", // "champions" (36 clubes) | "mundial" (48 selecciones)
   equipoA: null,
   equipoB: null,
   prediccion: null,       // 0 | 1
@@ -964,6 +874,7 @@ function actualizarTablaCampeones(nuevoIdx = -1) {
   const chip = $("#record-inicio");
   chip.classList.toggle("oculto", !lider);
   if (lider) chip.textContent = `👑 RÉCORD DEL DÍA: ${lider.iniciales} — ${lider.caramelos} 🍬`;
+  actualizarRecordInicio();
   $("#banner-demo").textContent = lider
     ? `🕹 MODO DEMO — 👑 RÉCORD: ${lider.iniciales} ${lider.caramelos} 🍬 — ¡TOCA Y SUPÉRALO!`
     : "🕹 MODO DEMO — ¡TOCA LA PANTALLA PARA JUGAR!";
@@ -1026,7 +937,15 @@ function manejarTeclaIniciales(e) {
   renderIniciales();
 }
 
+// RÉCORD DEL DÍA en la pantalla de inicio del juego (diseño 1 · Inicio)
+function actualizarRecordInicio() {
+  const lider = Dia.campeones[0];
+  $("#record-iniciales").textContent = lider ? lider.iniciales : "---";
+  $("#record-racha").textContent = `RACHA ${lider ? lider.racha : Dia.mejorRacha}/3`;
+}
+
 function actualizarMarcadorDia() {
+  actualizarRecordInicio();
   $("#marcador-dia").textContent =
     `HOY: 🎯 ${Dia.aciertos}/${Dia.predicciones} aciertos · 🏆 ${Dia.victoriasTotales} ` +
     `victoria${Dia.victoriasTotales === 1 ? "" : "s"} totales · 🍬 ${Dia.caramelos} caramelos repartidos · ` +
@@ -1055,16 +974,17 @@ function iniciarDemo() {
   // jamás interrumpir acción en curso (ruletas girando, combate) ni un panel
   // abierto: re-armar el reloj y esperar. Solo se entra desde pantallas
   // "quietas": inicio, timeline, start, predicción abandonada o resultado.
-  const panelAbierto = ["#panel-matematica", "#panel-cromo", "#panel-perfiles", "#panel-iniciales"]
+  const panelAbierto = ["#panel-matematica", "#panel-cromo", "#panel-perfiles", "#panel-iniciales", "#panel-top", "#modal-datos"]
     .some(s => { const el = $(s); return el && el.classList.contains("activa"); });
   const accionEnCurso = !Juego.demo &&
     ((Juego.fase === "combate" && Combate.activo) || (Juego.fase === "ruletas" && Ruletas.girando));
   // tampoco se corta el modo FIFA mientras una ronda se anima o hay un partido abierto
   const fifaOcupado = Fifa.activo && (Fifa.anim || Fifa.panel);
-  // ni el Modo Torneo mientras juega (AUTO, ronda animándose, panel abierto o pelea de exhibición)
-  const torneoOcupado = typeof torneoOcupadoParaDemo === "function" && torneoOcupadoParaDemo();
+  // ni una pelea de exhibición (final del Modo Admin)
   const exhibicionEnCurso = Juego.exhibicion && Juego.fase === "combate" && Combate.activo;
-  if (accionEnCurso || panelAbierto || fifaOcupado || torneoOcupado || exhibicionEnCurso) {
+  // ni el Modo Admin: es del operador y su torneo sigue a medias
+  const enAdmin = Juego.fase === "admin" || !!Juego.exhibicion;
+  if (accionEnCurso || panelAbierto || fifaOcupado || exhibicionEnCurso || enAdmin) {
     programarDemo();
     return;
   }
@@ -1095,7 +1015,8 @@ function salirDemo() {
 
 function setFase(nombre) {
   Juego.fase = nombre;
-  ["start", "selector", "ruletas", "combate", "resultado"].forEach(f => {
+  $("#escenario").dataset.fase = nombre;
+  ["start", "seleccion", "admin", "ruletas", "combate", "resultado"].forEach(f => {
     const el = $(`#fase-${f}`);
     if (el) el.classList.toggle("activa", f === nombre || (nombre === "prediccion" && f === "ruletas") ||
       (nombre === "resultado" && f === "combate")); // el combate queda de fondo bajo el resultado
@@ -1122,7 +1043,14 @@ const Ruletas = {
   detenidas: [false, false],
   anims: [],
   y: [0, 0], // último desplazamiento aplicado por lado (para re-pintar el embudo)
+  giro: 0,   // número de giro vigente: uno viejo (demo cortado) ya no toca la fase
 };
+
+// Anula el giro en curso: sus callbacks pendientes ya no muestran la predicción.
+function cancelarRuletas() {
+  Ruletas.giro++;
+  Ruletas.girando = false;
+}
 
 function construirTira(ventanaEl, equipoObjetivo) {
   const tira = ventanaEl.querySelector(".ruleta-tira");
@@ -1179,9 +1107,11 @@ function aplicarEscalera(ventanaEl, lado, yScroll) {
 
 function girarRuleta(ventanaEl, lado, idxObjetivo, duracion, alTerminar) {
   const tira = ventanaEl.querySelector(".ruleta-tira");
+  const giro = Ruletas.giro;
   let celdaH = 0, destinoY = 0, t0 = null;
   let ultimaCelda = -1;
   function paso(ahora) {
+    if (giro !== Ruletas.giro) return; // giro anulado
     if (t0 === null) {
       // medir recién en el primer frame con la pantalla visible: si el round
       // arrancó con el juego oculto (nav en otra pestaña), las medidas dan 0
@@ -1208,6 +1138,7 @@ function girarRuleta(ventanaEl, lado, idxObjetivo, duracion, alTerminar) {
 function iniciarRuletas() {
   Juego.exhibicion = null; // una pelea de exhibición del Modo Torneo nunca sigue en la escalera
   $("#fase-resultado").classList.remove("exhibicion");
+  $("#fase-ruletas").classList.remove("leyenda");
   setFase("ruletas");
   actualizarHUD();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1234,11 +1165,11 @@ function iniciarRuletas() {
 
   Juego.equipoA = a; Juego.equipoB = b;
   Juego.prediccion = null; Juego.resultado = null;
-  $("#comp-chip").textContent = `${Juego.competicion === "champions" ? "⭐" : "🌎"} ${COMPETICIONES[Juego.competicion].nombre} · ${COMPETICIONES[Juego.competicion].equipos}`;
   Juego.apuestaExacta = [null, null];
   actualizarApuestaExacta();
   $("#zona-extra-prediccion").classList.add("oculto");
 
+  cancelarRuletas();
   Ruletas.girando = true;
   Ruletas.detenidas = [false, false];
 
@@ -1248,7 +1179,9 @@ function iniciarRuletas() {
   aplicarEscalera($("#ruleta-a"), 0, 0);
   aplicarEscalera($("#ruleta-b"), 1, 0);
 
+  const giro = Ruletas.giro;
   requestAnimationFrame(() => {
+    if (giro !== Ruletas.giro) return; // anulado antes del primer cuadro
     girarRuleta($("#ruleta-a"), 0, idxA, 2400, () => ruletaDetenida(0));
     girarRuleta($("#ruleta-b"), 1, idxB, 3200, () => ruletaDetenida(1));
   });
@@ -1260,7 +1193,8 @@ function ruletaDetenida(lado) {
   if (Ruletas.detenidas[0] && Ruletas.detenidas[1]) {
     Ruletas.girando = false;
     $("#vs-centro").classList.add("golpe");
-    setTimeout(mostrarPrediccion, 420);
+    const giro = Ruletas.giro;
+    setTimeout(() => { if (giro === Ruletas.giro) mostrarPrediccion(); }, 420);
   }
 }
 
@@ -1320,8 +1254,8 @@ function mostrarPrediccion() {
 /* — apuesta opcional de marcador exacto (+1 caramelo si la clava) — */
 function actualizarApuestaExacta() {
   const [ga, gb] = Juego.apuestaExacta || [null, null];
-  $("#goles-apuesta-a").textContent = ga == null ? "–" : ga;
-  $("#goles-apuesta-b").textContent = gb == null ? "–" : gb;
+  $("#goles-apuesta-a").textContent = ga == null ? "-" : ga;
+  $("#goles-apuesta-b").textContent = gb == null ? "-" : gb;
 }
 
 function ajustarApuesta(eq, d) {
@@ -1337,78 +1271,6 @@ function elegirPrediccion(lado) {
   Juego.prediccion = lado;
   Sonido.sfx.seleccion();
   transicionPixel(iniciarCombate);
-}
-
-/* ════════════════════════════════════════════════════════════════════
-   SELECTOR — START → competición (Champions / Mundial) → modo (Apuesta / Torneo)
-   ════════════════════════════════════════════════════════════════════ */
-// Rondas ya jugadas en la realidad (para rotular "DESDE HOY" / "MUNDIAL REAL")
-function resumenReal(comp) {
-  if (comp === "champions") {
-    const jug = CALENDARIO_UCL.partidos.filter(p => p.estado === "jugado");
-    const jornadas = new Set(jug.filter(p => p.fase === "liga").map(p => p.jornada));
-    const n = jornadas.size;
-    return {
-      boton: "DESDE HOY",
-      texto: n ? `DESDE HOY: las jornadas 1–${n} son reales (fijas) y se simula lo pendiente`
-               : "DESDE HOY: aún no hay partidos reales; se simula todo",
-    };
-  }
-  const ps = PARAMS.mundial.torneo?.partidos ?? [];
-  const jug = ps.filter(p => p.estado === "jugado").length;
-  const todo = ps.length > 0 && jug === ps.length;
-  return {
-    boton: todo ? "MUNDIAL REAL" : "DESDE HOY",
-    texto: todo ? `MUNDIAL REAL: repite los ${jug} partidos reales del Mundial 2026, ronda a ronda`
-                : `DESDE HOY: ${jug} partidos reales fijos y se simula lo pendiente`,
-  };
-}
-
-function mostrarSelector(paso = "comp") {
-  Juego.exhibicion = null;
-  $("#fase-resultado").classList.remove("exhibicion");
-  setFase("selector");
-  $("#selector-paso-comp").classList.toggle("oculto", paso !== "comp");
-  $("#selector-paso-modo").classList.toggle("oculto", paso !== "modo");
-  if (paso === "modo") {
-    const c = Juego.competicion, C = COMPETICIONES[c], real = resumenReal(c);
-    $("#selector-modo-titulo").textContent = `${C.nombre} · ELIGE EL MODO`;
-    $("#btn-torneo-hoy").textContent = real.boton;
-    $("#sel-detalle-torneo").innerHTML = `${real.texto}<br>DESDE CERO: ${c === "champions"
-      ? "las 8 jornadas, el playoff y las eliminatorias, todo simulado" : "los 104 partidos simulados"}`;
-    $("#sel-detalle-apuesta").textContent = `Las ruletas eligen 2 de los ${C.equipos.toLowerCase()}: predice, pelea y dobla tus caramelos (1 → 2 → 4)`;
-    // mientras se elige el modo, el Web Worker del Modo Torneo ya va calentando (torneo.js)
-    if (typeof precalentarMontecarlo === "function") precalentarMontecarlo(c);
-  }
-  requestAnimationFrame(() => {
-    const destino = paso === "comp" ? $(`.carta-modo[data-comp="${Juego.competicion}"]`) : $('.carta-modo[data-modo="apuesta"]');
-    if (destino) destino.focus();
-  });
-}
-
-function elegirModo(modo, desde) {
-  Sonido.asegurar(); Sonido.sfx.seleccion();
-  if (modo === "apuesta") transicionPixel(() => { reiniciarJuego(); iniciarRuletas(); });
-  else transicionPixel(() => abrirTorneo(Juego.competicion, desde || "hoy")); // torneo.js
-}
-
-// ←/→ recorren las opciones visibles; ENTER/ESPACIO elige; ESC vuelve atrás
-function manejarTeclaSelector(e) {
-  const botones = $$(".selector-paso:not(.oculto) .carta-modo[data-comp], .selector-paso:not(.oculto) [data-modo]");
-  if (!botones.length) return;
-  const i = botones.indexOf(document.activeElement);
-  if (e.code === "ArrowRight" || e.code === "ArrowDown" || e.code === "ArrowLeft" || e.code === "ArrowUp") {
-    e.preventDefault();
-    const d = e.code === "ArrowRight" || e.code === "ArrowDown" ? 1 : -1;
-    botones[(i + d + botones.length) % botones.length].focus();
-    Sonido.sfx.tick();
-  } else if (e.code === "Space" || e.code === "Enter") {
-    e.preventDefault();
-    (i >= 0 ? botones[i] : botones[0]).click();
-  } else if (e.code === "Escape") {
-    e.preventDefault();
-    if ($("#selector-paso-modo").classList.contains("oculto")) setFase("start"); else mostrarSelector("comp");
-  }
 }
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1959,8 +1821,8 @@ function actualizarCombate(dt, ahora) {
         caido.dy = 0; caido.herido = 0;
         Combate.proyectiles = [];
         // K.O.: archivo del usuario si existe; si no, el respaldo procedural
-        if (!Sonido.reproducirKO()) { Sonido.sfx.ko(); Sonido.sfx.koGolpe(); }
-        Sonido.detenerMusica(); // la pista sale con fade-out, no de golpe
+        Sonido.sfx.ko(); Sonido.sfx.koGolpe();
+        Sonido.detenerMusica();
       }
       caido.rot = lerp(0, (paso.lado === 0 ? -1 : 1) * Math.PI / 2, easeOutCubic(clamp(t / 380, 0, 1)));
       caido.frame = "hit";
@@ -2268,13 +2130,18 @@ function dibujarHUD(ctx, ahora) {
   barra(58, Combate.hpVis[0], Combate.hp[0], false);
   barra(W - 58 - anchoBarra, Combate.hpVis[1], Combate.hp[1], true);
 
-  // nombres + banderitas + goles
+  // nombres + banderitas + goles (bandera 24×16 ×1 en y = 42; el escudo 24×24, en el mismo sitio)
+  const insigniaHUD = (eq, x) => {
+    const src = getBandera(eq);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(src, x, 42, 24, src.height === 24 ? 24 : 16);
+  };
   ctx.font = "900 13px Consolas, monospace";
   ctx.fillStyle = "#fff"; ctx.textAlign = "left";
-  ctx.drawImage(getBandera(A.eq), 20, y + alto + 6, 21, 14);
+  insigniaHUD(A.eq, 20);
   ctx.fillText(`${A.eq.nombre.toUpperCase()}  ⚽${Combate.goles[0]}`, 46, y + alto + 17);
   ctx.textAlign = "right";
-  ctx.drawImage(getBandera(B.eq), W - 41, y + alto + 6, 21, 14);
+  insigniaHUD(B.eq, W - 44);
   ctx.fillText(`⚽${Combate.goles[1]}  ${B.eq.nombre.toUpperCase()}`, W - 46, y + alto + 17);
 
   // reloj central
@@ -2294,11 +2161,13 @@ function dibujarHUD(ctx, ahora) {
     ctx.font = "900 10px Consolas, monospace";
     ctx.textAlign = Juego.prediccion === 0 ? "left" : "right";
     const xTxt = Juego.prediccion === 0 ? 22 : W - 22;
+    // bajo la bandera (16 px) o el escudo (24 px, que termina en y = 66)
+    const yAp = pred.eq.tipo === "club" ? 76 : 66;
     ctx.fillStyle = "#3affd0";
-    ctx.fillText("▲ TU APUESTA", xTxt, 66);
+    ctx.fillText("▲ TU APUESTA", xTxt, yAp);
     if (riesgoTxt && !Juego.esLeyenda) {
       ctx.fillStyle = Juego.ronda === 3 ? "#ff5a5a" : "#ffc24a";
-      ctx.fillText("⚠ " + riesgoTxt, xTxt, 78);
+      ctx.fillText("⚠ " + riesgoTxt, xTxt, yAp + 12);
     }
   }
 }
@@ -2312,6 +2181,10 @@ function dibujarIntro(ctx, t) {
   }
   if (t > 150 && t < 1350) dibujarTextoGigante(ctx, "¡PELEA!", null, "#ff2e63");
 }
+
+// rótulo VS del diseño (docs/diseno, asset 45ffa3: 72×40)
+const IMG_VS = new Image();
+IMG_VS.src = "img/vs.png";
 
 // Pantalla VS ceremonial: banderas y peleadores entran, el VS estalla al centro
 function dibujarPantallaVS(ctx, t) {
@@ -2329,24 +2202,31 @@ function dibujarPantallaVS(ctx, t) {
   const p1 = easeOutCubic(clamp(t / 450, 0, 1));        // banderas
   const p2 = easeOutCubic(clamp((t - 220) / 500, 0, 1)); // peleadores
 
-  // banderas gigantes deslizándose desde los lados
+  // banderas ×7 (168×112, marco negro de 5 px) o escudos ×5 (120×120) deslizándose desde los lados
   const fw = 168, fh = 112, fy = 44;
   const fxA = lerp(-fw - 40, 54, p1);
   const fxB = lerp(W + 40, W - 54 - fw, p1);
-  ctx.fillStyle = "#000";
-  ctx.fillRect(fxA - 5, fy - 5, fw + 10, fh + 10);
-  ctx.fillRect(fxB - 5, fy - 5, fw + 10, fh + 10);
-  ctx.drawImage(getBandera(A.eq), fxA, fy, fw, fh);
-  ctx.drawImage(getBandera(B.eq), fxB, fy, fw, fh);
+  const insigniaVS = (eq, fx) => {
+    if (eq.tipo === "club") {
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(getBandera(eq), fx + 24, 40, 120, 120);
+    } else dibujarInsignia(ctx, eq, fx, fy, 7, 5);
+  };
+  insigniaVS(A.eq, fxA);
+  insigniaVS(B.eq, fxB);
 
-  // nombres bajo cada bandera
-  ctx.textAlign = "center";
-  ctx.font = "900 17px Consolas, monospace";
-  const nomY = fy + fh + 24;
-  ctx.fillStyle = "#000"; ctx.fillText(A.eq.nombre.toUpperCase(), fxA + fw / 2 + 2, nomY + 2);
-  ctx.fillStyle = "#fff"; ctx.fillText(A.eq.nombre.toUpperCase(), fxA + fw / 2, nomY);
-  ctx.fillStyle = "#000"; ctx.fillText(B.eq.nombre.toUpperCase(), fxB + fw / 2 + 2, nomY + 2);
-  ctx.fillStyle = "#fff"; ctx.fillText(B.eq.nombre.toUpperCase(), fxB + fw / 2, nomY);
+  ctx.save();
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  const textoSombra = (txt, x, y, px, color, sombra) => {
+    ctx.font = `${px}px 'Mundial Pixel', 'Press Start 2P', monospace`;
+    ctx.fillStyle = "#000"; ctx.fillText(txt, x + sombra, y + sombra);
+    ctx.fillStyle = color; ctx.fillText(txt, x, y);
+  };
+  // nombres bajo cada insignia (16 px, sombra de 2 px)
+  const nombreVS = (eq) => (eq.corto || eq.nombre).toUpperCase();
+  textoSombra(nombreVS(A.eq), fxA + fw / 2, 173, 16, "#fff", 2);
+  textoSombra(nombreVS(B.eq), fxB + fw / 2, 173, 16, "#fff", 2);
+  ctx.restore();
 
   // peleadores gigantes encarándose
   const esc = 6, pw = SPRITE_W * esc, ph = SPRITE_H * esc;
@@ -2357,23 +2237,22 @@ function dibujarPantallaVS(ctx, t) {
   ctx.drawImage(getSprite("idle", B.pal.c1, B.pal.c2), -pw / 2, H - ph - 4, pw, ph);
   ctx.restore();
 
-  // cabecera de ronda
-  ctx.font = "900 13px Consolas, monospace";
-  ctx.fillStyle = "#3affd0";
-  ctx.fillText(Combate.modoInca ? "🛕 DUELO DE LEYENDA" : `PELEA ${Juego.ronda} DE 3`, W / 2, 26);
+  ctx.save();
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  // cabecera de ronda (cian, 8 px)
+  textoSombra(Combate.modoInca ? "DUELO DE LEYENDA" : `PELEA ${Juego.ronda} DE 3`, W / 2, 16, 8, "#29d3ff", 1);
+  ctx.restore();
 
-  // VS estallando al centro
-  if (t > 650) {
+  // rótulo VS (img/vs.png ×3 = 216×120 en (212, 200)) estallando al centro
+  if (t > 650 && IMG_VS.complete && IMG_VS.naturalWidth) {
     const pv = clamp((t - 650) / 250, 0, 1);
     const escVS = 3.2 - 2.2 * easeOutCubic(pv);
     ctx.save();
-    ctx.translate(W / 2, 206);
+    ctx.imageSmoothingEnabled = false;
+    ctx.translate(W / 2, 260);
     ctx.scale(escVS, escVS);
     ctx.globalAlpha = Math.min(1, pv * 2.5);
-    ctx.font = "900 64px Consolas, monospace";
-    ctx.fillStyle = "#000"; ctx.fillText("VS", 5, 5);
-    ctx.fillStyle = "#ff2e63"; ctx.fillText("VS", 2, 2);
-    ctx.fillStyle = "#ffd400"; ctx.fillText("VS", 0, 0);
+    ctx.drawImage(IMG_VS, -108, -60, 216, 120);
     ctx.restore();
   }
   // flash del estallido
@@ -2381,11 +2260,13 @@ function dibujarPantallaVS(ctx, t) {
     ctx.fillStyle = `rgba(255,255,255,${0.65 * (1 - (t - 650) / 230)})`;
     ctx.fillRect(-14, -14, W + 28, H + 28);
   }
-  // invitación parpadeante
-  if (t > 1500 && Math.floor(t / 300) % 2 === 0) {
-    ctx.font = "900 13px Consolas, monospace";
-    ctx.fillStyle = "#fff";
-    ctx.fillText("¡QUE COMIENCE EL DUELO!", W / 2, H - 12);
+  // invitación parpadeante (parpadeo del diseño: 800 ms, opacidad 0,35 la mitad del ciclo)
+  if (t > 1500) {
+    ctx.save();
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.globalAlpha = Math.floor((t - 1500) / 400) % 2 === 0 ? 1 : 0.35;
+    textoSombra("¡QUE COMIENCE EL DUELO!", W / 2, 342, 8, "#fff", 1);
+    ctx.restore();
   }
 }
 
@@ -2419,7 +2300,9 @@ function dibujarPenales(ctx, paso) {
     const goles = lado === 0 ? paso.p1 : paso.p2;
     ctx.font = "900 14px Consolas, monospace"; ctx.textAlign = "left";
     ctx.fillStyle = "#fff";
-    ctx.drawImage(getBandera(eq), 90, yF - 12, 21, 14);
+    const ins = getBandera(eq);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(ins, 90, ins.height === 24 ? yF - 18 : yF - 14, 24, ins.height);
     ctx.fillText(eq.nombre.toUpperCase().slice(0, 14), 118, yF);
     ctx.textAlign = "right"; ctx.font = "900 20px Consolas, monospace";
     for (let r = 0; r < paso.n; r++) {
@@ -2475,7 +2358,8 @@ function dibujarKO(ctx, paso) {
 /* ════════════════════════════════════════════════════════════════════
    CELEBRACIÓN DE VICTORIA TOTAL — podio, copa, fuegos y lluvia dulce
    ════════════════════════════════════════════════════════════════════ */
-function iniciarCelebracion(alTerminar) {
+// textos = { titulo, sub } para la final del Modo Admin; sin textos, la escalera de caramelos.
+function iniciarCelebracion(alTerminar, textos = null) {
   const cv = $("#lienzo-combate");
   const ctx = cv.getContext("2d");
   const { W, H, SUELO } = LIENZO;
@@ -2579,12 +2463,14 @@ function iniciarCelebracion(alTerminar) {
     ctx.fillStyle = "#fff8d0"; ctx.fillRect(px - 9, cy + 2, 4, 7);
 
     // títulos
+    const tit = textos ? textos.titulo : "¡CAMPEÓN DE LA ESCALERA!";
+    const sub = textos ? textos.sub : `${ganador.eq.nombre.toUpperCase()} · 🍬 × 4`;
     ctx.font = "900 30px Consolas, monospace";
-    ctx.fillStyle = "#000"; ctx.fillText("¡CAMPEÓN DE LA ESCALERA!", W / 2 + 3, 53);
-    ctx.fillStyle = "#ffd400"; ctx.fillText("¡CAMPEÓN DE LA ESCALERA!", W / 2, 50);
+    ctx.fillStyle = "#000"; ctx.fillText(tit, W / 2 + 3, 53);
+    ctx.fillStyle = "#ffd400"; ctx.fillText(tit, W / 2, 50);
     ctx.font = "900 16px Consolas, monospace";
     ctx.fillStyle = "#fff";
-    ctx.fillText(`${ganador.eq.nombre.toUpperCase()} · 🍬 × 4`, W / 2, 78);
+    ctx.fillText(sub, W / 2, 78);
 
     if (t < 4600) requestAnimationFrame(ciclo);
     else alTerminar();
@@ -2661,7 +2547,8 @@ function finalDelCombate() {
       titulo.className = "res-titulo gana";
       caramelos.textContent = `🍬 Bote actual: ${Juego.caramelos} caramelo${Juego.caramelos > 1 ? "s" : ""} — si sigues, doblas… o pierdes todo${notaExacta}`;
       boton.textContent = `SIGUIENTE PELEA ▶ (RONDA ${Juego.ronda + 1}/3)`;
-      boton.onclick = () => transicionPixel(() => { Juego.ronda++; actualizarHUD(); iniciarRuletas(); });
+      // la siguiente pelea se elige en la rejilla; el demo sigue con las ruletas
+      boton.onclick = () => transicionPixel(() => { Juego.ronda++; actualizarHUD(); Juego.demo ? iniciarRuletas() : mostrarSeleccion(); });
       // opción de asegurar el bote y empezar de cero
       btnRetiro.innerHTML = `💰<br>RETIRARSE<br>CON ${Juego.caramelos} 🍬`;
       btnRetiro.classList.remove("oculto");
@@ -2715,6 +2602,12 @@ function verEnPelea(res, info) {
 function finalExhibicion() {
   Combate.activo = false;
   const res = Juego.resultado, ex = Juego.exhibicion;
+  // la final del Modo Admin pasa primero por la celebración de siempre (copa, cohetes, confeti dulce)
+  if (ex.celebrar && res.ganadorIdx != null && !Combate.celebrado) {
+    Combate.celebrado = true;
+    iniciarCelebracion(finalExhibicion, ex.celebrar);
+    return;
+  }
   const titulo = $("#res-titulo");
   titulo.textContent = res.ganadorIdx == null ? "¡EMPATE!" : `¡GANA ${res.ganador.nombre.toUpperCase()}!`;
   titulo.className = "res-titulo gana";
@@ -2738,6 +2631,7 @@ function finalExhibicion() {
 }
 
 function reiniciarJuego() {
+  cancelarRuletas(); // p. ej. el demo cortado a mitad de giro
   Juego.ronda = 1;
   Juego.caramelos = 0;
   actualizarHUD();
@@ -2976,12 +2870,9 @@ function generarCromo() {
   ctx.fillText(`★ CROMO DE COMBATE · ${COMPETICIONES[Juego.competicion].nombre} ★`, cw / 2, 98);
 
   // banderas y nombres
-  const fw = 150, fh = 100, fy = 122;
-  ctx.fillStyle = "#000";
-  ctx.fillRect(46, fy - 4, fw + 8, fh + 8);
-  ctx.fillRect(cw - 50 - fw - 4, fy - 4, fw + 8, fh + 8);
-  ctx.drawImage(getBandera(a), 50, fy, fw, fh);
-  ctx.drawImage(getBandera(b), cw - 50 - fw, fy, fw, fh);
+  const fw = 144, fh = 96, fy = 122;
+  dibujarInsignia(ctx, a, 50, fy, 6, 4);
+  dibujarInsignia(ctx, b, cw - 50 - fw, fy, 6, 4);
   ctx.font = "900 36px Consolas, monospace";
   ctx.fillStyle = "#000"; ctx.fillText("VS", cw / 2 + 2, fy + 64);
   ctx.fillStyle = "#ff2e63"; ctx.fillText("VS", cw / 2, fy + 62);
@@ -3581,8 +3472,9 @@ function dibujarCajaFifa(ctx, caja, eq, o) {
     return;
   }
 
-  ctx.drawImage(getBandera(eq), x + 6, y + 6, 21, 14);
-  ctx.strokeStyle = "#000"; ctx.lineWidth = 1; ctx.strokeRect(x + 6, y + 6, 21, 14);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(getBandera(eq), x + 5, y + 5, 24, 16);
+  ctx.strokeStyle = "#000"; ctx.lineWidth = 1; ctx.strokeRect(x + 4.5, y + 4.5, 25, 17);
 
   ctx.fillStyle = o.texto || "#e8e8f0"; ctx.textAlign = "left";
   ctx.font = "900 13px Consolas, monospace";
@@ -3638,6 +3530,7 @@ function dibujarCampeonFifa(ctx, ahora) {
   ctx.textAlign = "center"; ctx.fillStyle = "#ffd400";
   ctx.font = "900 13px Consolas, monospace";
   ctx.fillText("★ CAMPEÓN DEL MUNDO ★", x + w / 2, y + 22);
+  ctx.imageSmoothingEnabled = false;
   ctx.drawImage(getBandera(eq), x + w / 2 - 24, y + 30, 48, 32);
   ctx.strokeStyle = "#000"; ctx.lineWidth = 2;
   ctx.strokeRect(x + w / 2 - 24, y + 30, 48, 32);
@@ -3725,7 +3618,6 @@ function abrirPartidoFifa(p) {
   $("#partido-eventos").innerHTML = "";
   $("#partido-pie").innerHTML = "";
   $("#partido-reloj").textContent = "0'";
-  $("#partido-pelea").classList.add("oculto"); // "ver en pelea" es del Modo Torneo
   $("#partido-cerrar").textContent = "VOLVER AL CUADRO";
   $("#panel-partido").classList.add("activa");
 
@@ -3822,40 +3714,24 @@ async function leerArchivo(url) {
   return r;
 }
 
-// Confederación (liga de params_mundial) → clave de ARENAS
+// Confederación (datos/mundial2026.json) → clave de ARENAS
 const CONF_ARENA = { UEFA: "UEFA", CONMEBOL: "CONMEBOL", CONCACAF: "Concacaf", CAF: "CAF", AFC: "AFC", OFC: "OFC" };
 
-// 36 clubes de params_ucl.json: código de 3 letras y colores propios (sin escudos).
-// gfEsperados/gcEsperados = goles a favor/en contra esperados contra un rival promedio (panel
-// de Motor2 en el estado inicial, sin sorteo de incertidumbre); elo = Elo de los params.
-// (No se llaman ataque/defensa: Motor2 leería un objeto con esos campos como parámetros explícitos.)
-function construirClubes(p, calendario) {
-  const panel = Motor2.torneoUCL.crear(p, calendario, { desde: "cero", semilla: 1, incertidumbre: false }).estado().equipos;
-  return Object.entries(p.equipos).map(([id, e]) => ({
-    id, tipo: "club", nombre: e.nombre, code: e.codigo, pais: e.pais, confederacion: "UEFA", grupo: null,
-    colorPrimario: e.colores?.[0] ?? "#cccccc", colorSecundario: e.colores?.[1] ?? "#333333",
-    elo: e.elo, gfEsperados: panel[id].ataque, gcEsperados: panel[id].defensa,
+// Equipos del juego desde datos/ucl2026.json (36 clubes) o datos/mundial2026.json (48 selecciones),
+// generados con herramientas/generar_datos.mjs desde los params de Motor2.
+// gfEsperados/gcEsperados = λ de goles a favor/en contra contra un rival promedio (campos "ataque" y
+// "defensa" del JSON; aquí no se llaman así porque Motor2 leería un objeto con esos campos como
+// parámetros explícitos). forma = últimos 5 resultados a 90' (V/E/D).
+function construirEquipos(d, tipo) {
+  return d.equipos.map((e) => ({
+    id: e.id, tipo, nombre: e.nombre, corto: e.corto, code: e.codigo, pais: e.pais ?? null,
+    confederacion: tipo === "club" ? "UEFA" : (CONF_ARENA[e.confederacion] ?? "UEFA"),
+    grupo: e.grupo ?? null, bombo: e.bombo ?? null, anfitrion: !!e.anfitrion,
+    colorPrimario: e.colores[0], colorSecundario: e.colores[1],
+    elo: e.elo, gfEsperados: e.ataque, gcEsperados: e.defensa, forma: e.forma ?? "",
   }));
 }
-
-// 48 selecciones de params_mundial.json; los colores de uniforme y la bandera salen de
-// selecciones_mundial2026.json (mismo código FIFA); el grupo, de params.torneo.
-function construirSelecciones(p, json) {
-  const v1 = new Map(json.map(s => [s.code, s]));
-  const grupoDe = {};
-  for (const [g, ids] of Object.entries(p.torneo?.grupos ?? {})) for (const id of ids) grupoDe[id] = g;
-  const panel = Motor2.torneoMundial.crear(p, null, { desde: "cero", semilla: 1, incertidumbre: false }).estado().equipos;
-  return Object.entries(p.equipos).map(([id, e]) => {
-    const s = v1.get(e.codigo) || {};
-    return {
-      id, tipo: "seleccion", nombre: e.nombre, code: e.codigo,
-      confederacion: CONF_ARENA[e.liga] || s.confederacion || "UEFA", grupo: grupoDe[id] ?? s.grupo ?? null,
-      colorPrimario: e.colores?.[0] ?? s.colorPrimario ?? "#cccccc",
-      colorSecundario: e.colores?.[1] ?? s.colorSecundario ?? "#333333",
-      elo: e.elo, gfEsperados: panel[id].ataque, gcEsperados: panel[id].defensa,
-    };
-  });
-}
+let DATOS = { champions: null, mundial: null };
 
 async function init() {
   // Motor2 (ES module) desde la copia fijada motor2/ (import dinámico: app.js sigue siendo un script clásico)
@@ -3863,26 +3739,18 @@ async function init() {
   const respuesta = await leerArchivo("selecciones_mundial2026.json");
   SERVIDOR_GUARDA = respuesta.headers.has("x-servidor-feria");
   const data = await respuesta.json();
-  const [pUcl, calUcl, pMundial] = await Promise.all(
-    ["motor2/datos/params_ucl.json", "motor2/datos/calendario_ucl.json", "motor2/datos/params_mundial.json"]
+  const [pUcl, calUcl, pMundial, dUcl, dMundial] = await Promise.all(
+    ["motor2/datos/params_ucl.json", "motor2/datos/calendario_ucl.json", "motor2/datos/params_mundial.json",
+     "datos/ucl2026.json", "datos/mundial2026.json"]
       .map(u => leerArchivo(u).then(r => r.json())));
   PARAMS.champions = pUcl; PARAMS.mundial = pMundial; CALENDARIO_UCL = calUcl;
-  EQUIPOS.champions = construirClubes(pUcl, calUcl);
-  EQUIPOS.mundial = construirSelecciones(pMundial, data.selecciones);
+  DATOS = { champions: dUcl, mundial: dMundial };
+  EQUIPOS.champions = construirEquipos(dUcl, "club");
+  EQUIPOS.mundial = construirEquipos(dMundial, "seleccion");
   EXTRAS = (data.extras || []).map(e => ({ ...e, tipo: "seleccion" }));
   elegirCompeticion("mundial");
 
-  // música externa (covers 8-bit subidos por el usuario a ./musica)
-  Sonido.detectarPistas().then(n => {
-    if (n > 0) {
-      const pie = $("#pie-musica");
-      pie.classList.add("credito-capcom");
-      pie.textContent = "🎵 Música de combate: temas de Street Fighter® en versión 8-bit — © CAPCOM Co., Ltd. " +
-        "Uso exclusivamente educativo y sin fines de lucro; todos los derechos de las melodías pertenecen a sus titulares.";
-    }
-  });
-
-  // banderitas y camisetas decorativas del hero (las dos competiciones)
+  // banderas y escudos decorativos del hero (las dos competiciones)
   const cont = $("#hero-banderitas");
   const barajar = (arr, n) => [...arr].sort(() => Math.random() - 0.5).slice(0, n);
   const muestra = barajar([...barajar(EQUIPOS.mundial, 8), ...barajar(EQUIPOS.champions, 6)], 14);
@@ -3932,13 +3800,10 @@ async function init() {
       else if ((e.code === "Space" || e.code === "Enter") && !panelPartido) { e.preventDefault(); $("#fifa-siguiente").click(); }
       return;
     }
-    if ($("#pantalla-torneo").classList.contains("activa")) { manejarTeclaTorneo(e); return; }
     const enJuego = $("#pantalla-juego").classList.contains("activa");
     if (!enJuego) return;
-    if (Juego.fase === "selector") { manejarTeclaSelector(e); return; }
     if (e.code === "Space" || e.code === "Enter") {
-      if ($("#fase-start").classList.contains("activa")) { e.preventDefault(); $("#btn-start").click(); }
-      else if ($("#fase-resultado").classList.contains("activa")) { e.preventDefault(); $("#btn-continuar").click(); }
+      if ($("#fase-resultado").classList.contains("activa")) { e.preventDefault(); $("#btn-continuar").click(); }
     } else if (e.code === "ArrowLeft" && Juego.fase === "prediccion") {
       e.preventDefault(); Sonido.asegurar(); elegirPrediccion(0);
     } else if (e.code === "ArrowRight" && Juego.fase === "prediccion") {
@@ -3959,21 +3824,6 @@ async function init() {
     }
   });
 
-  // minijuego: START → competición → modo
-  $("#btn-start").addEventListener("click", () => {
-    Sonido.asegurar(); Sonido.sfx.seleccion();
-    transicionPixel(() => mostrarSelector("comp"));
-  });
-  $$("[data-comp]").forEach(b => b.addEventListener("click", () => {
-    Sonido.asegurar(); Sonido.sfx.seleccion();
-    elegirCompeticion(b.dataset.comp);
-    mostrarSelector("modo");
-  }));
-  $$("[data-modo]").forEach(b => b.addEventListener("click", (e) => {
-    e.stopPropagation();
-    elegirModo(b.dataset.modo, b.dataset.desde);
-  }));
-  $("#selector-volver").addEventListener("click", () => { Sonido.sfx.bloqueo(); mostrarSelector("comp"); });
   $("#carta-a").addEventListener("click", () => elegirPrediccion(0));
   $("#carta-b").addEventListener("click", () => elegirPrediccion(1));
   $("#ruleta-a").addEventListener("click", () => elegirPrediccion(0));
@@ -4073,6 +3923,7 @@ async function init() {
 
   actualizarMarcadorDia();
   actualizarHUD();
+  iniciarArcade(); // arcade.js: escenario, INICIO, selección
   window.__mfListo = true; // señal para las pruebas automáticas (pruebas/probar_mf.mjs)
 }
 

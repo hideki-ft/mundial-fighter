@@ -1,0 +1,384 @@
+{
+ "esquema": 1,
+ "champions": {
+  "paris-saint-germain": [
+   "Paris SG",
+   "Paris Saint Germain",
+   "Paris Saint-Germain",
+   "Paris Saint-Germain FC",
+   "París SG",
+   "París Saint-Germain"
+  ],
+  "bayern-munchen": [
+   "Bayern",
+   "Bayern Munich",
+   "Bayern Múnich",
+   "Bayern München",
+   "FC Bayern München"
+  ],
+  "real-madrid": [
+   "Real Madrid",
+   "Real Madrid CF"
+  ],
+  "liverpool": [
+   "Liverpool",
+   "Liverpool FC"
+  ],
+  "inter": [
+   "FC Internazionale Milano",
+   "Inter"
+  ],
+  "manchester-city": [
+   "Man City",
+   "Man. City",
+   "Manchester City",
+   "Manchester City FC"
+  ],
+  "arsenal": [
+   "Arsenal",
+   "Arsenal FC"
+  ],
+  "barcelona": [
+   "Barcelona",
+   "FC Barcelona"
+  ],
+  "atletico-madrid": [
+   "Ath Madrid",
+   "Atletico Madrid",
+   "Atlético",
+   "Atlético Madrid",
+   "Atlético de Madrid",
+   "Club Atlético de Madrid"
+  ],
+  "borussia-dortmund": [
+   "Borussia Dortmund",
+   "Dortmund"
+  ],
+  "roma": [
+   "AS Roma",
+   "Roma"
+  ],
+  "sporting-cp": [
+   "Sp Lisbon",
+   "Sporting",
+   "Sporting CP",
+   "Sporting Clube de Portugal"
+  ],
+  "aston-villa": [
+   "Aston Villa",
+   "Aston Villa FC"
+  ],
+  "porto": [
+   "FC Porto",
+   "Porto"
+  ],
+  "manchester-united": [
+   "Man United",
+   "Man. United",
+   "Manchester United",
+   "Manchester United FC"
+  ],
+  "club-brugge": [
+   "Brujas",
+   "Club Brugge",
+   "Club Brugge KV",
+   "Club Brujas"
+  ],
+  "real-betis": [
+   "Betis",
+   "Real Betis",
+   "Real Betis Balompié"
+  ],
+  "psv": [
+   "PSV",
+   "PSV Eindhoven"
+  ],
+  "feyenoord": [
+   "Feyenoord",
+   "Feyenoord Rotterdam"
+  ],
+  "lille": [
+   "Lille",
+   "Lille OSC"
+  ],
+  "bodo-glimt": [
+   "Bodo/Glimt",
+   "Bodø/Glimt",
+   "FK Bodø/Glimt"
+  ],
+  "napoli": [
+   "Napoli",
+   "SSC Napoli"
+  ],
+  "rb-leipzig": [
+   "Leipzig",
+   "RB Leipzig"
+  ],
+  "villarreal": [
+   "Villarreal",
+   "Villarreal CF"
+  ],
+  "fenerbahce": [
+   "Fenerbahce",
+   "Fenerbahçe",
+   "Fenerbahçe SK"
+  ],
+  "shakhtar-donetsk": [
+   "FK Shakhtar Donetsk",
+   "Shakhtar",
+   "Shakhtar Donetsk"
+  ],
+  "galatasaray": [
+   "Galatasaray",
+   "Galatasaray SK"
+  ],
+  "slavia-praha": [
+   "SK Slavia Praha",
+   "Slavia P.",
+   "Slavia Praga",
+   "Slavia Prague",
+   "Slavia Praha"
+  ],
+  "slovan-bratislava": [
+   "Slovan B.",
+   "Slovan Bratislava",
+   "ŠK Slovan Bratislava"
+  ],
+  "stuttgart": [
+   "Stuttgart",
+   "VfB Stuttgart"
+  ],
+  "aek-athen": [
+   "AEK",
+   "AEK Atenas",
+   "AEK Athen",
+   "AEK Athens",
+   "AEK Athens FC",
+   "PAE AEK"
+  ],
+  "lask": [
+   "LASK",
+   "LASK Linz"
+  ],
+  "como": [
+   "Como",
+   "Como 1907"
+  ],
+  "lens": [
+   "Lens",
+   "RC Lens",
+   "Racing Club de Lens"
+  ],
+  "viking": [
+   "Viking",
+   "Viking FK"
+  ],
+  "sabah": [
+   "Sabah",
+   "Sabah FK"
+  ]
+ },
+ "mundial": {
+  "mex": [
+   "Mexico",
+   "México"
+  ],
+  "rsa": [
+   "South Africa",
+   "Sudáfrica"
+  ],
+  "kor": [
+   "Corea Sur",
+   "Corea del Sur",
+   "Korea Republic",
+   "South Korea"
+  ],
+  "cze": [
+   "Chequia",
+   "Czech Republic",
+   "Czechia"
+  ],
+  "can": [
+   "Canada",
+   "Canadá"
+  ],
+  "bih": [
+   "Bosnia",
+   "Bosnia & Herzegovina",
+   "Bosnia and Herzegovina",
+   "Bosnia y Herzegovina",
+   "Bosnia-Herzegovina"
+  ],
+  "qat": [
+   "Catar",
+   "Qatar"
+  ],
+  "sui": [
+   "Suiza",
+   "Switzerland"
+  ],
+  "bra": [
+   "Brasil",
+   "Brazil"
+  ],
+  "mar": [
+   "Marruecos",
+   "Morocco"
+  ],
+  "hai": [
+   "Haiti",
+   "Haití"
+  ],
+  "sco": [
+   "Escocia",
+   "Scotland"
+  ],
+  "usa": [
+   "EE. UU.",
+   "Estados Unidos",
+   "USA",
+   "United States"
+  ],
+  "par": [
+   "Paraguay"
+  ],
+  "aus": [
+   "Australia"
+  ],
+  "tur": [
+   "Turkey",
+   "Turquía",
+   "Türkiye"
+  ],
+  "ger": [
+   "Alemania",
+   "Germany"
+  ],
+  "cuw": [
+   "Curacao",
+   "Curazao",
+   "Curaçao"
+  ],
+  "civ": [
+   "C. de Marfil",
+   "Costa de Marfil",
+   "Côte d'Ivoire",
+   "Ivory Coast"
+  ],
+  "ecu": [
+   "Ecuador"
+  ],
+  "ned": [
+   "Netherlands",
+   "P. Bajos",
+   "Países Bajos"
+  ],
+  "jpn": [
+   "Japan",
+   "Japón"
+  ],
+  "swe": [
+   "Suecia",
+   "Sweden"
+  ],
+  "tun": [
+   "Tunisia",
+   "Túnez"
+  ],
+  "bel": [
+   "Belgium",
+   "Bélgica"
+  ],
+  "egy": [
+   "Egipto",
+   "Egypt"
+  ],
+  "irn": [
+   "IR Iran",
+   "Iran",
+   "Irán"
+  ],
+  "nzl": [
+   "N. Zelanda",
+   "New Zealand",
+   "Nueva Zelanda"
+  ],
+  "esp": [
+   "España",
+   "Spain"
+  ],
+  "cpv": [
+   "Cabo Verde",
+   "Cape Verde",
+   "Cape Verde Islands"
+  ],
+  "ksa": [
+   "Arabia S.",
+   "Arabia Saudita",
+   "Saudi Arabia"
+  ],
+  "uru": [
+   "Uruguay"
+  ],
+  "fra": [
+   "France",
+   "Francia"
+  ],
+  "sen": [
+   "Senegal"
+  ],
+  "irq": [
+   "Irak",
+   "Iraq"
+  ],
+  "nor": [
+   "Noruega",
+   "Norway"
+  ],
+  "arg": [
+   "Argentina"
+  ],
+  "alg": [
+   "Algeria",
+   "Argelia"
+  ],
+  "aut": [
+   "Austria"
+  ],
+  "jor": [
+   "Jordan",
+   "Jordania"
+  ],
+  "por": [
+   "Portugal"
+  ],
+  "cod": [
+   "Congo DR",
+   "DR Congo",
+   "RD Congo",
+   "RD del Congo"
+  ],
+  "uzb": [
+   "Uzbekistan",
+   "Uzbekistán"
+  ],
+  "col": [
+   "Colombia"
+  ],
+  "eng": [
+   "England",
+   "Inglaterra"
+  ],
+  "cro": [
+   "Croacia",
+   "Croatia"
+  ],
+  "gha": [
+   "Ghana"
+  ],
+  "pan": [
+   "Panama",
+   "Panamá"
+  ]
+ }
+}

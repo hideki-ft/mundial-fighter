@@ -6,6 +6,7 @@
   <title>Mundial Fighter — Simulador arcade del Mundial 2026</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230a0a14'/><circle cx='8' cy='8' r='6' fill='%23ffd400'/></svg>">
   <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="escenario.css">
 </head>
 <body>
 
@@ -143,7 +144,10 @@
 
   <!-- ════════ PANTALLA 3: MINIJUEGO ════════ -->
   <main id="pantalla-juego" class="pantalla">
-    <!-- HUD permanente: caramelos + ronda -->
+   <!-- Escenario arcade de 1280×720 (arte de 640×360 ×2), escalado por JS al tamaño de la ventana -->
+   <div id="escenario-marco">
+    <div id="escenario">
+    <!-- HUD de la escalera (Modo Apuesta): ronda + caramelos -->
     <div id="hud-juego">
       <div class="hud-caja" id="hud-ronda">RONDA <span id="hud-ronda-num">1</span>/3</div>
       <div class="hud-escalera" id="hud-escalera">
@@ -154,79 +158,135 @@
       <div class="hud-caja hud-caramelos">🍬 <span id="hud-caramelos-num">0</span></div>
     </div>
 
-    <!-- marcador acumulado del día (en memoria, se reinicia al recargar) -->
-    <div id="marcador-dia"></div>
+    <!-- FASE: INICIO (diseño 1 · Inicio): elegir competición -->
+    <div id="fase-start" class="fase activa arcade">
+      <img class="px capa-fondo" src="img/fondo-estadio.png" alt="">
+      <h1 class="inicio-logo"><img class="px" src="img/logo.png" alt="Mundial Fighter"></h1>
+      <nav class="inicio-comp" aria-label="Competición">
+        <button class="b b-mundial" id="btn-mundial" data-comp="mundial"><img class="px" src="img/trofeo-oro.png" alt="">MUNDIAL</button>
+        <button class="b b-champions" id="btn-champions" data-comp="champions"><img class="px" src="img/trofeo-plata.png" alt="">CHAMPIONS</button>
+      </nav>
+      <div class="inicio-pie">
+        <button class="b b2" id="btn-actualizar">ACTUALIZAR DATOS</button>
+        <button class="inicio-record" id="btn-record" title="Ver el TOP DEL DÍA">
+          <span class="gris">RÉCORD DEL DÍA</span><span class="amarillo" id="record-iniciales">---</span><span id="record-racha">RACHA 0/3</span>
+        </button>
+      </div>
+    </div>
 
-    <!-- FASE: START -->
-    <div id="fase-start" class="fase activa">
-      <div class="start-titulo">MUNDIAL<br><span>FIGHTER</span></div>
-      <div class="start-sub">PREDICE · PELEA · DOBLA TUS CARAMELOS</div>
-      <button class="btn-arcade btn-start" id="btn-start">START</button>
-      <div class="start-fila">
-        <div class="start-reglas">
-          <p>🏆 Elige CHAMPIONS (36 clubes) o MUNDIAL (48 selecciones) y el modo: APUESTA o TORNEO</p>
-          <p>🎰 Apuesta: las ruletas eligen 2 equipos; haz clic en el que crees que GANARÁ</p>
-          <p>🥊 Motor2 (Dixon–Coles) simula el duelo: cada gol es un golpe</p>
-          <p>🍬 Racha de 3: acierta y dobla (1 → 2 → 4). Falla y pierdes TODO</p>
-          <p>💰 ¿Nervios? Tras cada victoria puedes RETIRARTE y asegurar tu bote</p>
-        </div>
+    <!-- ACTUALIZAR DATOS (diseño Modal-Datos): la API key del jugador vive solo en memoria (datosapi.js) -->
+    <div id="modal-datos" class="arcade" aria-hidden="true">
+      <div class="md-velo" aria-hidden="true"></div>
+      <div class="md-caja" role="dialog" aria-modal="true" aria-labelledby="md-titulo">
+        <div class="md-cab"><h1 id="md-titulo">ACTUALIZAR DATOS</h1><button class="b b3" id="md-cerrar" aria-label="Cerrar">X</button></div>
+        <div class="md-campo"><label class="s gris" for="md-prov">Proveedor</label>
+          <select id="md-prov">
+            <option value="football-data">FOOTBALL-DATA.ORG</option>
+            <option value="api-football" selected>API-FOOTBALL</option>
+          </select></div>
+        <div class="md-campo"><label class="s gris" for="md-clave">Tu API key</label>
+          <div class="md-fila"><input id="md-clave" type="password" autocomplete="off" spellcheck="false" placeholder="PEGA TU CLAVE AQUÍ">
+            <button class="b b2" type="button" id="md-ver">VER</button></div>
+          <span class="s md-aviso">Tu clave se usa solo en esta sesión y no se guarda.</span></div>
+        <button class="b b1" type="button" id="md-ir">ACTUALIZAR</button>
+        <p class="s md-msg" id="md-msg" role="status" aria-live="polite"></p>
+        <div class="md-estado"><div><span class="s gris">Última actualización</span><span id="md-ultima">-</span></div>
+          <div class="der"><span class="s gris">Partidos nuevos</span><span class="verde" id="md-nuevos">-</span></div></div>
+      </div>
+    </div>
+
+    <!-- TOP DEL DÍA (se abre desde RÉCORD DEL DÍA) -->
+    <div id="panel-top">
+      <div class="top-caja">
         <div id="tabla-campeones">
           <div class="campeones-titulo">🏆 TOP DEL DÍA 🏆</div>
           <ol id="lista-campeones"></ol>
           <div id="campeones-cta"></div>
         </div>
+        <!-- marcador acumulado del día (en memoria, se reinicia al recargar) -->
+        <div id="marcador-dia"></div>
+        <div class="start-reglas">
+          <p>🏆 Elige MUNDIAL (48 selecciones) o CHAMPIONS (36 clubes)</p>
+          <p>👆 En la rejilla, 1P es el equipo que crees que GANARÁ y 2P su rival</p>
+          <p>🥊 Motor2 (Dixon–Coles) simula el duelo: cada gol es un golpe</p>
+          <p>🍬 Racha de 3: acierta y dobla (1 → 2 → 4). Falla y pierdes TODO</p>
+          <p>💰 ¿Nervios? Tras cada victoria puedes RETIRARTE y asegurar tu bote</p>
+        </div>
+        <button class="btn-arcade" id="top-cerrar">VOLVER</button>
       </div>
-      <div class="start-parpadeo">PRESS START</div>
-      <div class="start-teclas">⌨ ESPACIO: empezar · ←/→: elegir y predecir</div>
     </div>
 
-    <!-- FASE: SELECTOR (competición → modo) -->
-    <div id="fase-selector" class="fase">
-      <div class="selector-paso" id="selector-paso-comp">
-        <div class="selector-titulo">ELIGE LA COMPETICIÓN</div>
-        <div class="selector-cartas">
-          <button class="carta-modo carta-champions" data-comp="champions">
-            <span class="carta-modo-icono">⭐</span>
-            <span class="carta-modo-nombre">CHAMPIONS</span>
-            <span class="carta-modo-sub">2026-27 · 36 CLUBES</span>
-            <span class="carta-modo-detalle">Fase de liga de 8 jornadas, playoff y eliminatorias a ida y vuelta</span>
-          </button>
-          <button class="carta-modo carta-mundial" data-comp="mundial">
-            <span class="carta-modo-icono">🌎</span>
-            <span class="carta-modo-nombre">MUNDIAL</span>
-            <span class="carta-modo-sub">2026 · 48 SELECCIONES</span>
-            <span class="carta-modo-detalle">12 grupos, mejores terceros, dieciseisavos… hasta la final</span>
-          </button>
-        </div>
-        <div class="selector-pista">⌨ ←/→ ELEGIR · ENTER CONFIRMAR · ESC VOLVER</div>
+    <!-- FASE: SELECCIÓN (diseño 2 · Selección): rejilla arcade. 1P = el equipo que crees que GANARÁ -->
+    <div id="fase-seleccion" class="fase arcade">
+      <header class="sel-cabecera">
+        <button class="b b2" id="sel-inicio">INICIO</button>
+        <button class="b b2" id="sel-admin">MODO ADMIN</button>
+      </header>
+      <h1 id="sel-nombre" class="sel-nombre"></h1>
+      <section class="sel-jugador sel-1p" aria-label="Jugador 1P">
+        <canvas class="px sel-luchador" id="sel-luchador-1" width="16" height="22" aria-hidden="true"></canvas>
+        <div class="sel-barra"></div><div class="sel-barra2"></div>
+        <div class="sel-etiqueta"><span class="etq p1">1P</span><span id="sel-n1"></span></div>
+      </section>
+      <section class="sel-jugador sel-2p" aria-label="Jugador 2P">
+        <canvas class="px sel-luchador" id="sel-luchador-2" width="16" height="22" aria-hidden="true"></canvas>
+        <div class="sel-barra"></div><div class="sel-barra2"></div>
+        <div class="sel-etiqueta"><span class="etq p2">2P</span><span id="sel-n2"></span></div>
+      </section>
+      <div id="sel-rejilla" class="sel-rejilla">
+        <!-- las casillas las genera arcade.js; los cursores van encima -->
+        <div class="sel-cursor c1" id="sel-cursor-1" aria-hidden="true"><div class="bl"></div><span class="etq p1">1P</span></div>
+        <div class="sel-cursor c2" id="sel-cursor-2" aria-hidden="true"><div class="bl"></div><span class="etq p2">2P</span></div>
       </div>
-      <div class="selector-paso oculto" id="selector-paso-modo">
-        <div class="selector-titulo" id="selector-modo-titulo">ELIGE EL MODO</div>
-        <div class="selector-cartas">
-          <button class="carta-modo carta-apuesta" data-modo="apuesta">
-            <span class="carta-modo-icono">🍬</span>
-            <span class="carta-modo-nombre">MODO APUESTA</span>
-            <span class="carta-modo-sub">PREDICE · PELEA · DOBLA</span>
-            <span class="carta-modo-detalle" id="sel-detalle-apuesta"></span>
-          </button>
-          <div class="carta-modo carta-torneo">
-            <span class="carta-modo-icono">🏆</span>
-            <span class="carta-modo-nombre">MODO TORNEO</span>
-            <span class="carta-modo-sub">LA COMPETICIÓN COMPLETA, RONDA A RONDA</span>
-            <span class="carta-torneo-botones">
-              <button class="btn-arcade" data-modo="torneo" data-desde="hoy" id="btn-torneo-hoy">DESDE HOY</button>
-              <button class="btn-arcade" data-modo="torneo" data-desde="cero" id="btn-torneo-cero">DESDE CERO</button>
-            </span>
-            <span class="carta-modo-detalle" id="sel-detalle-torneo"></span>
+      <section id="sel-ficha" class="sel-ficha" aria-label="Ficha del equipo">
+        <div><span class="s gris">Elo</span><span id="ficha-elo"></span></div>
+        <div><span class="s gris">Ataque</span><span id="ficha-atq"></span></div>
+        <div><span class="s gris">Defensa</span><span id="ficha-def"></span></div>
+        <div class="ficha-forma"><span class="s gris">Forma</span><div id="ficha-forma"></div></div>
+      </section>
+      <div class="sel-play"><button class="b b1 grande" id="sel-play">PLAY</button></div>
+      <!-- apuesta opcional de marcador exacto (1P : 2P) y factor de riesgo de la ronda -->
+      <div class="sel-pie">
+        <div id="apuesta-exacta">
+          <span class="s gris apuesta-titulo">MARCADOR EXACTO <span class="amarillo">+1</span></span>
+          <div class="apuesta-controles">
+            <button class="paso-gol" data-eq="0" data-d="-1" aria-label="Un gol menos para 1P">-</button>
+            <span class="gol-apuesta" id="goles-apuesta-a">-</span>
+            <button class="paso-gol" data-eq="0" data-d="1" aria-label="Un gol más para 1P">+</button>
+            <span class="apuesta-sep">:</span>
+            <button class="paso-gol" data-eq="1" data-d="-1" aria-label="Un gol menos para 2P">-</button>
+            <span class="gol-apuesta" id="goles-apuesta-b">-</span>
+            <button class="paso-gol" data-eq="1" data-d="1" aria-label="Un gol más para 2P">+</button>
+            <button id="apuesta-borrar" title="Quitar la apuesta" aria-label="Quitar la apuesta">X</button>
           </div>
         </div>
-        <button class="btn-mate" id="selector-volver">◀ CAMBIAR COMPETICIÓN</button>
+        <span id="sel-riesgo" class="s sel-riesgo"></span>
       </div>
     </div>
 
-    <!-- FASE: RULETAS + PREDICCIÓN -->
+    <!-- FASE: MODO ADMIN (diseño 3 · Admin): torneo pantalla por pantalla con Motor2 -->
+    <div id="fase-admin" class="fase arcade">
+      <header class="adm-cabecera">
+        <span class="adm-comp amarillo" id="adm-comp"></span>
+        <nav class="adm-nav" id="adm-nav" aria-label="Fases del torneo">
+          <button data-tab="0">SORTEO</button>
+          <button data-tab="1" id="adm-tab-grupos">GRUPOS</button>
+          <button data-tab="2">LLAVES</button>
+          <button data-tab="3">CAMPEÓN</button>
+          <button data-tab="4">ESTADÍSTICAS</button>
+        </nav>
+        <div class="adm-salir"><button class="b b2" id="adm-salir">SALIR</button></div>
+      </header>
+      <div class="adm-barra">
+        <h1 id="adm-titulo"></h1>
+        <span class="s gris" id="adm-pista"></span>
+        <div class="adm-acciones" id="adm-acciones"></div>
+      </div>
+      <div id="adm-cuerpo"></div>
+    </div>
+
+    <!-- FASE: RULETAS + PREDICCIÓN (solo el modo demo y la leyenda de Perú) -->
     <div id="fase-ruletas" class="fase">
-      <div class="comp-chip" id="comp-chip"></div>
       <div class="ruletas-marco">
         <div class="ruleta-col">
           <div class="ruleta-ventana" id="ruleta-a"><div class="ruleta-tira"></div></div>
@@ -248,22 +308,9 @@
         <button class="carta-pais" id="carta-b"></button>
       </div>
 
-      <!-- herramientas de predicción: perfiles + apuesta de marcador exacto -->
+      <!-- herramientas de predicción (demo y leyenda): perfiles de juego -->
       <div id="zona-extra-prediccion" class="oculto">
         <button class="btn-mate" id="btn-perfiles">📋 VER PERFILES DE JUEGO</button>
-        <div id="apuesta-exacta">
-          <div class="apuesta-titulo">🎯 MARCADOR EXACTO <span>(opcional: +1 🍬 extra si lo clavas)</span></div>
-          <div class="apuesta-controles">
-            <button class="paso-gol" data-eq="0" data-d="-1">−</button>
-            <span class="gol-apuesta" id="goles-apuesta-a">–</span>
-            <button class="paso-gol" data-eq="0" data-d="1">+</button>
-            <span class="apuesta-sep">:</span>
-            <button class="paso-gol" data-eq="1" data-d="-1">−</button>
-            <span class="gol-apuesta" id="goles-apuesta-b">–</span>
-            <button class="paso-gol" data-eq="1" data-d="1">+</button>
-            <button id="apuesta-borrar" title="Quitar la apuesta">✕</button>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -331,6 +378,9 @@
         <button class="btn-arcade" id="btn-mate-cerrar">VOLVER</button>
       </div>
     </div>
+    <img class="px capa-scan" src="img/scanlines.png" alt="" aria-hidden="true">
+    </div>
+   </div>
   </main>
 
   <!-- ════════ PANTALLA SECRETA: MODO FIFA — CUADRO DEL TORNEO ════════ -->
@@ -354,95 +404,7 @@
 
   </main>
 
-  <!-- ════════ MODO TORNEO — CHAMPIONS 2026-27 / MUNDIAL 2026 COMPLETOS (torneo.js) ════════ -->
-  <main id="pantalla-torneo" class="pantalla">
-    <div class="fifa-barra">
-      <div class="fifa-info">
-        <div class="fifa-titulo" id="t-titulo">🏆 MODO TORNEO</div>
-        <div class="fifa-estado" id="t-estado"></div>
-      </div>
-      <div class="fifa-acciones t-acciones">
-        <button class="btn-mate" id="t-salir">↩ SALIR</button>
-        <label class="t-semilla" title="Misma semilla = mismo torneo">SEMILLA <input id="t-semilla" type="number" min="1" step="1"></label>
-        <button class="btn-mate" id="t-nueva">🎲 NUEVA SIMULACIÓN</button>
-        <button class="btn-mate" id="t-vel">VEL ×1</button>
-        <button class="btn-mate" id="t-auto">⏯ AUTO</button>
-        <button class="btn-arcade" id="t-siguiente">▶ SIGUIENTE</button>
-      </div>
-    </div>
-
-    <div class="t-progreso" id="t-progreso"></div>
-
-    <div class="t-cuerpo" id="t-cuerpo">
-      <section class="t-principal">
-        <div class="t-pestanas">
-          <button class="t-pestana activa" id="t-pestana-tabla" data-vista="tabla">📋 TABLA</button>
-          <button class="t-pestana" data-vista="cuadro">🏆 CUADRO</button>
-        </div>
-        <div id="t-vista-tabla" class="t-vista"></div>
-        <div id="t-vista-cuadro" class="t-vista oculto">
-          <canvas id="lienzo-torneo" width="1180" height="620"></canvas>
-        </div>
-      </section>
-      <aside class="t-lateral">
-        <div class="t-caja">
-          <div class="t-caja-titulo">📈 P(CAMPEÓN) EN VIVO · TOP 10</div>
-          <div id="t-top"></div>
-          <div class="t-mc-info" id="t-mc-info"></div>
-        </div>
-        <div class="t-caja">
-          <div class="t-caja-titulo t-ronda-nav">
-            <button class="t-flecha-ronda" id="t-ronda-prev" title="Ronda anterior">◀</button>
-            <span id="t-ronda-nombre"></span>
-            <button class="t-flecha-ronda" id="t-ronda-next" title="Ronda siguiente">▶</button>
-          </div>
-          <div id="t-partidos"></div>
-        </div>
-      </aside>
-    </div>
-
-    <div class="fifa-pista">🖱 CLIC EN UN EQUIPO PARA VER SU PANEL · CLIC EN UN PARTIDO PARA VERLO MINUTO A MINUTO (O EN PELEA) ·
-      <strong>ESPACIO</strong> = SIGUIENTE RONDA · <strong>A</strong> = AUTO · CADA RONDA SE RECALCULA LA P(CAMPEÓN) CON 2000 TORNEOS</div>
-
-    <!-- PANEL: un equipo -->
-    <div id="panel-equipo" class="t-modal oculto">
-      <div class="t-modal-caja">
-        <div class="pe-cabecera">
-          <canvas id="pe-bandera" class="pixelado"></canvas>
-          <div><div class="pe-nombre" id="pe-nombre"></div><div class="pe-sub" id="pe-sub"></div></div>
-          <div class="pe-estado" id="pe-estado"></div>
-        </div>
-        <div class="pe-datos" id="pe-datos"></div>
-        <div class="pe-pc-fila"><span>P(CAMPEÓN) AHORA</span><strong id="pe-pc">—</strong></div>
-        <canvas id="pe-curva" width="520" height="120"></canvas>
-        <div class="t-caja-titulo">SUS PARTIDOS (CLIC PARA VERLO)</div>
-        <div id="pe-partidos"></div>
-        <button class="btn-arcade" id="pe-cerrar">VOLVER</button>
-      </div>
-    </div>
-
-    <!-- PANEL: el campeón -->
-    <div id="panel-campeon" class="t-modal oculto">
-      <div class="t-modal-caja pc-caja">
-        <canvas id="pc-lienzo" width="420" height="220"></canvas>
-        <div class="pc-titulo" id="pc-titulo"></div>
-        <div class="pc-sub" id="pc-sub"></div>
-        <div class="pc-columnas">
-          <div><div class="t-caja-titulo">🛣 EL CAMINO AL TÍTULO</div><ul class="pc-camino" id="pc-camino"></ul></div>
-          <div><div class="t-caja-titulo">📈 P(CAMPEÓN) RONDA A RONDA</div>
-            <canvas id="pc-curva" width="420" height="150"></canvas><div class="pc-leyenda" id="pc-leyenda"></div></div>
-        </div>
-        <div class="partido-botones">
-          <button class="btn-mate" id="pc-pelea">🥊 VER LA FINAL EN PELEA</button>
-          <button class="btn-mate" id="pc-cuadro">🏆 VER EL CUADRO</button>
-          <button class="btn-mate" id="pc-nueva">🎲 NUEVA SIMULACIÓN</button>
-          <button class="btn-arcade" id="pc-salir">↩ SALIR</button>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <!-- PANEL: un partido concreto, en vivo o su resumen (Modo FIFA y Modo Torneo) -->
+  <!-- PANEL: un partido concreto, en vivo o su resumen (Modo FIFA) -->
   <div id="panel-partido">
     <div class="partido-caja">
       <div class="partido-ronda" id="partido-ronda"></div>
@@ -452,7 +414,6 @@
       <div class="partido-pie" id="partido-pie"></div>
       <div class="partido-botones">
         <button class="btn-mate" id="partido-saltar">⏩ SALTAR AL FINAL</button>
-        <button class="btn-mate oculto" id="partido-pelea">🥊 VER EN PELEA</button>
         <button class="btn-arcade" id="partido-cerrar">VOLVER AL CUADRO</button>
       </div>
     </div>
@@ -462,13 +423,19 @@
   <div id="banner-demo" class="oculto">🕹 MODO DEMO — ¡TOCA LA PANTALLA PARA JUGAR!</div>
 
   <footer id="pie">
-    <div>Proyecto educativo · Motor2 (Dixon–Coles + Montecarlo) · Peleadores, banderas, camisetas y SFX 100% originales generados por código · Sin escudos ni logos oficiales</div>
-    <div id="pie-musica">Música de combate: chiptune procedural generado por código</div>
+    <div>Proyecto educativo · Motor2 (Dixon–Coles + Montecarlo) · Peleadores, banderas, escudos de club y SFX 100% originales generados por código · Sin escudos ni logos oficiales</div>
+    <div id="pie-musica">Audio 100% procedural (Web Audio): chiptune y efectos generados por código</div>
   </footer>
 
   <!-- App (script clásico). Motor2 (ES module en motor2/) se carga con import() dentro de init().
        motor.js (motor v1) queda en el repo como pieza histórica (ver LÍNEA DE TIEMPO). -->
+  <script src="pixelart.js"></script>
   <script src="app.js"></script>
-  <script src="torneo.js"></script>
+  <script src="sorteo.js"></script>
+  <script src="arcade.js"></script>
+  <script src="admin.js"></script>
+  <script src="llaves.js"></script>
+  <script src="cierre.js"></script>
+  <script src="datosapi.js"></script>
 </body>
 </html>

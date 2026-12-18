@@ -1,0 +1,880 @@
+{
+ "esquema": 1,
+ "fecha_corte": "2026-06-11",
+ "forma_corte": "2026-06-11",
+ "modelo": "dc_int__neutral=True__rho=True",
+ "motor2": "simulador_champions bd56e6bb9141 · 2026-12-18T07:47:07Z",
+ "competicion": "mundial",
+ "temporada": "2026",
+ "anfitriones": [
+  "mex",
+  "usa",
+  "can"
+ ],
+ "equipos": [
+  {
+   "id": "mex",
+   "nombre": "México",
+   "codigo": "MEX",
+   "confederacion": "CONCACAF",
+   "colores": [
+    "#006847",
+    "#FFFFFF"
+   ],
+   "grupo": "A",
+   "bombo": 1,
+   "anfitrion": true,
+   "elo": 1980,
+   "ataque": 1.121,
+   "defensa": 1.068,
+   "forma": "EEVVV",
+   "corto": "México"
+  },
+  {
+   "id": "rsa",
+   "nombre": "Sudáfrica",
+   "codigo": "RSA",
+   "confederacion": "CAF",
+   "colores": [
+    "#007749",
+    "#FFB81C"
+   ],
+   "grupo": "A",
+   "bombo": 3,
+   "anfitrion": false,
+   "elo": 1654,
+   "ataque": 0.737,
+   "defensa": 1.389,
+   "forma": "DEDEE",
+   "corto": "Sudáfrica"
+  },
+  {
+   "id": "kor",
+   "nombre": "Corea del Sur",
+   "codigo": "KOR",
+   "confederacion": "AFC",
+   "colores": [
+    "#C8102E",
+    "#16244A"
+   ],
+   "grupo": "A",
+   "bombo": 2,
+   "anfitrion": false,
+   "elo": 1869,
+   "ataque": 1.044,
+   "defensa": 1.255,
+   "forma": "VDDVV",
+   "corto": "Corea Sur"
+  },
+  {
+   "id": "cze",
+   "nombre": "Chequia",
+   "codigo": "CZE",
+   "confederacion": "UEFA",
+   "colores": [
+    "#D7141A",
+    "#11457E"
+   ],
+   "grupo": "A",
+   "bombo": 4,
+   "anfitrion": false,
+   "elo": 1798,
+   "ataque": 1.079,
+   "defensa": 1.314,
+   "forma": "VEEVV",
+   "corto": "Chequia"
+  },
+  {
+   "id": "can",
+   "nombre": "Canadá",
+   "codigo": "CAN",
+   "confederacion": "CONCACAF",
+   "colores": [
+    "#FF0000",
+    "#FFFFFF"
+   ],
+   "grupo": "B",
+   "bombo": 1,
+   "anfitrion": true,
+   "elo": 1900,
+   "ataque": 0.975,
+   "defensa": 1.127,
+   "forma": "VEEVE",
+   "corto": "Canadá"
+  },
+  {
+   "id": "bih",
+   "nombre": "Bosnia y Herzegovina",
+   "codigo": "BIH",
+   "confederacion": "UEFA",
+   "colores": [
+    "#002395",
+    "#FFD100"
+   ],
+   "grupo": "B",
+   "bombo": 4,
+   "anfitrion": false,
+   "elo": 1651,
+   "ataque": 0.704,
+   "defensa": 1.701,
+   "forma": "EEEEE",
+   "corto": "Bosnia"
+  },
+  {
+   "id": "qat",
+   "nombre": "Catar",
+   "codigo": "QAT",
+   "confederacion": "AFC",
+   "colores": [
+    "#8A1538",
+    "#FFFFFF"
+   ],
+   "grupo": "B",
+   "bombo": 3,
+   "anfitrion": false,
+   "elo": 1560,
+   "ataque": 0.694,
+   "defensa": 2.212,
+   "forma": "DEDDE",
+   "corto": "Catar"
+  },
+  {
+   "id": "sui",
+   "nombre": "Suiza",
+   "codigo": "SUI",
+   "confederacion": "UEFA",
+   "colores": [
+    "#DA291C",
+    "#FFFFFF"
+   ],
+   "grupo": "B",
+   "bombo": 2,
+   "anfitrion": false,
+   "elo": 1949,
+   "ataque": 1.412,
+   "defensa": 1.029,
+   "forma": "EDEVE",
+   "corto": "Suiza"
+  },
+  {
+   "id": "bra",
+   "nombre": "Brasil",
+   "codigo": "BRA",
+   "confederacion": "CONMEBOL",
+   "colores": [
+    "#FFDF00",
+    "#009739"
+   ],
+   "grupo": "C",
+   "bombo": 1,
+   "anfitrion": false,
+   "elo": 2066,
+   "ataque": 1.851,
+   "defensa": 0.884,
+   "forma": "EDVVV",
+   "corto": "Brasil"
+  },
+  {
+   "id": "mar",
+   "nombre": "Marruecos",
+   "codigo": "MAR",
+   "confederacion": "CAF",
+   "colores": [
+    "#C1272D",
+    "#006233"
+   ],
+   "grupo": "C",
+   "bombo": 2,
+   "anfitrion": false,
+   "elo": 1987,
+   "ataque": 1.122,
+   "defensa": 0.51,
+   "forma": "EVVVE",
+   "corto": "Marruecos"
+  },
+  {
+   "id": "hai",
+   "nombre": "Haití",
+   "codigo": "HAI",
+   "confederacion": "CONCACAF",
+   "colores": [
+    "#00209F",
+    "#D21034"
+   ],
+   "grupo": "C",
+   "bombo": 4,
+   "anfitrion": false,
+   "elo": 1710,
+   "ataque": 0.752,
+   "defensa": 2.286,
+   "forma": "VDEVD",
+   "corto": "Haití"
+  },
+  {
+   "id": "sco",
+   "nombre": "Escocia",
+   "codigo": "SCO",
+   "confederacion": "UEFA",
+   "colores": [
+    "#0F4C9B",
+    "#FFFFFF"
+   ],
+   "grupo": "C",
+   "bombo": 3,
+   "anfitrion": false,
+   "elo": 1842,
+   "ataque": 1.133,
+   "defensa": 1.2,
+   "forma": "VDDVV",
+   "corto": "Escocia"
+  },
+  {
+   "id": "usa",
+   "nombre": "Estados Unidos",
+   "codigo": "USA",
+   "confederacion": "CONCACAF",
+   "colores": [
+    "#16244A",
+    "#BF0A30"
+   ],
+   "grupo": "D",
+   "bombo": 1,
+   "anfitrion": true,
+   "elo": 1825,
+   "ataque": 0.999,
+   "defensa": 1.251,
+   "forma": "VDDVD",
+   "corto": "EE. UU."
+  },
+  {
+   "id": "par",
+   "nombre": "Paraguay",
+   "codigo": "PAR",
+   "confederacion": "CONMEBOL",
+   "colores": [
+    "#D52B1E",
+    "#0038A8"
+   ],
+   "grupo": "D",
+   "bombo": 3,
+   "anfitrion": false,
+   "elo": 1917,
+   "ataque": 0.836,
+   "defensa": 0.795,
+   "forma": "DVVDV",
+   "corto": "Paraguay"
+  },
+  {
+   "id": "aus",
+   "nombre": "Australia",
+   "codigo": "AUS",
+   "confederacion": "AFC",
+   "colores": [
+    "#FFCD00",
+    "#00843D"
+   ],
+   "grupo": "D",
+   "bombo": 2,
+   "anfitrion": false,
+   "elo": 1911,
+   "ataque": 1.029,
+   "defensa": 0.915,
+   "forma": "DVVDE",
+   "corto": "Australia"
+  },
+  {
+   "id": "tur",
+   "nombre": "Turquía",
+   "codigo": "TUR",
+   "confederacion": "UEFA",
+   "colores": [
+    "#E30A17",
+    "#FFFFFF"
+   ],
+   "grupo": "D",
+   "bombo": 4,
+   "anfitrion": false,
+   "elo": 1966,
+   "ataque": 1.281,
+   "defensa": 1.274,
+   "forma": "EVVVV",
+   "corto": "Turquía"
+  },
+  {
+   "id": "ger",
+   "nombre": "Alemania",
+   "codigo": "GER",
+   "confederacion": "UEFA",
+   "colores": [
+    "#1A1A1A",
+    "#C9A227"
+   ],
+   "grupo": "E",
+   "bombo": 1,
+   "anfitrion": false,
+   "elo": 2016,
+   "ataque": 1.75,
+   "defensa": 1.028,
+   "forma": "VVVVV",
+   "corto": "Alemania"
+  },
+  {
+   "id": "cuw",
+   "nombre": "Curazao",
+   "codigo": "CUW",
+   "confederacion": "CONCACAF",
+   "colores": [
+    "#002B7F",
+    "#FFD100"
+   ],
+   "grupo": "E",
+   "bombo": 4,
+   "anfitrion": false,
+   "elo": 1607,
+   "ataque": 0.495,
+   "defensa": 2.586,
+   "forma": "EDDDV",
+   "corto": "Curazao"
+  },
+  {
+   "id": "civ",
+   "nombre": "Costa de Marfil",
+   "codigo": "CIV",
+   "confederacion": "CAF",
+   "colores": [
+    "#FF8200",
+    "#009E60"
+   ],
+   "grupo": "E",
+   "bombo": 3,
+   "anfitrion": false,
+   "elo": 1807,
+   "ataque": 0.9,
+   "defensa": 0.994,
+   "forma": "VDVVV",
+   "corto": "C. de Marfil"
+  },
+  {
+   "id": "ecu",
+   "nombre": "Ecuador",
+   "codigo": "ECU",
+   "confederacion": "CONMEBOL",
+   "colores": [
+    "#FFD100",
+    "#0072CE"
+   ],
+   "grupo": "E",
+   "bombo": 2,
+   "anfitrion": false,
+   "elo": 2027,
+   "ataque": 0.951,
+   "defensa": 0.541,
+   "forma": "VEEVV",
+   "corto": "Ecuador"
+  },
+  {
+   "id": "ned",
+   "nombre": "Países Bajos",
+   "codigo": "NED",
+   "confederacion": "UEFA",
+   "colores": [
+    "#EC6608",
+    "#16244A"
+   ],
+   "grupo": "F",
+   "bombo": 1,
+   "anfitrion": false,
+   "elo": 2016,
+   "ataque": 1.688,
+   "defensa": 0.893,
+   "forma": "VVEDV",
+   "corto": "P. Bajos"
+  },
+  {
+   "id": "jpn",
+   "nombre": "Japón",
+   "codigo": "JPN",
+   "confederacion": "AFC",
+   "colores": [
+    "#0033A0",
+    "#FFFFFF"
+   ],
+   "grupo": "F",
+   "bombo": 2,
+   "anfitrion": false,
+   "elo": 1993,
+   "ataque": 1.429,
+   "defensa": 0.847,
+   "forma": "VVVVV",
+   "corto": "Japón"
+  },
+  {
+   "id": "swe",
+   "nombre": "Suecia",
+   "codigo": "SWE",
+   "confederacion": "UEFA",
+   "colores": [
+    "#FECC02",
+    "#006AA7"
+   ],
+   "grupo": "F",
+   "bombo": 4,
+   "anfitrion": false,
+   "elo": 1766,
+   "ataque": 1.338,
+   "defensa": 1.553,
+   "forma": "EVVDE",
+   "corto": "Suecia"
+  },
+  {
+   "id": "tun",
+   "nombre": "Túnez",
+   "codigo": "TUN",
+   "confederacion": "CAF",
+   "colores": [
+    "#E70013",
+    "#FFFFFF"
+   ],
+   "grupo": "F",
+   "bombo": 3,
+   "anfitrion": false,
+   "elo": 1737,
+   "ataque": 0.754,
+   "defensa": 0.995,
+   "forma": "EVEDD",
+   "corto": "Túnez"
+  },
+  {
+   "id": "bel",
+   "nombre": "Bélgica",
+   "codigo": "BEL",
+   "confederacion": "UEFA",
+   "colores": [
+    "#C8102E",
+    "#FCD116"
+   ],
+   "grupo": "G",
+   "bombo": 1,
+   "anfitrion": false,
+   "elo": 1954,
+   "ataque": 1.363,
+   "defensa": 0.817,
+   "forma": "VVEVV",
+   "corto": "Bélgica"
+  },
+  {
+   "id": "egy",
+   "nombre": "Egipto",
+   "codigo": "EGY",
+   "confederacion": "CAF",
+   "colores": [
+    "#CE1126",
+    "#FFFFFF"
+   ],
+   "grupo": "G",
+   "bombo": 3,
+   "anfitrion": false,
+   "elo": 1783,
+   "ataque": 0.914,
+   "defensa": 1.093,
+   "forma": "EVEVD",
+   "corto": "Egipto"
+  },
+  {
+   "id": "irn",
+   "nombre": "Irán",
+   "codigo": "IRN",
+   "confederacion": "AFC",
+   "colores": [
+    "#239F40",
+    "#FFFFFF"
+   ],
+   "grupo": "G",
+   "bombo": 2,
+   "anfitrion": false,
+   "elo": 1906,
+   "ataque": 1.142,
+   "defensa": 1.217,
+   "forma": "EDVVV",
+   "corto": "Irán"
+  },
+  {
+   "id": "nzl",
+   "nombre": "Nueva Zelanda",
+   "codigo": "NZL",
+   "confederacion": "OFC",
+   "colores": [
+    "#FFFFFF",
+    "#1A1A1A"
+   ],
+   "grupo": "G",
+   "bombo": 4,
+   "anfitrion": false,
+   "elo": 1729,
+   "ataque": 0.514,
+   "defensa": 1.439,
+   "forma": "DDVDD",
+   "corto": "N. Zelanda"
+  },
+  {
+   "id": "esp",
+   "nombre": "España",
+   "codigo": "ESP",
+   "confederacion": "UEFA",
+   "colores": [
+    "#AA151B",
+    "#F1BF00"
+   ],
+   "grupo": "H",
+   "bombo": 1,
+   "anfitrion": false,
+   "elo": 2201,
+   "ataque": 2.013,
+   "defensa": 0.657,
+   "forma": "EVEEV",
+   "corto": "España"
+  },
+  {
+   "id": "cpv",
+   "nombre": "Cabo Verde",
+   "codigo": "CPV",
+   "confederacion": "CAF",
+   "colores": [
+    "#003893",
+    "#CF2027"
+   ],
+   "grupo": "H",
+   "bombo": 4,
+   "anfitrion": false,
+   "elo": 1685,
+   "ataque": 0.686,
+   "defensa": 1.404,
+   "forma": "EDEVV",
+   "corto": "Cabo Verde"
+  },
+  {
+   "id": "ksa",
+   "nombre": "Arabia Saudita",
+   "codigo": "KSA",
+   "confederacion": "AFC",
+   "colores": [
+    "#006C35",
+    "#FFFFFF"
+   ],
+   "grupo": "H",
+   "bombo": 3,
+   "anfitrion": false,
+   "elo": 1692,
+   "ataque": 0.607,
+   "defensa": 1.385,
+   "forma": "DDDVE",
+   "corto": "Arabia S."
+  },
+  {
+   "id": "uru",
+   "nombre": "Uruguay",
+   "codigo": "URU",
+   "confederacion": "CONMEBOL",
+   "colores": [
+    "#5CBFEB",
+    "#FFFFFF"
+   ],
+   "grupo": "H",
+   "bombo": 2,
+   "anfitrion": false,
+   "elo": 1973,
+   "ataque": 1.129,
+   "defensa": 0.662,
+   "forma": "VEDEE",
+   "corto": "Uruguay"
+  },
+  {
+   "id": "fra",
+   "nombre": "Francia",
+   "codigo": "FRA",
+   "confederacion": "UEFA",
+   "colores": [
+    "#002395",
+    "#FFFFFF"
+   ],
+   "grupo": "I",
+   "bombo": 1,
+   "anfitrion": false,
+   "elo": 2122,
+   "ataque": 1.728,
+   "defensa": 0.75,
+   "forma": "VVVDV",
+   "corto": "Francia"
+  },
+  {
+   "id": "sen",
+   "nombre": "Senegal",
+   "codigo": "SEN",
+   "confederacion": "CAF",
+   "colores": [
+    "#00853F",
+    "#FDEF42"
+   ],
+   "grupo": "I",
+   "bombo": 2,
+   "anfitrion": false,
+   "elo": 1911,
+   "ataque": 1.231,
+   "defensa": 0.898,
+   "forma": "DVVDE",
+   "corto": "Senegal"
+  },
+  {
+   "id": "irq",
+   "nombre": "Irak",
+   "codigo": "IRQ",
+   "confederacion": "AFC",
+   "colores": [
+    "#007A3D",
+    "#FFFFFF"
+   ],
+   "grupo": "I",
+   "bombo": 4,
+   "anfitrion": false,
+   "elo": 1736,
+   "ataque": 0.661,
+   "defensa": 1.291,
+   "forma": "DVVED",
+   "corto": "Irak"
+  },
+  {
+   "id": "nor",
+   "nombre": "Noruega",
+   "codigo": "NOR",
+   "confederacion": "UEFA",
+   "colores": [
+    "#BA0C2F",
+    "#00205B"
+   ],
+   "grupo": "I",
+   "bombo": 3,
+   "anfitrion": false,
+   "elo": 1970,
+   "ataque": 1.548,
+   "defensa": 1.083,
+   "forma": "VDEVE",
+   "corto": "Noruega"
+  },
+  {
+   "id": "arg",
+   "nombre": "Argentina",
+   "codigo": "ARG",
+   "confederacion": "CONMEBOL",
+   "colores": [
+    "#75AADB",
+    "#FFFFFF"
+   ],
+   "grupo": "J",
+   "bombo": 1,
+   "anfitrion": false,
+   "elo": 2177,
+   "ataque": 1.716,
+   "defensa": 0.445,
+   "forma": "VVVVV",
+   "corto": "Argentina"
+  },
+  {
+   "id": "alg",
+   "nombre": "Argelia",
+   "codigo": "ALG",
+   "confederacion": "CAF",
+   "colores": [
+    "#006233",
+    "#FFFFFF"
+   ],
+   "grupo": "J",
+   "bombo": 3,
+   "anfitrion": false,
+   "elo": 1863,
+   "ataque": 1.217,
+   "defensa": 1.019,
+   "forma": "DVEVV",
+   "corto": "Argelia"
+  },
+  {
+   "id": "aut",
+   "nombre": "Austria",
+   "codigo": "AUT",
+   "confederacion": "UEFA",
+   "colores": [
+    "#ED2939",
+    "#FFFFFF"
+   ],
+   "grupo": "J",
+   "bombo": 2,
+   "anfitrion": false,
+   "elo": 1893,
+   "ataque": 1.237,
+   "defensa": 0.861,
+   "forma": "VEVVV",
+   "corto": "Austria"
+  },
+  {
+   "id": "jor",
+   "nombre": "Jordania",
+   "codigo": "JOR",
+   "confederacion": "AFC",
+   "colores": [
+    "#CE1126",
+    "#1A1A1A"
+   ],
+   "grupo": "J",
+   "bombo": 4,
+   "anfitrion": false,
+   "elo": 1778,
+   "ataque": 0.865,
+   "defensa": 1.709,
+   "forma": "DEEDD",
+   "corto": "Jordania"
+  },
+  {
+   "id": "por",
+   "nombre": "Portugal",
+   "codigo": "POR",
+   "confederacion": "UEFA",
+   "colores": [
+    "#DA291C",
+    "#006600"
+   ],
+   "grupo": "K",
+   "bombo": 1,
+   "anfitrion": false,
+   "elo": 2037,
+   "ataque": 1.749,
+   "defensa": 0.807,
+   "forma": "VEVVV",
+   "corto": "Portugal"
+  },
+  {
+   "id": "cod",
+   "nombre": "RD del Congo",
+   "codigo": "COD",
+   "confederacion": "CAF",
+   "colores": [
+    "#007FFF",
+    "#F7D618"
+   ],
+   "grupo": "K",
+   "bombo": 4,
+   "anfitrion": false,
+   "elo": 1769,
+   "ataque": 0.74,
+   "defensa": 0.786,
+   "forma": "EVEED",
+   "corto": "RD Congo"
+  },
+  {
+   "id": "uzb",
+   "nombre": "Uzbekistán",
+   "codigo": "UZB",
+   "confederacion": "AFC",
+   "colores": [
+    "#0099B5",
+    "#FFFFFF"
+   ],
+   "grupo": "K",
+   "bombo": 3,
+   "anfitrion": false,
+   "elo": 1823,
+   "ataque": 0.756,
+   "defensa": 1.036,
+   "forma": "EVEDD",
+   "corto": "Uzbekistán"
+  },
+  {
+   "id": "col",
+   "nombre": "Colombia",
+   "codigo": "COL",
+   "confederacion": "CONMEBOL",
+   "colores": [
+    "#FCD116",
+    "#003893"
+   ],
+   "grupo": "K",
+   "bombo": 2,
+   "anfitrion": false,
+   "elo": 2073,
+   "ataque": 1.813,
+   "defensa": 0.758,
+   "forma": "VDDVV",
+   "corto": "Colombia"
+  },
+  {
+   "id": "eng",
+   "nombre": "Inglaterra",
+   "codigo": "ENG",
+   "confederacion": "UEFA",
+   "colores": [
+    "#FFFFFF",
+    "#16244A"
+   ],
+   "grupo": "L",
+   "bombo": 1,
+   "anfitrion": false,
+   "elo": 2075,
+   "ataque": 1.495,
+   "defensa": 0.708,
+   "forma": "VEDVV",
+   "corto": "Inglaterra"
+  },
+  {
+   "id": "cro",
+   "nombre": "Croacia",
+   "codigo": "CRO",
+   "confederacion": "UEFA",
+   "colores": [
+    "#FF0000",
+    "#FFFFFF"
+   ],
+   "grupo": "L",
+   "bombo": 2,
+   "anfitrion": false,
+   "elo": 1959,
+   "ataque": 1.293,
+   "defensa": 0.79,
+   "forma": "VVDDV",
+   "corto": "Croacia"
+  },
+  {
+   "id": "gha",
+   "nombre": "Ghana",
+   "codigo": "GHA",
+   "confederacion": "CAF",
+   "colores": [
+    "#CE1126",
+    "#FCD116"
+   ],
+   "grupo": "L",
+   "bombo": 4,
+   "anfitrion": false,
+   "elo": 1626,
+   "ataque": 0.747,
+   "defensa": 1.518,
+   "forma": "DDDDE",
+   "corto": "Ghana"
+  },
+  {
+   "id": "pan",
+   "nombre": "Panamá",
+   "codigo": "PAN",
+   "confederacion": "CONCACAF",
+   "colores": [
+    "#DA121A",
+    "#16244A"
+   ],
+   "grupo": "L",
+   "bombo": 3,
+   "anfitrion": false,
+   "elo": 1854,
+   "ataque": 0.797,
+   "defensa": 1.677,
+   "forma": "EVDVE",
+   "corto": "Panamá"
+  }
+ ]
+}
