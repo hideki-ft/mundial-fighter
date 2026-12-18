@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sorteo de grupos · Mundial</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Mundial Pixel';src:url(/_blob/06acaf77f9e708dd9be772aa8e6cb85f) format('woff2');font-display:swap}
+@font-face{font-family:'Silkscreen';font-weight:400;src:url(/_blob/f433e8dc884c76cb15b2f3b304737c3f) format('woff2');font-display:swap}
+@font-face{font-family:'Silkscreen';font-weight:700;src:url(/_blob/d49c239db69b8e398984e0f1c463a285) format('woff2');font-display:swap}
+body{margin:0;background:#0a0a14}
+a{color:#ffd400}a:hover{color:#ffffff}
+.s{font-family:'Silkscreen','Press Start 2P',monospace}
+.b:hover{filter:brightness(1.15);transform:translateY(-2px)}.b:active{transform:translateY(4px)}
+.b:focus-visible{outline:2px solid #ffffff;outline-offset:4px}
+@keyframes parpadeo{50%{opacity:.35}}.bl{animation:parpadeo 800ms steps(1) infinite}
+.f{background-image:url(/_blob/473a9edf38576aa9e6fe927e0623860c);background-size:1200% 400%;image-rendering:pixelated}
+@keyframes caida{0%{transform:translateY(var(--y))}25%{transform:translateY(calc(var(--y)*.8))}50%{transform:translateY(calc(var(--y)*.35))}70%{transform:none}82%{transform:translateY(-8px)}100%{transform:none}}.cae{animation:caida 420ms steps(3) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; box-sizing: border-box; overflow: hidden; background: #0a0a14; color: #ffffff; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; -webkit-font-smoothing: none">
+<header style="position: absolute; left: 32px; top: 16px; width: 1216px; display: flex; justify-content: space-between; align-items: center">
+<span style="width: 180px; color: #ffd400">MUNDIAL</span><nav aria-label="Fases" style="display: flex; gap: 8px"><a href="Admin-Sorteo-Mundial.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #0a0a14; background: #ffd400">SORTEO</a><a href="Admin-Grupos-Mundial.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #9a9ac0; background: transparent">GRUPOS</a><a href="Admin-Llaves-Mundial.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #9a9ac0; background: transparent">LLAVES</a><a href="Admin-Campeon-Mundial.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #9a9ac0; background: transparent">CAMPEÓN</a><a href="Admin-Stats-Mundial.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #9a9ac0; background: transparent">ESTADÍSTICAS</a></nav><div style="width: 180px; display: flex; justify-content: flex-end"><a class="b" href="Seleccion-Mundial.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 16px; box-sizing: border-box; border: 0; background: #14142b; color: #9a9ac0; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #9a9ac0, 0 2px 0 #9a9ac0, -2px 0 0 #9a9ac0, 2px 0 0 #9a9ac0; ">SALIR</a></div>
+</header>
+<div style="position: absolute; left: 32px; top: 80px; width: 1216px; height: 48px; display: flex; justify-content: space-between; align-items: center"><h1 style="margin: 0; font-size: 16px; font-weight: 400; white-space: nowrap">SORTEO DE GRUPOS</h1><span class="s" style="color: #9a9ac0; font-size: 16px; line-height: 20px; font-weight: 400; white-space: nowrap">{{ pista }}</span><div style="display: flex; gap: 20px"><sc-if value="{{ listo }}" hint-placeholder-val="{{ false }}"><a class="b" href="Admin-Grupos-Mundial.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 24px; box-sizing: border-box; border: 0; background: #ffd400; color: #0a0a14; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #fff3a6, -2px 0 0 #ffd400, 2px 0 0 #ffd400, 0 2px 0 #a37f00, 0 4px 0 #a37f00; ">IR A GRUPOS</a></sc-if><button class="b" onClick="{{ auto }}" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 24px; box-sizing: border-box; border: 0; background: #ffd400; color: #0a0a14; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #fff3a6, -2px 0 0 #ffd400, 2px 0 0 #ffd400, 0 2px 0 #a37f00, 0 4px 0 #a37f00; ">{{ txtAuto }}</button><button class="b" onClick="{{ manual }}" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 16px; box-sizing: border-box; border: 0; background: #14142b; color: #ffffff; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #6a6a9c, 0 2px 0 #6a6a9c, -2px 0 0 #6a6a9c, 2px 0 0 #6a6a9c; background: {{ manFondo }}; color: {{ manTexto }}">MANUAL</button></div></div>
+<div style="position: absolute; left: 34px; top: 148px; width: 1212px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{ grupos }}" as="g" hint-placeholder-count="12"><button aria-label="Grupo {{ g.l }}" onClick="{{ g.clic }}" onDragOver="{{ g.sobre }}" onDrop="{{ g.soltar }}" style="display: flex; align-items: stretch; height: 200px; padding: 0; border: 0; background: #14142b; color: #ffffff; font: inherit; text-align: left; box-shadow: 0 -2px 0 {{ g.borde }}, 0 2px 0 {{ g.borde }}, -2px 0 0 {{ g.borde }}, 2px 0 0 {{ g.borde }}; cursor: pointer">
+<span style="display: flex; align-items: center; justify-content: center; width: 52px; flex: none; background: #1d1d3d; color: #ffd400; font-size: 32px">{{ g.l }}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 10px; overflow: hidden">
+<sc-for list="{{ g.cas }}" as="q" hint-placeholder-count="4"><span style="position: relative; display: flex; align-items: center; gap: 10px; height: 34px">
+<sc-if value="{{ q.hay }}" hint-placeholder-val="{{ true }}"><span class="{{ q.cls }}" style="--y: {{ q.y }}; display: flex; align-items: center; gap: 10px"><span class="f" style="display: block; width: 48px; height: 32px; background-position: {{ q.bp }}"></span><span>{{ q.c }}</span></span></sc-if>
+<sc-if value="{{ q.f }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 4px; top: -20px; width: 40px; height: 16px; background: repeating-linear-gradient(90deg, #ffd400 0 2px, transparent 2px 12px)"></span><span class="f" style="display: block; width: 48px; height: 32px; background-position: {{ q.bp }}; box-shadow: 0 0 0 2px #ffd400"></span><span style="color: #ffd400">{{ q.c }}</span></sc-if>
+<sc-if value="{{ q.vacio }}" hint-placeholder-val="{{ false }}"><span style="display: block; width: 44px; height: 28px; margin: 2px; box-shadow: 0 0 0 2px #2c2c4e"></span></sc-if>
+</span></sc-for></span></button></sc-for>
+</div>
+<div aria-label="Bombo" style="position: absolute; left: 34px; top: 596px; width: 1212px; height: 104px; box-sizing: border-box; padding: 14px 8px; display: grid; grid-template-columns: repeat(24, 48px); column-gap: 1.9px; row-gap: 8px; background: #0f0f1e; box-shadow: 0 -2px 0 #3a3a6a, 0 2px 0 #3a3a6a, -2px 0 0 #3a3a6a, 2px 0 0 #3a3a6a">
+<sc-for list="{{ bombo }}" as="b" hint-placeholder-count="48"><button aria-label="{{ b.n }}" draggable="{{ b.drag }}" onClick="{{ b.tomar }}" onDragStart="{{ b.arrastra }}" style="display: block; width: 48px; height: 34px; padding: 1px 0; border: 0; background: transparent; opacity: {{ b.op }}; cursor: {{ b.cur }}; box-shadow: 0 0 0 2px {{ b.marco }}"><span class="f" style="display: block; width: 48px; height: 32px; background-position: {{ b.bp }}"></span></button></sc-for>
+</div>
+<img src="/_blob/b357cf8f873a9eae53edfef1e93fa159" alt="" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; image-rendering: pixelated; pointer-events: none">
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 720}}'>
+const E=[["MEX","México"],["RSA","Sudáfrica"],["KOR","Corea del Sur"],["CZE","Chequia"],["CAN","Canadá"],["BIH","Bosnia y Herzegovina"],["QAT","Catar"],["SUI","Suiza"],["BRA","Brasil"],["MAR","Marruecos"],["HAI","Haití"],["SCO","Escocia"],["USA","Estados Unidos"],["PAR","Paraguay"],["AUS","Australia"],["TUR","Turquía"],["GER","Alemania"],["CUW","Curazao"],["CIV","Costa de Marfil"],["ECU","Ecuador"],["NED","Países Bajos"],["JPN","Japón"],["SWE","Suecia"],["TUN","Túnez"],["BEL","Bélgica"],["EGY","Egipto"],["IRN","Irán"],["NZL","Nueva Zelanda"],["ESP","España"],["CPV","Cabo Verde"],["KSA","Arabia Saudita"],["URU","Uruguay"],["FRA","Francia"],["SEN","Senegal"],["IRQ","Irak"],["NOR","Noruega"],["ARG","Argentina"],["ALG","Argelia"],["AUT","Austria"],["JOR","Jordania"],["POR","Portugal"],["COD","RD del Congo"],["UZB","Uzbekistán"],["COL","Colombia"],["ENG","Inglaterra"],["CRO","Croacia"],["GHA","Ghana"],["PAN","Panamá"]], L='ABCDEFGHIJKL';
+const SEC = []; for (let p = 0; p < 4; p++) for (let g = 0; g < 12; g++) SEC.push([g, g * 4 + p]);
+const G0 = Array.from({ length: 12 }, () => []); SEC.slice(0, 30).forEach(([g, i]) => G0[g].push(i));
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { g: G0, modo: 'auto', sel: null, corre: false, nuevos: [], demo: true }; }
+componentWillUnmount() { clearTimeout(this.t); }
+quieto() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+faltan(g) { const u = new Set(g.flat()); return SEC.filter(([, i]) => !u.has(i)); }
+auto() {
+if (this.state.corre) return;
+let g = this.state.g.map((x) => x.slice());
+if (!this.faltan(g).length) g = g.map(() => []);
+this.setState({ g, modo: 'auto', sel: null, corre: true, nuevos: [], demo: false });
+const paso = () => {
+const f = this.faltan(g); if (!f.length) { this.setState({ corre: false }); return; }
+const [d, i] = f[0]; let k = g[d].length < 4 ? d : g.findIndex((x) => x.length < 4);
+g = g.map((x, j) => j === k ? x.concat(i) : x); this.setState({ g, nuevos: this.state.nuevos.concat(i) });
+this.t = setTimeout(paso, this.quieto() ? 0 : 90);
+}; this.t = setTimeout(paso, 60);
+}
+poner(k, i) {
+const g = this.state.g.map((x) => x.filter((y) => y !== i));
+if (i === null || g[k].length > 3) return; g[k].push(i);
+this.setState({ g, sel: null, nuevos: [i], demo: false });
+}
+renderVals() {
+const s = this.state, man = s.modo === 'manual', u = new Set(s.g.flat()), n = u.size, cae = s.demo && !man ? SEC[30] : null;
+const bp = (i) => '-' + (i % 12) * 48 + 'px -' + Math.floor(i / 12) * 32 + 'px';
+return {
+n, listo: n === 48 && !s.corre, txtAuto: n === 48 ? 'REPETIR SORTEO' : 'SORTEO AUTOMÁTICO',
+auto: () => this.auto(), manual: () => { clearTimeout(this.t); this.setState({ modo: man ? 'auto' : 'manual', corre: false, sel: null, demo: false }); },
+manFondo: man ? '#29d3ff' : '#14142b', manTexto: man ? '#0a0a14' : '#ffffff',
+pista: man ? (n === 48 ? 'Toca un grupo y saca una' : 'Arrastra al grupo') : 'En el bombo: ' + (48 - n),
+grupos: s.g.map((x, k) => ({ l: L[k], borde: man && s.sel !== null && x.length < 4 ? '#29d3ff' : '#3a3a6a',
+clic: () => { if (!man) return; if (s.sel !== null) this.poner(k, s.sel); else if (x.length) this.setState({ g: s.g.map((y, j) => j === k ? y.slice(0, -1) : y) }); },
+sobre: (e) => { if (man) e.preventDefault(); }, soltar: (e) => { e.preventDefault(); if (man) this.poner(k, s.sel); },
+cas: [3, 2, 1, 0].map((p) => { const i = x[p]; const hay = i !== undefined, f = cae && cae[0] === k && p === 3;
+return { hay, f, vacio: !hay && !f, bp: hay ? bp(i) : f ? bp(cae[1]) : '0 0', c: hay ? E[i][0] : f ? E[cae[1]][0] : '', cls: hay && s.nuevos.includes(i) ? 'cae' : '', y: '-' + (4 - p) * 40 + 'px' }; }) })),
+bombo: E.map((e, i) => ({ n: e[1], bp: bp(i), op: u.has(i) || (cae && cae[1] === i) ? .12 : 1, drag: man && !u.has(i), cur: man && !u.has(i) ? 'grab' : 'default', marco: s.sel === i ? '#29d3ff' : 'transparent',
+tomar: () => { if (man && !u.has(i)) this.setState({ sel: s.sel === i ? null : i }); }, arrastra: (e) => { if (e.dataTransfer) e.dataTransfer.setData('text/plain', String(i)); this.setState({ sel: i }); } }))
+};
+}
+}
+</script>
+</body>
+</html>

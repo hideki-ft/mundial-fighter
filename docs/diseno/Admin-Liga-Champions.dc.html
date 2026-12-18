@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Fase de liga · Champions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Mundial Pixel';src:url(/_blob/06acaf77f9e708dd9be772aa8e6cb85f) format('woff2');font-display:swap}
+@font-face{font-family:'Silkscreen';font-weight:400;src:url(/_blob/f433e8dc884c76cb15b2f3b304737c3f) format('woff2');font-display:swap}
+@font-face{font-family:'Silkscreen';font-weight:700;src:url(/_blob/d49c239db69b8e398984e0f1c463a285) format('woff2');font-display:swap}
+body{margin:0;background:#0a0a14}
+a{color:#ffd400}a:hover{color:#ffffff}
+.s{font-family:'Silkscreen','Press Start 2P',monospace}
+.b:hover{filter:brightness(1.15);transform:translateY(-2px)}.b:active{transform:translateY(4px)}
+.b:focus-visible{outline:2px solid #ffffff;outline-offset:4px}
+@keyframes parpadeo{50%{opacity:.35}}.bl{animation:parpadeo 800ms steps(1) infinite}
+.c{background-image:url(/_blob/d2a349318f3a865531215bc64051fb62);background-size:1200% 300%;image-rendering:pixelated}
+.tb{border-collapse:separate;border-spacing:0;table-layout:fixed;overflow:clip}.tb thead th{height:36px;vertical-align:middle;padding-bottom:0!important}.tb tbody td,.tb tbody th{height:57px;border-top:2px solid #0a0a14;box-sizing:border-box}@keyframes sube{from{transform:translateY(24px)}}@keyframes baja{from{transform:translateY(-24px)}}.sube{animation:sube 360ms steps(6) both}.baja{animation:baja 360ms steps(6) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; box-sizing: border-box; overflow: hidden; background: #0a0a14; color: #ffffff; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; -webkit-font-smoothing: none">
+<header style="position: absolute; left: 32px; top: 16px; width: 1216px; display: flex; justify-content: space-between; align-items: center">
+<span style="width: 180px; color: #ffd400">CHAMPIONS</span><nav aria-label="Fases" style="display: flex; gap: 8px"><a href="Admin-Sorteo-Champions.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #9a9ac0; background: transparent">SORTEO</a><a href="Admin-Liga-Champions.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #0a0a14; background: #ffd400">LIGA</a><a href="Admin-Llaves-Champions.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #9a9ac0; background: transparent">LLAVES</a><a href="Admin-Campeon-Champions.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #9a9ac0; background: transparent">CAMPEÓN</a><a href="Admin-Stats-Champions.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #9a9ac0; background: transparent">ESTADÍSTICAS</a></nav><div style="width: 180px; display: flex; justify-content: flex-end"><a class="b" href="Seleccion-Champions.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 16px; box-sizing: border-box; border: 0; background: #14142b; color: #9a9ac0; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #9a9ac0, 0 2px 0 #9a9ac0, -2px 0 0 #9a9ac0, 2px 0 0 #9a9ac0; ">SALIR</a></div>
+</header>
+<div style="position: absolute; left: 32px; top: 80px; width: 1216px; height: 48px; display: flex; justify-content: space-between; align-items: center"><h1 style="margin: 0; font-size: 16px; font-weight: 400; white-space: nowrap"><span class="s" style="color: #ffffff; font-size: 16px; line-height: 20px; font-weight: 400; ">{{ estado }}</span></h1><div style="display: flex; gap: 24px"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; background: #3ddc6a"></span><span class="s" style="color: #9a9ac0; font-size: 16px; line-height: 20px; font-weight: 400; ">1-8 octavos</span></span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; background: #ffd400"></span><span class="s" style="color: #9a9ac0; font-size: 16px; line-height: 20px; font-weight: 400; ">9-24 playoff</span></span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; background: #ff2e4d"></span><span class="s" style="color: #9a9ac0; font-size: 16px; line-height: 20px; font-weight: 400; ">25-36 fuera</span></span></div><div style="display: flex; gap: 20px"><sc-if value="{{ falta }}" hint-placeholder-val="{{ true }}"><button class="b" onClick="{{ simular }}" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 24px; box-sizing: border-box; border: 0; background: #ffd400; color: #0a0a14; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #fff3a6, -2px 0 0 #ffd400, 2px 0 0 #ffd400, 0 2px 0 #a37f00, 0 4px 0 #a37f00; ">SIMULAR JORNADA</button></sc-if><sc-if value="{{ fin }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 20px"><button class="b" onClick="{{ otra }}" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 16px; box-sizing: border-box; border: 0; background: #14142b; color: #ffffff; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #6a6a9c, 0 2px 0 #6a6a9c, -2px 0 0 #6a6a9c, 2px 0 0 #6a6a9c; ">REPETIR</button><a class="b" href="Admin-Llaves-Champions.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 24px; box-sizing: border-box; border: 0; background: #ffd400; color: #0a0a14; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #fff3a6, -2px 0 0 #ffd400, 2px 0 0 #ffd400, 0 2px 0 #a37f00, 0 4px 0 #a37f00; ">IR A LLAVES</a></div></sc-if></div></div>
+<div style="position: absolute; left: 34px; top: 148px; width: 1212px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{ cols }}" as="g" hint-placeholder-count="4"><div style="background: #14142b; box-shadow: 0 -2px 0 #3a3a6a, 0 2px 0 #3a3a6a, -2px 0 0 #3a3a6a, 2px 0 0 #3a3a6a"><table class="tb" style="width: 100%">
+<thead><tr><th scope="col" class="s" style="width: 18%; padding: 0 4px 6px; text-align: left; font-size: 16px; font-weight: 400; color: #9a9ac0"></th><th scope="col" class="s" style="width: 24%; padding: 0 4px 6px; text-align: left; font-size: 16px; font-weight: 400; color: #9a9ac0"></th><th scope="col" class="s" style="width: 16%; padding: 0 4px 6px; text-align: right; font-size: 16px; font-weight: 400; color: #9a9ac0">PJ</th><th scope="col" class="s" style="width: 19%; padding: 0 4px 6px; text-align: right; font-size: 16px; font-weight: 400; color: #9a9ac0">PTS</th><th scope="col" class="s" style="width: 23%; padding: 0 4px 6px; text-align: right; font-size: 16px; font-weight: 400; color: #9a9ac0">DG</th></tr></thead>
+<tbody><sc-for list="{{ g.filas }}" as="r" hint-placeholder-count="9"><tr>
+<td style="padding: 0; text-align: center; background: {{ r.zb }}; color: {{ r.zt }}">{{ r.p }}</td>
+<th scope="row" aria-label="{{ r.c }}" style="padding: 0 4px 0 8px; background: {{ r.bg }}"><span class="c {{ r.cls }}" style="display: block; width: 48px; height: 48px; filter: {{ r.fl }}; background-position: {{ r.bp }}"></span></th>
+<td style="padding: 0 4px; text-align: right; background: {{ r.bg }}; color: {{ r.tx }}">{{ r.pj }}</td><td style="padding: 0 4px; text-align: right; background: {{ r.bg }}; color: {{ r.tx }}">{{ r.pts }}</td><td style="padding: 0 8px 0 2px; text-align: right; background: {{ r.bg }}; color: {{ r.tx }}">{{ r.dg }}</td>
+</tr></sc-for></tbody></table></div></sc-for>
+</div>
+<img src="/_blob/b357cf8f873a9eae53edfef1e93fa159" alt="" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; image-rendering: pixelated; pointer-events: none">
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 720}}'>
+const J=[[[2,7,21,"+14","c"],[0,7,17,"+16","c"],[7,7,16,"+12","c"],[9,7,16,"+5","c"],[6,7,14,"+5","c"],[32,7,13,"+13","c"],[5,7,13,"+7","c"],[16,7,13,"+2","c"],[3,7,12,"+5","c"],[13,7,12,"+5","c"],[11,7,12,"+4","c"],[4,7,12,"+4","c"],[1,7,11,"+8","n"],[8,7,11,"+2","n"],[12,7,10,"+3","n"],[29,7,10,"+1","n"],[34,7,10,"-1","n"],[26,7,10,"-1","n"],[23,7,10,"-3","n"],[22,7,10,"-3","n"],[19,7,10,"-3","n"],[24,7,10,"-4","n"],[10,7,9,"+4","n"],[15,7,9,"-1","n"],[21,7,8,"-4","n"],[14,7,8,"-4","n"],[25,7,7,"+1","n"],[31,7,7,"-2","n"],[20,7,7,"-9","n"],[18,7,6,"-8","n"],[33,7,6,"-13","n"],[17,7,5,"-6","e"],[27,7,4,"-7","e"],[30,7,4,"-9","e"],[35,7,4,"-11","e"],[28,7,0,"-22","e"]],[[2,8,21,"+11","c"],[0,8,20,"+20","c"],[7,8,19,"+14","c"],[6,8,17,"+8","c"],[9,8,17,"+5","c"],[4,8,15,"+7","c"],[11,8,15,"+5","c"],[1,8,14,"+12","c"],[8,8,14,"+3","c"],[32,8,13,"+11","c"],[5,8,13,"+6","c"],[3,8,13,"+5","c"],[23,8,13,"0","c"],[19,8,13,"-1","c"],[16,8,13,"-2","c"],[13,8,12,"+4","c"],[12,8,11,"+3","c"],[21,8,11,"-2","c"],[25,8,10,"+4","c"],[29,8,10,"0","c"],[31,8,10,"-1","c"],[34,8,10,"-3","c"],[26,8,10,"-5","c"],[22,8,10,"-5","c"],[24,8,10,"-5","e"],[20,8,10,"-8","e"],[10,8,9,"+2","e"],[15,8,9,"-2","e"],[18,8,9,"-6","e"],[17,8,8,"-5","e"],[14,8,8,"-7","e"],[33,8,7,"-13","e"],[27,8,5,"-7","e"],[30,8,5,"-9","e"],[35,8,4,"-14","e"],[28,8,0,"-25","e"]]], N=["PSG","BAY","RMA","LIV","INT","MCI","ARS","BAR","ATM","BVB","ROM","SCP","AVL","FCP","MUN","BRU","BET","PSV","FEY","LIL","BOD","NAP","RBL","VIL","FEN","SHA","GAL","SLA","SLO","VFB","AEK","LAS","COM","LEN","VIK","SAB"];
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { j: 0, ant: null }; }
+renderVals() {
+const s = this.state, T = J[s.j];
+const fila = (r, k) => { const p = k + 1, z = p < 9 ? '#3ddc6a' : p < 25 ? '#ffd400' : '#ff2e4d', e = r[4], i = r[0];
+return { p, z, c: N[i], bp: '-' + (i % 12) * 48 + 'px -' + Math.floor(i / 12) * 48 + 'px', pj: r[1], pts: r[2], dg: r[3],
+bg: e === 'c' ? (p < 9 ? '#123a22' : '#3a3000') : e === 'e' ? '#0f0f1e' : 'transparent', tx: e === 'e' ? '#7d7da0' : '#ffffff', zb: e === 'e' ? '#5a1a28' : z, zt: e === 'e' ? '#c88a96' : '#0a0a14', fl: e === 'e' ? 'grayscale(1) brightness(.45)' : 'none',
+cls: s.ant ? (s.ant[i] > k ? 'sube' : s.ant[i] < k ? 'baja' : '') : '' }; };
+return { falta: s.j === 0, fin: s.j === 1, estado: 'Jornada ' + (7 + s.j) + ' de 8', otra: () => this.setState({ j: 0, ant: null }),
+simular: () => { const ant = {}; J[0].forEach((r, k) => { ant[r[0]] = k; }); this.setState({ j: 1, ant }); },
+cols: [0, 1, 2, 3].map((c) => ({ filas: T.slice(c * 9, c * 9 + 9).map((r, k) => fila(r, c * 9 + k)) })) };
+}
+}
+</script>
+</body>
+</html>

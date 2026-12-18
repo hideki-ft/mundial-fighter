@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Llaves · Mundial</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Mundial Pixel';src:url(/_blob/06acaf77f9e708dd9be772aa8e6cb85f) format('woff2');font-display:swap}
+@font-face{font-family:'Silkscreen';font-weight:400;src:url(/_blob/f433e8dc884c76cb15b2f3b304737c3f) format('woff2');font-display:swap}
+@font-face{font-family:'Silkscreen';font-weight:700;src:url(/_blob/d49c239db69b8e398984e0f1c463a285) format('woff2');font-display:swap}
+body{margin:0;background:#0a0a14}
+a{color:#ffd400}a:hover{color:#ffffff}
+.s{font-family:'Silkscreen','Press Start 2P',monospace}
+.b:hover{filter:brightness(1.15);transform:translateY(-2px)}.b:active{transform:translateY(4px)}
+.b:focus-visible{outline:2px solid #ffffff;outline-offset:4px}
+@keyframes parpadeo{50%{opacity:.35}}.bl{animation:parpadeo 800ms steps(1) infinite}
+.f{background-image:url(/_blob/473a9edf38576aa9e6fe927e0623860c);background-size:1200% 400%;image-rendering:pixelated}
+.x{background-image:url(/_blob/96d5f773d0fd21888eb0d32a65045904);background-size:500% 100%;image-rendering:pixelated}
+@keyframes linx{from{transform:scaleX(0)}}@keyframes liny{from{transform:scaleY(0)}}@keyframes tacha{from{background-position:0 0}}@keyframes apaga{from{filter:none}}@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.25)}100%{transform:none}}@keyframes aparece{from{opacity:0}}@keyframes neutro{from{color:#ffffff}}@keyframes neutra{from{background:#0f0f1e;box-shadow:inset 0 0 0 2px #6a6a9c}}@keyframes neutraf{from{box-shadow:0 0 0 4px #ffffff}}@keyframes oscura{from{filter:brightness(.55)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; box-sizing: border-box; overflow: hidden; background: #0a0a14; color: #ffffff; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; -webkit-font-smoothing: none">
+<header style="position: absolute; left: 32px; top: 16px; width: 1216px; display: flex; justify-content: space-between; align-items: center">
+<span style="width: 180px; color: #ffd400">MUNDIAL</span><nav aria-label="Fases" style="display: flex; gap: 8px"><a href="Admin-Sorteo-Mundial.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #9a9ac0; background: transparent">SORTEO</a><a href="Admin-Grupos-Mundial.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #9a9ac0; background: transparent">GRUPOS</a><a href="Admin-Llaves-Mundial.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #0a0a14; background: #ffd400">LLAVES</a><a href="Admin-Campeon-Mundial.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #9a9ac0; background: transparent">CAMPEÓN</a><a href="Admin-Stats-Mundial.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #9a9ac0; background: transparent">ESTADÍSTICAS</a></nav><div style="width: 180px; display: flex; justify-content: flex-end"><a class="b" href="Seleccion-Mundial.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 16px; box-sizing: border-box; border: 0; background: #14142b; color: #9a9ac0; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #9a9ac0, 0 2px 0 #9a9ac0, -2px 0 0 #9a9ac0, 2px 0 0 #9a9ac0; ">SALIR</a></div>
+</header>
+<h1 style="position: absolute; left: 490px; top: 88px; width: 300px; margin: 0; text-align: center; font-size: 16px; font-weight: 400; line-height: 24px; animation: {{ atit }}">{{ ronda }}</h1>
+<sc-for list="{{ lin }}" as="l" hint-placeholder-count="60"><div aria-hidden="true" style="position: absolute; left: {{ l.x }}; top: {{ l.y }}; width: {{ l.w }}; height: {{ l.h }}; z-index: {{ l.z }}; background: {{ l.c }}; transform-origin: {{ l.o }}; animation: {{ l.a }}"></div></sc-for>
+<sc-for list="{{ cas }}" as="q" hint-placeholder-count="60"><div style="position: static">
+<div onMouseEnter="{{ q.ver }}" style="position: absolute; z-index: 3; left: {{ q.x }}; top: {{ q.y }}; width: 52px; height: 36px; box-sizing: border-box; padding: 2px; background: {{ q.fondo }}; box-shadow: inset 0 0 0 2px {{ q.marco }}; animation: {{ q.acaja }}"><sc-if value="{{ q.hay }}" hint-placeholder-val="{{ true }}"><div role="img" aria-label="{{ q.n }}" style="animation: {{ q.apop }}"><div class="f" style="width: 48px; height: 32px; background-position: {{ q.bp }}; filter: {{ q.fl }}; animation: {{ q.afl }}"></div></div></sc-if><sc-if value="{{ q.per }}" hint-placeholder-val="{{ false }}"><div class="x" aria-hidden="true" style="position: absolute; left: 10px; top: 2px; width: 32px; height: 32px; background-position: 100% 0; animation: {{ q.ax }}"></div></sc-if></div>
+<span style="position: absolute; z-index: 3; left: {{ q.gx }}; top: {{ q.gy }}; width: 36px; text-align: {{ q.ga }}; color: {{ q.gc }}; animation: {{ q.agol }}">{{ q.gol }}</span>
+<span class="s" style="position: absolute; z-index: 3; left: {{ q.px }}; top: {{ q.py }}; font-size: 16px; line-height: 12px; color: #ffd400; animation: {{ q.agol }}">{{ q.pen }}</span>
+<span style="position: absolute; z-index: 3; left: {{ q.cx }}; top: {{ q.cyy }}; width: 48px; color: {{ q.cc }}; animation: {{ q.acod }}">{{ q.cod }}</span>
+</div></sc-for>
+<div style="position: absolute; left: 576px; top: 188px; filter: {{ copa }}; animation: {{ acopa }}"><img src="/_blob/26897f857f513df2191bed62fd5b9ef6" alt="Copa" style="display: block; width: 128px; height: 136px; image-rendering: pixelated; "></div>
+<sc-for list="{{ final }}" as="q" hint-placeholder-count="2"><div style="position: absolute; z-index: 3; left: {{ q.x }}; top: 360px; width: 100px; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<div style="position: relative; width: 100px; height: 68px; box-sizing: border-box; padding: 2px; background: #0f0f1e; box-shadow: 0 0 0 4px {{ q.marco }}; animation: {{ q.acaja }}"><sc-if value="{{ q.hay }}" hint-placeholder-val="{{ true }}"><div style="animation: {{ q.apop }}"><div class="f" style="width: 96px; height: 64px; background-position: {{ q.bp }}; filter: {{ q.fl }}; animation: {{ q.afl }}"></div></div></sc-if><sc-if value="{{ q.per }}" hint-placeholder-val="{{ false }}"><div class="x" aria-hidden="true" style="position: absolute; left: 18px; top: 2px; width: 64px; height: 64px; background-position: 100% 0; animation: {{ q.ax }}"></div></sc-if></div>
+<span style="margin-top: 4px; color: {{ q.cc }}; animation: {{ q.acod }}">{{ q.cod }}</span><span style="font-size: 32px; color: {{ q.cc }}; animation: {{ q.acod }}">{{ q.gol }}</span></div></sc-for>
+<div style="position: absolute; left: 490px; top: 536px; width: 300px; text-align: center; color: #29d3ff; line-height: 24px">{{ detalle }}</div>
+<div style="position: absolute; left: 490px; top: 584px; width: 300px; display: flex; flex-direction: column; gap: 20px"><sc-if value="{{ juega }}" hint-placeholder-val="{{ true }}"><button class="b" onClick="{{ simular }}" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 24px; box-sizing: border-box; border: 0; background: #ffd400; color: #0a0a14; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #fff3a6, -2px 0 0 #ffd400, 2px 0 0 #ffd400, 0 2px 0 #a37f00, 0 4px 0 #a37f00; ">{{ txt }}</button></sc-if><sc-if value="{{ fin }}" hint-placeholder-val="{{ false }}"><a class="b" href="Admin-Campeon-Mundial.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 24px; box-sizing: border-box; border: 0; background: #ffd400; color: #0a0a14; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #fff3a6, -2px 0 0 #ffd400, 2px 0 0 #ffd400, 0 2px 0 #a37f00, 0 4px 0 #a37f00; ">VER CAMPEÓN</a></sc-if><button class="b" onClick="{{ reiniciar }}" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 16px; box-sizing: border-box; border: 0; background: #14142b; color: #9a9ac0; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #9a9ac0, 0 2px 0 #9a9ac0, -2px 0 0 #9a9ac0, 2px 0 0 #9a9ac0; ">REINICIAR</button></div>
+<img src="/_blob/b357cf8f873a9eae53edfef1e93fa159" alt="" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; image-rendering: pixelated; pointer-events: none">
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 720}}'>
+const R=[[[16,3,4,3,0,0],[33,11,1,1,0,1],[0,4,1,1,1,1],[21,9,0,3,1,0],[40,44,1,2,1,0],[31,38,2,1,0,0],[13,20,0,1,1,0],[24,28,1,1,1,1],[8,23,3,0,0,0],[19,32,1,2,1,0],[2,18,0,1,1,0],[45,42,2,0,0,0],[36,29,3,1,0,0],[15,25,0,1,1,0],[7,26,1,2,1,0],[43,14,1,0,0,0]],[[16,33,0,1,1,0],[4,9,0,1,1,0],[44,31,0,1,1,0],[20,28,2,3,1,0],[8,32,1,7,1,0],[18,45,0,1,1,0],[36,25,2,1,0,0],[26,43,0,1,1,0]],[[33,9,0,0,1,1],[31,28,1,4,1,0],[32,45,1,1,1,1],[36,43,3,1,0,0]],[[9,28,2,3,1,0],[45,36,0,1,1,0]],[[28,36,3,1,0,0]]], E=[["MEX","MÉXICO"],["RSA","SUDÁFRICA"],["KOR","COREA SUR"],["CZE","CHEQUIA"],["CAN","CANADÁ"],["BIH","BOSNIA"],["QAT","CATAR"],["SUI","SUIZA"],["BRA","BRASIL"],["MAR","MARRUECOS"],["HAI","HAITÍ"],["SCO","ESCOCIA"],["USA","EE. UU."],["PAR","PARAGUAY"],["AUS","AUSTRALIA"],["TUR","TURQUÍA"],["GER","ALEMANIA"],["CUW","CURAZAO"],["CIV","C. DE MARFIL"],["ECU","ECUADOR"],["NED","P. BAJOS"],["JPN","JAPÓN"],["SWE","SUECIA"],["TUN","TÚNEZ"],["BEL","BÉLGICA"],["EGY","EGIPTO"],["IRN","IRÁN"],["NZL","N. ZELANDA"],["ESP","ESPAÑA"],["CPV","CABO VERDE"],["KSA","ARABIA S."],["URU","URUGUAY"],["FRA","FRANCIA"],["SEN","SENEGAL"],["IRQ","IRAK"],["NOR","NORUEGA"],["ARG","ARGENTINA"],["ALG","ARGELIA"],["AUT","AUSTRIA"],["JOR","JORDANIA"],["POR","PORTUGAL"],["COD","RD CONGO"],["UZB","UZBEKISTÁN"],["COL","COLOMBIA"],["ENG","INGLATERRA"],["CRO","CROACIA"],["GHA","GHANA"],["PAN","PANAMÁ"]], XS=[88,196,304,412], ROT=["DIECISEISAVOS","OCTAVOS","CUARTOS","SEMIFINALES","LA FINAL"];
+const NR = 4, A = 52, H = 36, Y0 = 84, GAP = 26, ALTO = 78, SEP = 38, CY = 394, TH = 32, FW = 100, FH = 68;
+const cy = (r, m, k) => r === 0 ? Y0 + m * ALTO + 18 + k * SEP : (cy(r - 1, 2 * m + k, 0) + cy(r - 1, 2 * m + k, 1)) / 2;
+const T = { REVELA: 420, X: 240, OSCURECE: 200, LINEA_INI: 560, TRAMO: 160, POP: 160, ESCALON: 90 };
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { r: NR, ult: -1, ver: null }; }
+componentWillUnmount() { clearTimeout(this.t); }
+renderVals() {
+const s = this.state, cas = [], lin = [], fin = s.r > NR;
+const bp = (i, w, h) => '-' + (i % 12) * w + 'px -' + Math.floor(i / 12) * h + 'px';
+for (let r = 0; r < NR; r++) for (let j = 0; j < R[r].length; j++) {
+const p = R[r][j], n = R[r].length / 2, der = j >= n, m = der ? j - n : j, jug = r < s.r, hay = r <= s.r, an = r === s.ult, d = m * T.ESCALON;
+const x = der ? 1280 - XS[r] - A : XS[r], ym = (cy(r, m, 0) + cy(r, m, 1)) / 2;
+const x0 = der ? x - GAP : x + A + GAP, x1 = r === NR - 1 ? (der ? 748 : 532) : (der ? 1280 - XS[r + 1] : XS[r + 1]), mx = Math.round((x0 + x1) / 4) * 2;
+const seg = (xa, ya, xb, yb, oro, del, dur) => lin.push({ x: Math.min(xa, xb) - (xa === xb ? 2 : 0) + 'px', y: Math.min(ya, yb) - 2 + 'px', w: (xa === xb ? 4 : Math.abs(xb - xa)) + 'px', h: (xa === xb ? Math.abs(yb - ya) + 4 : 4) + 'px', c: oro ? '#ffd400' : '#33335c', z: oro ? 2 : 1,
+a: oro && an ? (xa === xb ? 'liny ' : 'linx ') + dur + 'ms steps(4) ' + del + 'ms both' : 'none', o: (xb < xa ? '100%' : '0') + ' ' + (yb < ya ? '100%' : '0') });
+for (const k of [0, 1]) {
+const y = cy(r, m, k), i = p[k], g = jug && p[4] === k, per = jug && p[4] !== k;
+seg(x0, y, mx, y, false); 
+cas.push({ hay, x: x + 'px', y: y - H / 2 + 'px', bp: bp(i, 48, TH), n: E[i][1], marco: g ? '#ffd400' : per ? '#4a2030' : hay ? '#6a6a9c' : '#2c2c4e', fondo: g ? '#2b2400' : '#0f0f1e',
+fl: per ? 'grayscale(1) brightness(.6)' : 'none', afl: per && an ? 'apaga ' + T.OSCURECE + 'ms steps(2) ' + (T.REVELA + T.X + d) + 'ms both' : 'none',
+per, ax: an ? 'tacha ' + T.X + 'ms steps(4) ' + (T.REVELA + d) + 'ms both' : 'none', apop: r > 0 && r - 1 === s.ult ? 'pop ' + T.POP + 'ms steps(3) ' + (T.LINEA_INI + 3 * T.TRAMO + (2 * m + k) * T.ESCALON) + 'ms both' : 'none',
+gol: jug ? p[2 + k] : '', pen: g && p[5] ? 'P' : '', gx: (der ? x - 42 : x + A + 6) + 'px', ga: der ? 'right' : 'left', gy: y - 8 + 'px', py: y + 10 + 'px', px: (der ? x - 18 : x + A + 8) + 'px', gc: g ? '#ffd400' : '#7d7da0', agol: an ? 'aparece 80ms steps(1) ' + d + 'ms both' : 'none',
+cod: hay ? E[i][0] : '', cx: (r === 0 ? (der ? x + A + 8 : x - 56) : x + 2) + 'px', cyy: (r === 0 ? y - 8 : y + H / 2 + 6) + 'px', cc: per ? '#7d7da0' : g ? '#ffd400' : '#ffffff', acod: an ? 'neutro 80ms steps(1) ' + (T.REVELA + d) + 'ms both' : r > 0 && r - 1 === s.ult ? 'aparece 80ms steps(1) ' + (T.LINEA_INI + 3 * T.TRAMO + (2 * m + k) * T.ESCALON) + 'ms both' : 'none', acaja: an ? 'neutra 80ms steps(1) ' + (T.REVELA + d) + 'ms both' : 'none',
+ver: () => this.setState({ ver: jug ? E[p[0]][0] + ' ' + p[2] + '-' + p[3] + ' ' + E[p[1]][0] + (p[5] ? ' PEN' : '') : null }) });
+}
+seg(mx, cy(r, m, 0), mx, cy(r, m, 1), false); const yd = r === NR - 1 ? CY : ym; seg(mx, ym, mx, yd, false); seg(mx, yd, x1, yd, false);
+if (jug) { const yg = cy(r, m, p[4]), t0 = T.LINEA_INI + d; seg(x0, yg, mx, yg, true, t0, T.TRAMO); seg(mx, yg, mx, yd, true, t0 + T.TRAMO, T.TRAMO); seg(mx, yd, x1, yd, true, t0 + 2 * T.TRAMO, T.TRAMO); }
+}
+const f = R[NR][0], hayF = s.r >= NR, anF = s.ult === NR;
+const final = [0, 1].map((k) => { const g = fin && f[4] === k, per = fin && !g; return { hay: hayF, x: k ? '648px' : '532px', bp: bp(f[k], 96, 64), cod: hayF ? E[f[k]][0] : '', gol: fin ? f[2 + k] : '-', marco: g ? '#ffd400' : per ? '#4a2030' : hayF ? '#ffffff' : '#33335c', acod: anF ? 'neutro 80ms steps(1) ' + T.REVELA + 'ms both' : s.ult === NR - 1 ? 'aparece 80ms steps(1) ' + (T.LINEA_INI + 3 * T.TRAMO) + 'ms both' : 'none', acaja: anF ? 'neutraf 80ms steps(1) ' + T.REVELA + 'ms both' : 'none', per, fl: per ? 'grayscale(1) brightness(.6)' : 'none', cc: per ? '#7d7da0' : g ? '#ffd400' : '#ffffff',
+ax: anF ? 'tacha ' + T.X + 'ms steps(4) ' + T.REVELA + 'ms both' : 'none', afl: per && anF ? 'apaga ' + T.OSCURECE + 'ms steps(2) ' + (T.REVELA + T.X) + 'ms both' : 'none', apop: s.ult === NR - 1 ? 'pop ' + T.POP + 'ms steps(3) ' + (T.LINEA_INI + 3 * T.TRAMO) + 'ms both' : 'none' }; });
+return { cas, lin, final, fin, atit: anF ? 'aparece 80ms steps(1) 860ms both' : 'none', acopa: anF ? 'oscura 80ms steps(1) 860ms both' : 'none', juega: !fin, copa: fin ? 'none' : 'brightness(.55)', cls: fin ? '' : '',
+ronda: fin ? 'CAMPEÓN: ' + E[f[f[4]]][1] : ROT[s.r], txt: s.r === NR ? 'JUGAR FINAL' : 'SIMULAR RONDA', detalle: s.ver || '',
+simular: () => this.setState({ r: s.r + 1, ult: s.r, ver: null }), reiniciar: () => this.setState({ r: 0, ult: -1, ver: null }) };
+}
+}
+</script>
+</body>
+</html>

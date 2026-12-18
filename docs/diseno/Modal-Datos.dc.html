@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Actualizar datos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Mundial Pixel';src:url(/_blob/06acaf77f9e708dd9be772aa8e6cb85f) format('woff2');font-display:swap}
+@font-face{font-family:'Silkscreen';font-weight:400;src:url(/_blob/f433e8dc884c76cb15b2f3b304737c3f) format('woff2');font-display:swap}
+@font-face{font-family:'Silkscreen';font-weight:700;src:url(/_blob/d49c239db69b8e398984e0f1c463a285) format('woff2');font-display:swap}
+body{margin:0;background:#0a0a14}
+a{color:#ffd400}a:hover{color:#ffffff}
+.s{font-family:'Silkscreen','Press Start 2P',monospace}
+.b:hover{filter:brightness(1.15);transform:translateY(-2px)}.b:active{transform:translateY(4px)}
+.b:focus-visible{outline:2px solid #ffffff;outline-offset:4px}
+@keyframes parpadeo{50%{opacity:.35}}.bl{animation:parpadeo 800ms steps(1) infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; box-sizing: border-box; overflow: hidden; background: #0a0a14; color: #ffffff; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; -webkit-font-smoothing: none">
+<div aria-hidden="true"><img src="/_blob/9a398a461bb332d92d5a29fd1a7de9c0" alt="" style="display: block; width: 1280px; height: 720px; image-rendering: pixelated; position: absolute; left: 0; top: 0">
+<h1 style="position: absolute; left: 112px; top: 40px; margin: 0"><img src="/_blob/4e4943a24401016ab8343832a7817f6c" alt="Mundial Fighter" style="display: block; width: 1056px; height: 352px; image-rendering: pixelated; "></h1>
+<nav aria-label="Competición" style="position: absolute; left: 0; top: 424px; width: 1280px; display: flex; justify-content: center; gap: 40px">
+<a class="b" href="Seleccion-Mundial.dc.html" style="display: flex; align-items: center; gap: 24px; width: 420px; height: 112px; box-sizing: border-box; padding: 0 32px; background: #ffd400; color: #0a0a14; font: 32px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; box-shadow: 0 -4px 0 #fff3a6, -4px 0 0 #ffd400, 4px 0 0 #ffd400, 0 4px 0 #a37f00, 0 8px 0 #a37f00"><img src="/_blob/26897f857f513df2191bed62fd5b9ef6" alt="" style="display: block; width: 64px; height: 68px; image-rendering: pixelated; flex: none">MUNDIAL</a>
+<a class="b" href="Seleccion-Champions.dc.html" style="display: flex; align-items: center; gap: 24px; width: 420px; height: 112px; box-sizing: border-box; padding: 0 20px; background: #e8e8f4; color: #0a0a14; font: 32px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; box-shadow: 0 -4px 0 #ffffff, -4px 0 0 #e8e8f4, 4px 0 0 #e8e8f4, 0 4px 0 #8794b3, 0 8px 0 #8794b3"><img src="/_blob/48eecb088b2334a02c15370c80757183" alt="" style="display: block; width: 64px; height: 68px; image-rendering: pixelated; flex: none">CHAMPIONS</a>
+</nav>
+<div style="position: absolute; left: 48px; top: 636px; width: 1184px; display: flex; justify-content: space-between; align-items: center">
+<a class="b" href="Modal-Datos.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 16px; box-sizing: border-box; border: 0; background: #14142b; color: #9a9ac0; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #9a9ac0, 0 2px 0 #9a9ac0, -2px 0 0 #9a9ac0, 2px 0 0 #9a9ac0; ">ACTUALIZAR DATOS</a>
+<div style="display: flex; gap: 16px; align-items: center"><span style="color: #9a9ac0">RÉCORD DEL DÍA</span><span style="color: #ffd400">HFT</span><span>RACHA 3/3</span></div>
+</div></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(5, 5, 12, .84)"></div>
+<div role="dialog" aria-modal="true" aria-labelledby="titulo-datos" style="position: absolute; left: 280px; top: 72px; width: 720px; box-sizing: border-box; padding: 32px; display: flex; flex-direction: column; gap: 28px; background: #14142b; box-shadow: 0 -2px 0 #ffd400, 0 2px 0 #ffd400, -2px 0 0 #ffd400, 2px 0 0 #ffd400">
+<div style="display: flex; justify-content: space-between; align-items: center"><h1 id="titulo-datos" style="margin: 0; font-size: 32px; font-weight: 400; color: #ffd400">ACTUALIZAR DATOS</h1><a class="b" href="Main.dc.html" aria-label="Cerrar" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 14px; box-sizing: border-box; border: 0; background: #14142b; color: #ffffff; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #6a6a9c, 0 2px 0 #6a6a9c, -2px 0 0 #6a6a9c, 2px 0 0 #6a6a9c; ">X</a></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><label class="s" for="prov" style="color: #9a9ac0; font-size: 16px">Proveedor</label><select id="prov" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 16px; border: 0; border-radius: 0; background: #05050c; color: #ffffff; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; outline-offset: 4px; box-shadow: 0 -2px 0 #6a6a9c, 0 2px 0 #6a6a9c, -2px 0 0 #6a6a9c, 2px 0 0 #6a6a9c"><option>FOOTBALL-DATA.ORG</option><option>API-FOOTBALL</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><label class="s" for="clave" style="color: #9a9ac0; font-size: 16px">Tu API key</label><div style="display: flex; gap: 16px"><input id="clave" type="{{ tipo }}" autocomplete="off" spellcheck="false" placeholder="PEGA TU CLAVE AQUÍ" value="CLAVE-DE-EJEMPLO" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 16px; border: 0; border-radius: 0; background: #05050c; color: #ffffff; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; outline-offset: 4px; box-shadow: 0 -2px 0 #6a6a9c, 0 2px 0 #6a6a9c, -2px 0 0 #6a6a9c, 2px 0 0 #6a6a9c; flex: 1; min-width: 0"><button class="b" type="button" onClick="{{ alternar }}" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 48px; padding: 0 16px; box-sizing: border-box; border: 0; background: #14142b; color: #9a9ac0; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #9a9ac0, 0 2px 0 #9a9ac0, -2px 0 0 #9a9ac0, 2px 0 0 #9a9ac0; width: 144px; flex: none">{{ verTxt }}</button></div>
+<span class="s" style="color: #29d3ff; font-size: 16px; line-height: 20px; font-weight: 400; ">Tu clave se usa solo en esta sesión y no se guarda.</span></div>
+<div class="{{ cursor }}" style="display: flex; flex-direction: column"><button class="b" type="button" onClick="{{ ir }}" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 64px; padding: 0 24px; box-sizing: border-box; border: 0; background: #ffd400; color: #0a0a14; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #fff3a6, -2px 0 0 #ffd400, 2px 0 0 #ffd400, 0 2px 0 #a37f00, 0 4px 0 #a37f00; ">{{ accion }}</button></div>
+<div role="status" style="display: flex; justify-content: space-between; padding-top: 24px; border-top: 2px solid #3a3a6a"><div style="display: flex; flex-direction: column; gap: 12px"><span class="s" style="color: #9a9ac0; font-size: 16px; line-height: 20px; font-weight: 400; ">Última actualización</span><span>16/12/2026 17:08</span></div><div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-end"><span class="s" style="color: #9a9ac0; font-size: 16px; line-height: 20px; font-weight: 400; ">Partidos nuevos</span><span style="color: #3ddc6a">{{ nuevos }}</span></div></div>
+</div>
+<img src="/_blob/b357cf8f873a9eae53edfef1e93fa159" alt="" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; image-rendering: pixelated; pointer-events: none">
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 720}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { ver: false, est: 'listo', nuevos: 18 }; }
+componentWillUnmount() { clearTimeout(this.t); }
+renderVals() {
+const s = this.state, c = s.est === 'cargando';
+return { tipo: s.ver ? 'text' : 'password', verTxt: s.ver ? 'OCULTAR' : 'VER', alternar: () => this.setState({ ver: !s.ver }),
+accion: c ? 'CARGANDO...' : 'ACTUALIZAR', cursor: c ? 'bl' : '', nuevos: c ? '...' : s.nuevos,
+ir: () => { if (c) return; this.setState({ est: 'cargando' }); this.t = setTimeout(() => this.setState({ est: 'listo', nuevos: 0 }), 1200); } };
+}
+}
+</script>
+</body>
+</html>

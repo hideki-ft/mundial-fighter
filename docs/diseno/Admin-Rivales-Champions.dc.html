@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Revelación de rivales · Champions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Mundial Pixel';src:url(/_blob/06acaf77f9e708dd9be772aa8e6cb85f) format('woff2');font-display:swap}
+@font-face{font-family:'Silkscreen';font-weight:400;src:url(/_blob/f433e8dc884c76cb15b2f3b304737c3f) format('woff2');font-display:swap}
+@font-face{font-family:'Silkscreen';font-weight:700;src:url(/_blob/d49c239db69b8e398984e0f1c463a285) format('woff2');font-display:swap}
+body{margin:0;background:#0a0a14}
+a{color:#ffd400}a:hover{color:#ffffff}
+.s{font-family:'Silkscreen','Press Start 2P',monospace}
+.b:hover{filter:brightness(1.15);transform:translateY(-2px)}.b:active{transform:translateY(4px)}
+.b:focus-visible{outline:2px solid #ffffff;outline-offset:4px}
+@keyframes parpadeo{50%{opacity:.35}}.bl{animation:parpadeo 800ms steps(1) infinite}
+.c{background-image:url(/_blob/d2a349318f3a865531215bc64051fb62);background-size:1200% 300%;image-rendering:pixelated}
+@keyframes g1{0%{transform:scaleX(0)}50%{transform:scaleX(.5)}100%{transform:none}}@keyframes g2{0%{transform:scaleX(0)}50%{transform:scaleX(.5)}100%{transform:none}}.giro1{animation:g1 240ms steps(2) both}.giro2{animation:g2 240ms steps(2) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; box-sizing: border-box; overflow: hidden; background: #0a0a14; color: #ffffff; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; -webkit-font-smoothing: none">
+<header style="position: absolute; left: 32px; top: 16px; width: 1216px; display: flex; justify-content: space-between; align-items: center">
+<span style="width: 180px; color: #ffd400">CHAMPIONS</span><nav aria-label="Fases" style="display: flex; gap: 8px"><a href="Admin-Sorteo-Champions.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #0a0a14; background: #ffd400">SORTEO</a><a href="Admin-Liga-Champions.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #9a9ac0; background: transparent">LIGA</a><a href="Admin-Llaves-Champions.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #9a9ac0; background: transparent">LLAVES</a><a href="Admin-Campeon-Champions.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #9a9ac0; background: transparent">CAMPEÓN</a><a href="Admin-Stats-Champions.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; text-decoration: none; color: #9a9ac0; background: transparent">ESTADÍSTICAS</a></nav><div style="width: 180px; display: flex; justify-content: flex-end"><a class="b" href="Seleccion-Champions.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 16px; box-sizing: border-box; border: 0; background: #14142b; color: #9a9ac0; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #9a9ac0, 0 2px 0 #9a9ac0, -2px 0 0 #9a9ac0, 2px 0 0 #9a9ac0; ">SALIR</a></div>
+</header>
+<div style="position: absolute; left: 32px; top: 80px; width: 1216px; height: 48px; display: flex; justify-content: space-between; align-items: center"><h1 style="margin: 0; font-size: 16px; font-weight: 400; white-space: nowrap">RIVALES</h1><span class="s" style="color: #9a9ac0; font-size: 16px; line-height: 20px; font-weight: 400; ">Sorteados: {{ n }}/36</span><div style="display: flex; gap: 20px"><sc-if value="{{ falta }}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 20px"><button class="b" onClick="{{ sig }}" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 24px; box-sizing: border-box; border: 0; background: #ffd400; color: #0a0a14; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #fff3a6, -2px 0 0 #ffd400, 2px 0 0 #ffd400, 0 2px 0 #a37f00, 0 4px 0 #a37f00; ">SIGUIENTE CLUB</button><button class="b" onClick="{{ todo }}" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 16px; box-sizing: border-box; border: 0; background: #14142b; color: #ffffff; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #6a6a9c, 0 2px 0 #6a6a9c, -2px 0 0 #6a6a9c, 2px 0 0 #6a6a9c; ">REVELAR TODO</button></div></sc-if><sc-if value="{{ fin }}" hint-placeholder-val="{{ false }}"><a class="b" href="Admin-Liga-Champions.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0 24px; box-sizing: border-box; border: 0; background: #ffd400; color: #0a0a14; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 -2px 0 #fff3a6, -2px 0 0 #ffd400, 2px 0 0 #ffd400, 0 2px 0 #a37f00, 0 4px 0 #a37f00; ">IR A LA LIGA</a></sc-if></div></div>
+<section aria-label="Club" style="position: absolute; left: 34px; top: 148px; width: 504px; height: 552px; box-sizing: border-box; padding: 24px 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: #14142b; box-shadow: 0 -2px 0 #3a3a6a, 0 2px 0 #3a3a6a, -2px 0 0 #3a3a6a, 2px 0 0 #3a3a6a">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 20px"><div class="c" role="img" aria-label="Escudo" style="width: 192px; height: 192px; background-position: {{ bp }}"></div><span style="font-size: 32px; white-space: nowrap; color: #ffd400">{{ nombre }}</span></div>
+<div style="display: grid; grid-template-columns: repeat(9, 52px); gap: 4px">
+<sc-for list="{{ clubes }}" as="q" hint-placeholder-count="36"><button aria-label="{{ q.n }}" onClick="{{ q.ver }}" style="width: 52px; height: 52px; padding: 2px; border: 0; background: #0f0f1e; box-shadow: inset 0 0 0 2px {{ q.marco }}; cursor: pointer"><span class="c" style="display: block; width: 48px; height: 48px; opacity: {{ q.op }}; background-position: {{ q.bp }}"></span></button></sc-for>
+</div></section>
+<section aria-label="Ocho rivales" style="position: absolute; left: 562px; top: 148px; width: 684px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: grid; grid-template-columns: 48px 1fr 1fr; gap: 14px; height: 20px"><span class="s" style="color: #9a9ac0; font-size: 16px; line-height: 20px; font-weight: 400; "></span><span class="s" style="color: #9a9ac0; font-size: 16px; line-height: 20px; font-weight: 400; ">En casa</span><span class="s" style="color: #9a9ac0; font-size: 16px; line-height: 20px; font-weight: 400; ">De visita</span></div>
+<sc-for list="{{ filas }}" as="f" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 48px 1fr 1fr; gap: 14px; height: 118px">
+<div style="display: flex; align-items: center; justify-content: center; background: #1d1d3d; color: #ffd400; font-size: 32px" aria-label="Bombo {{ f.b }}">{{ f.b }}</div>
+<sc-for list="{{ f.dos }}" as="r" hint-placeholder-count="2"><div class="{{ r.cls }}" style="animation-delay: {{ r.d }}; display: flex; align-items: center; gap: 8px; padding-left: 8px; min-width: 0; background: #14142b; box-shadow: 0 -2px 0 #3a3a6a, 0 2px 0 #3a3a6a, -2px 0 0 #3a3a6a, 2px 0 0 #3a3a6a"><span class="c" style="display: block; flex: none; width: 96px; height: 96px; background-position: {{ r.bp }}"></span><span style="font-size: 16px; line-height: 24px">{{ r.n }}</span></div></sc-for>
+</div></sc-for>
+</section>
+<img src="/_blob/b357cf8f873a9eae53edfef1e93fa159" alt="" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; image-rendering: pixelated; pointer-events: none">
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 720}}'>
+const E=[["PARÍS SG",[[7,5],[10,12],[26,23],[28,32]]],["BAYERN",[[6,8],[16,14],[20,19],[27,34]]],["REAL MADRID",[[4,6],[17,10],[22,25],[31,30]]],["LIVERPOOL",[[8,4],[13,15],[23,24],[33,31]]],["INTER",[[3,2],[15,9],[25,18],[29,28]]],["MAN. CITY",[[0,7],[11,13],[21,22],[30,33]]],["ARSENAL",[[2,1],[9,16],[19,21],[35,27]]],["BARCELONA",[[5,0],[12,11],[18,26],[32,35]]],["ATLÉTICO",[[1,3],[14,17],[24,20],[34,29]]],["DORTMUND",[[4,6],[16,12],[23,20],[30,35]]],["ROMA",[[2,0],[11,14],[19,24],[28,30]]],["SPORTING",[[7,5],[14,10],[26,25],[31,33]]],["ASTON VILLA",[[0,7],[9,15],[24,26],[34,27]]],["PORTO",[[5,3],[17,16],[21,18],[27,31]]],["MAN. UNITED",[[1,8],[10,11],[22,23],[35,32]]],["BRUJAS",[[3,4],[12,17],[20,21],[33,29]]],["BETIS",[[6,1],[13,9],[18,19],[32,28]]],["PSV",[[8,2],[15,13],[25,22],[29,34]]],["FEYENOORD",[[4,7],[13,16],[22,26],[32,34]]],["LILLE",[[1,6],[16,10],[26,20],[28,29]]],["BODØ/GLIMT",[[8,1],[9,15],[19,21],[31,33]]],["NAPOLI",[[6,5],[15,13],[20,23],[34,35]]],["LEIPZIG",[[5,2],[17,14],[25,18],[33,32]]],["VILLARREAL",[[0,3],[14,9],[21,24],[35,27]]],["FENERBAHÇE",[[3,8],[10,12],[23,25],[27,31]]],["SHAKHTAR",[[2,4],[11,17],[24,22],[30,28]]],["GALATASARAY",[[7,0],[12,11],[18,19],[29,30]]],["SLAVIA P.",[[6,1],[12,13],[23,24],[33,35]]],["SLOVAN B.",[[4,0],[16,10],[25,19],[29,31]]],["STUTTGART",[[8,4],[15,17],[19,26],[34,28]]],["AEK ATENAS",[[2,5],[10,9],[26,25],[31,32]]],["LASK",[[3,2],[13,11],[24,20],[28,30]]],["COMO",[[0,7],[14,16],[22,18],[30,33]]],["LENS",[[5,3],[11,15],[20,22],[32,27]]],["VIKING",[[1,8],[17,12],[18,21],[35,29]]],["SABAH",[[7,6],[9,14],[21,23],[27,34]]]];
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { i: 7, vistos: 8, anim: 0 }; }
+componentWillUnmount() { clearTimeout(this.t); }
+ir(i) { this.setState({ i, vistos: Math.max(this.state.vistos, i + 1), anim: this.state.anim + 1 }); }
+todo() { const paso = () => { if (this.state.vistos >= 36) return; this.ir(this.state.vistos); this.t = setTimeout(paso, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 160); }; clearTimeout(this.t); paso(); }
+renderVals() {
+const s = this.state, bp = (i, w) => '-' + (i % 12) * w + 'px -' + Math.floor(i / 12) * w + 'px', mios = new Set(E[s.i][1].flat());
+return {
+fin: s.vistos >= 36, falta: s.vistos < 36, n: s.vistos, sig: () => this.ir(Math.min(35, s.vistos)), todo: () => this.todo(),
+nombre: E[s.i][0], bp: bp(s.i, 192),
+clubes: E.map((e, i) => ({ n: e[0], bp: bp(i, 48), op: i < s.vistos ? 1 : .22, marco: i === s.i ? '#ffd400' : mios.has(i) ? '#29d3ff' : '#2c2c4e', ver: () => this.ir(i) })),
+filas: E[s.i][1].map((f, b) => ({ b: b + 1, dos: f.map((r, k) => ({ n: E[r][0], bp: bp(r, 96), cls: s.anim ? (s.anim % 2 ? 'giro1' : 'giro2') : '', d: (b * 2 + k) * 90 + 'ms' })) }))
+};
+}
+}
+</script>
+</body>
+</html>

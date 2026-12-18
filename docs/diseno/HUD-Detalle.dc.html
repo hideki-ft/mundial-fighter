@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Bandera y escudo en el HUD</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Mundial Pixel';src:url(/_blob/06acaf77f9e708dd9be772aa8e6cb85f) format('woff2');font-display:swap}
+@font-face{font-family:'Silkscreen';font-weight:400;src:url(/_blob/f433e8dc884c76cb15b2f3b304737c3f) format('woff2');font-display:swap}
+@font-face{font-family:'Silkscreen';font-weight:700;src:url(/_blob/d49c239db69b8e398984e0f1c463a285) format('woff2');font-display:swap}
+body{margin:0;background:#0a0a14}
+a{color:#ffd400}a:hover{color:#ffffff}
+.s{font-family:'Silkscreen','Press Start 2P',monospace}
+.b:hover{filter:brightness(1.15);transform:translateY(-2px)}.b:active{transform:translateY(4px)}
+.b:focus-visible{outline:2px solid #ffffff;outline-offset:4px}
+@keyframes parpadeo{50%{opacity:.35}}.bl{animation:parpadeo 800ms steps(1) infinite}
+.f{background-image:url(/_blob/473a9edf38576aa9e6fe927e0623860c);background-size:1200% 400%;image-rendering:pixelated}
+.c{background-image:url(/_blob/d2a349318f3a865531215bc64051fb62);background-size:1200% 300%;image-rendering:pixelated}
+.rm{background-image:url(/_blob/ff6a908525f650c5e09cdfabeac1687b);background-size:200% 100%;image-rendering:pixelated}.rc{background-image:url(/_blob/de2b9323accc8e78ae61bcc1bbd4be5a);background-size:200% 100%;image-rendering:pixelated}
+.x{background-image:url(/_blob/96d5f773d0fd21888eb0d32a65045904);background-size:500% 100%;image-rendering:pixelated}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; box-sizing: border-box; overflow: hidden; background: #0a0a14; color: #ffffff; font: 16px/1 'Mundial Pixel', 'Press Start 2P', monospace; -webkit-font-smoothing: none">
+<h1 style="position: absolute; left: 32px; top: 28px; margin: 0; font-size: 32px; font-weight: 400; color: #ffd400">BANDERA Y ESCUDO EN EL HUD</h1>
+<div style="position: absolute; left: 32px; top: 96px; width: 640px; height: 248px; background: #1c5c2a; overflow: hidden">
+<div style="position: absolute; left: 24px; top: 24px; width: 112px; height: 96px; background: #000000; box-shadow: 0 0 0 8px #ffd400"><div class="rm" style="width: 112px; height: 96px; background-position: 0 0"></div></div>
+<div style="position: absolute; left: 176px; top: 60px; width: 800px; height: 64px; background: #5a0d0d; box-shadow: 0 0 0 12px #000000"><div style="width: 624px; height: 64px; background: #ffd400"></div><div style="position: absolute; left: 0; top: 0; width: 624px; height: 12px; background: #fff3a6"></div></div>
+<div style="position: absolute; left: 24px; top: 160px; display: flex; align-items: center; gap: 24px"><div style="display: flex; box-shadow: 0 0 0 4px #000000"><div class="f" role="img" aria-label="Bandera de España" style="width: 96px; height: 64px; flex: none; background-position: -384px -128px"></div></div><span style="font-size: 32px; text-shadow: 4px 4px 0 #000000">ESPAÑA</span></div>
+</div><div style="position: absolute; left: 32px; top: 376px; width: 640px; height: 248px; background: #1c5c2a; overflow: hidden">
+<div style="position: absolute; left: 24px; top: 24px; width: 112px; height: 96px; background: #000000; box-shadow: 0 0 0 8px #ffd400"><div class="rc" style="width: 112px; height: 96px; background-position: 0 0"></div></div>
+<div style="position: absolute; left: 176px; top: 60px; width: 800px; height: 64px; background: #5a0d0d; box-shadow: 0 0 0 12px #000000"><div style="width: 624px; height: 64px; background: #ffd400"></div><div style="position: absolute; left: 0; top: 0; width: 624px; height: 12px; background: #fff3a6"></div></div>
+<div style="position: absolute; left: 24px; top: 148px; display: flex; align-items: center; gap: 24px"><div class="c" role="img" aria-label="Escudo Real Madrid" style="width: 96px; height: 96px; flex: none; background-position: -192px -0px"></div><span style="font-size: 32px; text-shadow: 4px 4px 0 #000000">REAL MADRID</span></div>
+</div>
+<div style="position: absolute; left: 712px; top: 96px; width: 536px; display: flex; flex-direction: column; gap: 16px"><h2 style="margin: 0; font-size: 16px; font-weight: 400">BANDERA 24×16</h2><dl style="margin: 0; display: grid; grid-template-columns: 208px 1fr; row-gap: 12px"><dt class="s" style="font-size: 16px; line-height: 20px; color: #9a9ac0">HUD</dt><dd class="s" style="margin: 0; font-size: 16px; line-height: 20px; color: #ffffff">×1 en el lienzo: x 20, y 42</dd><dt class="s" style="font-size: 16px; line-height: 20px; color: #9a9ac0">Pantalla VS</dt><dd class="s" style="margin: 0; font-size: 16px; line-height: 20px; color: #ffffff">×7 = 168×112</dd><dt class="s" style="font-size: 16px; line-height: 20px; color: #9a9ac0">Marco</dt><dd class="s" style="margin: 0; font-size: 16px; line-height: 20px; color: #ffffff">1 px negro</dd></dl><div style="display: flex; gap: 40px"><div style="display: flex; flex-direction: column; align-items: center; gap: 12px; width: 120px"><div style="display: flex; align-items: center; height: 72px"><div style="position: relative; display: flex; box-shadow: 0 0 0 4px #000000"><div class="f" role="img" aria-label="Bandera de Argentina" style="width: 96px; height: 64px; flex: none; background-position: -0px -192px"></div></div></div><span class="s" style="color: #ffffff; font-size: 16px; line-height: 20px; font-weight: 400; ">En juego</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 12px; width: 120px"><div style="display: flex; align-items: center; height: 72px"><div style="position: relative; display: flex; box-shadow: 0 0 0 4px #ffd400"><div class="f" role="img" aria-label="Bandera de Argentina" style="width: 96px; height: 64px; flex: none; background-position: -0px -192px"></div></div></div><span class="s" style="color: #ffffff; font-size: 16px; line-height: 20px; font-weight: 400; ">Ganador</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 12px; width: 120px"><div style="display: flex; align-items: center; height: 72px"><div style="position: relative; display: flex; box-shadow: 0 0 0 4px #000000"><div class="f" role="img" aria-label="Bandera de Argentina" style="width: 96px; height: 64px; flex: none; background-position: -0px -192px; filter: grayscale(1) brightness(.6)"></div><div class="x" style="position: absolute; left: 16px; top: 0px; width: 64px; height: 64px; background-position: 100% 0"></div></div></div><span class="s" style="color: #ffffff; font-size: 16px; line-height: 20px; font-weight: 400; ">K.O.</span></div></div></div>
+<div style="position: absolute; left: 712px; top: 376px; width: 536px; display: flex; flex-direction: column; gap: 16px"><h2 style="margin: 0; font-size: 16px; font-weight: 400">ESCUDO 24×24</h2><dl style="margin: 0; display: grid; grid-template-columns: 208px 1fr; row-gap: 12px"><dt class="s" style="font-size: 16px; line-height: 20px; color: #9a9ac0">HUD</dt><dd class="s" style="margin: 0; font-size: 16px; line-height: 20px; color: #ffffff">×1 en el lienzo: x 20, y 42</dd><dt class="s" style="font-size: 16px; line-height: 20px; color: #9a9ac0">Pantalla VS</dt><dd class="s" style="margin: 0; font-size: 16px; line-height: 20px; color: #ffffff">×5 = 120×120</dd><dt class="s" style="font-size: 16px; line-height: 20px; color: #9a9ac0">Marco</dt><dd class="s" style="margin: 0; font-size: 16px; line-height: 20px; color: #ffffff">el contorno del escudo</dd></dl><div style="display: flex; gap: 40px"><div style="display: flex; flex-direction: column; align-items: center; gap: 12px; width: 120px"><div style="display: flex; align-items: center; height: 100px"><div style="position: relative; display: flex; "><div class="c" role="img" aria-label="Escudo París Saint-Germain" style="width: 96px; height: 96px; flex: none; background-position: -0px -0px"></div></div></div><span class="s" style="color: #ffffff; font-size: 16px; line-height: 20px; font-weight: 400; ">En juego</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 12px; width: 120px"><div style="display: flex; align-items: center; height: 100px"><div style="position: relative; display: flex; box-shadow: 0 0 0 4px #ffd400; background: #2b2400"><div class="c" role="img" aria-label="Escudo París Saint-Germain" style="width: 96px; height: 96px; flex: none; background-position: -0px -0px"></div></div></div><span class="s" style="color: #ffffff; font-size: 16px; line-height: 20px; font-weight: 400; ">Ganador</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 12px; width: 120px"><div style="display: flex; align-items: center; height: 100px"><div style="position: relative; display: flex; "><div class="c" role="img" aria-label="Escudo París Saint-Germain" style="width: 96px; height: 96px; flex: none; background-position: -0px -0px; filter: grayscale(1) brightness(.6)"></div><div class="x" style="position: absolute; left: 16px; top: 16px; width: 64px; height: 64px; background-position: 100% 0"></div></div></div><span class="s" style="color: #ffffff; font-size: 16px; line-height: 20px; font-weight: 400; ">K.O.</span></div></div></div>
+<p class="s" style="position: absolute; left: 32px; top: 660px; width: 1216px; margin: 0; font-size: 16px; line-height: 20px; color: #9a9ac0">Medidas en px del lienzo de combate (640×360). El retrato, la barra de vida y el reloj quedan como están: solo cambian la bandera 21×14 y la camiseta.</p>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 720}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
