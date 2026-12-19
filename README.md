@@ -35,6 +35,10 @@ Es HTML + CSS + JavaScript sin dependencias ni build, pero necesita HTTP (usa `f
 - VS Code → extensión **Live Server** → *Open with Live Server*, o
 - `python -m http.server 8000` y abrir http://localhost:8000
 
+Para ACTUALIZAR DATOS con **football-data.org** hay que abrirlo en `http://localhost` sin número de
+puerto (`python -m http.server 80`): su API solo autoriza ese origen exacto. Desde GitHub Pages,
+Live Server o `localhost:8000` el navegador bloquea la respuesta.
+
 ## Estructura
 
 | Archivo | Qué es |

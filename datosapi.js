@@ -246,9 +246,15 @@ const ModalDatos = (() => {
     m.className = `s md-msg ${tipo}`;
   }
 
+  // football-data.org solo autoriza al navegador desde el origen exacto http://localhost (sin
+  // puerto: ni GitHub Pages ni localhost:8000 sirven). Verificado con su respuesta CORS.
+  const ORIGEN_FD = "http://localhost";
+  const AVISO_FD = "FOOTBALL-DATA.ORG SOLO RESPONDE AL JUEGO ABIERTO EN http://localhost (PUERTO 80, SIN NÚMERO). " +
+    "AQUÍ NO FUNCIONA: ÁBRELO EN LOCAL CON  python -m http.server 80  O USA API-FOOTBALL.";
+
   function avisoProveedor() {
     const fd = $("#md-prov").value === "football-data";
-    mensaje(fd ? "FOOTBALL-DATA.ORG SOLO ACEPTA PEDIDOS DESDE http://localhost (CORS)." : "");
+    mensaje(fd && location.origin !== ORIGEN_FD ? AVISO_FD : "", fd ? "error" : "");
   }
 
   async function actualizar() {
@@ -266,7 +272,10 @@ const ModalDatos = (() => {
       for (const comp of ["champions", "mundial"]) {
         let r;
         try { r = await fetch(prov.url(comp), { headers: prov.cabeceras(clave), cache: "no-store" }); }
-        catch { throw new ErrorDatos("EL NAVEGADOR NO PUDO LLEGAR A LA API (RED O CORS)."); }
+        catch {
+          throw new ErrorDatos(prov === PROVEEDORES["football-data"] && location.origin !== ORIGEN_FD
+            ? AVISO_FD : "EL NAVEGADOR NO PUDO LLEGAR A LA API (RED O CORS).");
+        }
         if (r.status === 401 || r.status === 403) throw new ErrorDatos("CLAVE NO VÁLIDA O SIN PERMISO PARA ESTA COMPETICIÓN.");
         if (r.status === 429) throw new ErrorDatos("LÍMITE DE PEDIDOS DE LA API: PRUEBA EN UN MINUTO.");
         if (!r.ok) throw new ErrorDatos(`LA API RESPONDIÓ HTTP ${r.status}.`);
