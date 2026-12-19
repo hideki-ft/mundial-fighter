@@ -1,0 +1,133 @@
+{
+ "hojas": {
+  "escudos48.png": {
+   "piezas": 36,
+   "pixeles_distintos": 0,
+   "malas": []
+  },
+  "escudos96.png": {
+   "piezas": 36,
+   "pixeles_distintos": 0,
+   "malas": []
+  },
+  "banderas.png": {
+   "piezas": 49,
+   "pixeles_distintos": 0,
+   "malas": []
+  },
+  "camisetas_ucl.png": {
+   "piezas": 36,
+   "pixeles_distintos": 0,
+   "malas": []
+  },
+  "camisetas_mundial.png": {
+   "piezas": 49,
+   "pixeles_distintos": 0,
+   "malas": []
+  },
+  "kit_ucl.png": {
+   "piezas": 36,
+   "pixeles_distintos": 0,
+   "malas": []
+  },
+  "kit_mundial.png": {
+   "piezas": 49,
+   "pixeles_distintos": 0,
+   "malas": []
+  }
+ },
+ "suplente": {
+  "pixeles_distintos": 0
+ },
+ "generador": {
+  "PSG": 96.5,
+  "BAY": 100,
+  "RMA": 99.8,
+  "LIV": 100,
+  "INT": 73.6,
+  "MCI": 81.3,
+  "ARS": 99.7,
+  "BAR": 86,
+  "ATM": 73.5,
+  "BVB": 99.8,
+  "ROM": 100,
+  "SCP": 58.6,
+  "AVL": 99.7,
+  "FCP": 86,
+  "MUN": 99.8,
+  "BRU": 79.8,
+  "BET": 73.6,
+  "PSV": 86,
+  "FEY": 97.1,
+  "LIL": 83,
+  "BOD": 82.6,
+  "NAP": 100,
+  "RBL": 62.7,
+  "VIL": 82.6,
+  "FEN": 84.7,
+  "SHA": 99.8,
+  "GAL": 96.6,
+  "SLA": 97.1,
+  "SLO": 82,
+  "VFB": 85,
+  "AEK": 86,
+  "LAS": 73.4,
+  "COM": 63,
+  "LEN": 81.3,
+  "VIK": 100,
+  "SAB": 100,
+  "MEX": 100,
+  "RSA": 99.8,
+  "KOR": 82.6,
+  "CZE": 100,
+  "CAN": 81.3,
+  "BIH": 100,
+  "QAT": 100,
+  "SUI": 100,
+  "BRA": 100,
+  "MAR": 99.8,
+  "HAI": 100,
+  "SCO": 100,
+  "USA": 56.1,
+  "PAR": 76.7,
+  "AUS": 99.8,
+  "TUR": 100,
+  "GER": 85.1,
+  "CUW": 100,
+  "CIV": 100,
+  "ECU": 99.8,
+  "NED": 99.8,
+  "JPN": 100,
+  "SWE": 100,
+  "TUN": 82,
+  "BEL": 100,
+  "EGY": 99.8,
+  "IRN": 82.6,
+  "NZL": 99.8,
+  "ESP": 100,
+  "CPV": 81.3,
+  "KSA": 100,
+  "URU": 100,
+  "FRA": 100,
+  "SEN": 87.1,
+  "IRQ": 82.6,
+  "NOR": 100,
+  "ARG": 86,
+  "ALG": 82,
+  "AUT": 100,
+  "JOR": 81.3,
+  "POR": 100,
+  "COD": 100,
+  "UZB": 99.8,
+  "COL": 100,
+  "ENG": 100,
+  "CRO": 60.3,
+  "GHA": 95.3,
+  "PAN": 100,
+  "PER": 89.5
+ },
+ "generador_resumen": {
+  "media": 91.1,
+  "min": 56.1
+ }
+}

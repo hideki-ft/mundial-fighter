@@ -1009,13 +1009,13 @@ function dibujarFuegos(ctx, F) {
   ctx.restore();
 }
 // Rayos dorados que giran a saltos detrás de la copa (cx, cy), estilo marquesina arcade.
-function dibujarRayos(ctx, cx, cy, r, ahora, n = 14) {
+function dibujarRayos(ctx, cx, cy, r, ahora, n = 14, fuerza = 1) {
   const giro = Math.floor(ahora / 120) * 0.035;
   ctx.save();
   ctx.translate(cx, cy);
   for (let i = 0; i < n; i++) {
     const a = giro + (i / n) * Math.PI * 2, b = a + Math.PI / n;
-    ctx.fillStyle = i % 2 ? "rgba(255, 212, 0, 0.22)" : "rgba(255, 243, 166, 0.12)";
+    ctx.fillStyle = i % 2 ? `rgba(255, 212, 0, ${0.22 * fuerza})` : `rgba(255, 243, 166, ${0.12 * fuerza})`;
     ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); ctx.lineTo(Math.cos(b) * r, Math.sin(b) * r);
     ctx.closePath(); ctx.fill();
   }
@@ -2572,7 +2572,9 @@ function dibujarPantallaVS(ctx, t) {
   // camisetas 64×64 ×2 (con el suplente del 2P si hace falta) y peleadores encarándose
   ctx.imageSmoothingEnabled = false;
   const xcA = Math.round(lerp(-140, 116, p2)), xcB = Math.round(lerp(W + 12, 396, p2));
-  const cA = Sprites.camiseta(A.eq, { suplente: A.pal.sup }), cB = Sprites.camiseta(B.eq, { suplente: B.pal.sup });
+  // (si el 2P se oscurece por contraste, su camiseta también, para que coincida con el peleador)
+  const camVS = (f) => { const c = Sprites.camiseta(f.eq, { suplente: f.pal.sup }); return f.pal.osc ? Sprites.oscurecido(c) : c; };
+  const cA = camVS(A), cB = camVS(B);
   if (cA) ctx.drawImage(cA, xcA, 172, 128, 128);
   if (cB) ctx.drawImage(cB, xcB, 172, 128, 128);
   const esc = 6, pw = SPRITE_W * esc, ph = SPRITE_H * esc;
@@ -3644,6 +3646,8 @@ function dibujarFifa(ahora) {
   foco.addColorStop(1, "rgba(255,212,0,0)");
   ctx.fillStyle = foco; ctx.fillRect(0, 0, W, H);
   if (!Fifa.rondas.length) return;
+  // campeón del Mundial: rayos dorados y fuegos artificiales detrás del cuadro
+  if (Fifa.campeon) { dibujarRayos(ctx, W / 2, 435, 300, ahora, 16, 0.5); dibujarFuegos(ctx, Fifa.fuegos); }
 
   // etiquetas de cada columna (la ronda en juego, encendida)
   ctx.textAlign = "center"; ctx.font = "900 12px Consolas, monospace";
@@ -3691,15 +3695,11 @@ function dibujarFifa(ahora) {
     }
   }
 
-  // fuegos artificiales, rayos y destello del campeón, detrás de la marquesina
+  // destello blanco con el platillo de la fanfarria del campeón (a los 1,35 s)
   if (Fifa.campeon) {
-    dibujarFuegos(ctx, Fifa.fuegos);
     const td = ahora - (Fifa.destello || 0);
-    if (td >= 0 && td < 1700) { // destello blanco con el platillo de la fanfarria (a los 1,35 s)
-      const a = td < 1350 ? 0 : 0.7 * (1 - (td - 1350) / 350);
-      if (a > 0) { ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.fillRect(0, 0, FIFA.W, FIFA.H); }
-    }
-    dibujarRayos(ctx, FIFA.W / 2, 435, 240, ahora);
+    const a = td < 1350 || td > 1700 ? 0 : 0.7 * (1 - (td - 1350) / 350);
+    if (a > 0) { ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.fillRect(0, 0, FIFA.W, FIFA.H); }
   }
   // marquesina del campeón
   if (Fifa.campeon) dibujarCampeonFifa(ctx, ahora);

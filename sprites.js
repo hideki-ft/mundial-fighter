@@ -178,6 +178,19 @@ const Sprites = (() => {
     return cv;
   }
 
+  // Copia oscurecida 45 % hacia negro (la regla de contraste del peleador `oscuro`), cacheada.
+  const oscurecidos = new WeakMap();
+  function oscurecido(src) {
+    if (!src) return src;
+    if (oscurecidos.has(src)) return oscurecidos.get(src);
+    const w = src.width, h = src.height, d = src.getContext("2d").getImageData(0, 0, w, h).data;
+    const m = new Uint8ClampedArray(d);
+    for (let i = 0; i < m.length; i += 4) for (let c = 0; c < 3; c++) m[i + c] = rd(d[i + c] * 0.55);
+    const cv = aLienzo(w, h, m);
+    oscurecidos.set(src, cv);
+    return cv;
+  }
+
   // ¿El 2P usa el suplente? (Kit-Suplente): si cada color principal de uno está a menos de 95
   // de distancia RGB de alguno del otro, el 2P cambia al suplente. Si ni así se separan las
   // telas, el 2P se oscurece (la regla de contraste de siempre).
@@ -483,7 +496,7 @@ const Sprites = (() => {
 
   return {
     tonos, mapaSuplente, kitSuplente, parKits, regiones, telaTorso,
-    escudo, bandera, camiseta, kit, insignia, url, mitad, peleador,
+    escudo, bandera, camiseta, kit, insignia, url, mitad, oscurecido, peleador,
     generarCamiseta, generarKit, generarEscudo, camposFaltantes,
     decodificar, SIMBOLOS, CUELLOS,
   };
