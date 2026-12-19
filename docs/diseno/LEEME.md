@@ -1,10 +1,13 @@
 # Diseño de la interfaz (Claude Design)
 
-Copia literal del proyecto de Claude Design «Mundial Fighter · Interfaz» (24 tableros).
+Copia literal del proyecto de Claude Design «Mundial Fighter · Interfaz» (24 tableros de
+pantallas + 21 del kit de insignias: `Kit-*`, `Forma-*`, `Patron-*`).
 Es la referencia que el juego sigue al pie de la letra. No se carga desde el juego.
 
 - `*.dc.html`: una maqueta por pantalla (1280×720, salvo las guías).
 - `canvas.json`: posición y título de cada tablero.
+- `sprites/`: hojas del kit de insignias (escudos 48/96, banderas 48×32, camisetas 64×64,
+  short y medias, peleadores 48×66, plantillas); ver `sprites/LEEME.md`.
 - `assets/<id>.png|woff2`: imágenes y fuentes del proyecto. Las maquetas las piden como
   `/_blob/<id>`; para verlas en local hay que reescribir esa ruta a `assets/<id>.png`.
 
