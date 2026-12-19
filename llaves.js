@@ -123,7 +123,9 @@ function insigniaLlave(c, id, x, y, w, h, esc, filtro) {
   c.filter = filtro;
   const cx = x + w / 2, cy = y + h / 2;
   c.translate(cx, cy); c.scale(esc, esc);
-  c.drawImage(getBandera(eq), -w / 2, -h / 2, w, h);
+  c.imageSmoothingEnabled = false;
+  // casillas 48×32 / 48×48 (×1) y la final 96×64 (bandera ×2) / 96×96 (escudo 96)
+  c.drawImage(insigniaPara(eq, h), -w / 2, -h / 2, w, h);
   c.restore();
 }
 

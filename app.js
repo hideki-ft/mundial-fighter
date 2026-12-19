@@ -176,15 +176,16 @@ const SPECS_BANDERA = {
 
 const _cacheBanderas = new Map();
 
-// Insignia pixel art del equipo (pixelart.js): bandera 24×16 de una selección o
-// escudo original 24×24 de un club. Acepta el código o el equipo. Un código sin
-// matriz cae en la bandera generada de 36×24 de siempre (SPECS_BANDERA).
+// Insignia del kit de Claude Design (sprites.js): bandera 48×32 de una selección o escudo
+// 48×48 de un club. Acepta el código o el equipo. Un código sin matriz cae en la bandera
+// generada de 36×24 de siempre (SPECS_BANDERA).
 function getBandera(code) {
   if (code && typeof code === "object") {
-    if (code.tipo === "club") return PIXELART.escudo(code.code);
+    const ins = Sprites.insignia(code, 48);
+    if (ins) return ins;
     code = code.code;
   }
-  const px = PIXELART.bandera(code);
+  const px = Sprites.bandera(code);
   if (px) return px;
   if (_cacheBanderas.has(code)) return _cacheBanderas.get(code);
   const W = 36, H = 24;
@@ -289,31 +290,44 @@ function dibujarEstrella(ctx, cx, cy, r, color) {
   ctx.closePath(); ctx.fill();
 }
 
-// Pinta la bandera (24×16) o el escudo (24×24, centrado en un lienzo 36×24 para
-// conservar la proporción 3:2 de las cajas) en un <canvas> destino (modo pixelado).
+// Pinta la insignia a tamaño nativo (bandera 48×32 o escudo 48×48, clase "escudo") en un
+// <canvas> destino; el CSS de cada caja la muestra a escala entera.
 function pintarBanderaEn(canvasEl, code) {
   const src = getBandera(code);
-  const cuadrado = src.width === src.height;
-  canvasEl.width = cuadrado ? 36 : src.width; canvasEl.height = cuadrado ? 24 : src.height;
+  canvasEl.width = src.width; canvasEl.height = src.height;
+  canvasEl.classList.toggle("escudo", src.width === src.height);
   const ctx = canvasEl.getContext("2d");
   ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(src, cuadrado ? 6 : 0, 0);
+  ctx.drawImage(src, 0, 0);
 }
 
-// Dibuja la insignia a escala entera: bandera 24×16 ×esc en (x, y), o el escudo 24×24
-// a la escala que entre en el mismo alto, centrado en el ancho de la bandera.
+// Insignia para una caja de alto h: escudo 96 si entra (más detalle), si no 48; bandera 48×32.
+function insigniaPara(eq, h = 48) {
+  return (eq && typeof eq === "object" && Sprites.insignia(eq, h >= 96 ? 96 : 48)) || getBandera(eq);
+}
+
+// Dibuja la insignia a la mayor escala entera que entra en la caja w×h, centrada (mínimo ×1).
+// Devuelve el rectángulo dibujado.
+function dibujarInsigniaCaja(ctx, eq, x, y, w, h, alinear = "centro") {
+  const src = insigniaPara(eq, h);
+  const e = Math.max(1, Math.floor(Math.min(w / src.width, h / src.height)));
+  const dw = src.width * e, dh = src.height * e;
+  const dx = Math.round(x + (w - dw) / 2), dy = Math.round(alinear === "arriba" ? y : y + (h - dh) / 2);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(src, dx, dy, dw, dh);
+  return { x: dx, y: dy, w: dw, h: dh };
+}
+
+// Insignia en la caja de una bandera 24×16 ×esc (la caja de siempre), a escala entera.
 // marco = grosor del marco negro de la bandera (los escudos ya traen su contorno).
 function dibujarInsignia(ctx, eq, x, y, esc, marco = 0) {
-  const src = getBandera(eq);
-  ctx.imageSmoothingEnabled = false;
-  if (src.width === src.height) {
-    const e = Math.max(1, Math.floor((16 * esc) / 24));
-    ctx.drawImage(src, x + (24 * esc - 24 * e) / 2, y + (16 * esc - 24 * e) / 2, 24 * e, 24 * e);
-    return;
+  const r = dibujarInsigniaCaja(ctx, eq, x, y, 24 * esc, 16 * esc);
+  if (marco && r.w !== r.h) {
+    ctx.save();
+    ctx.globalCompositeOperation = "destination-over";
+    ctx.fillStyle = "#000"; ctx.fillRect(r.x - marco, r.y - marco, r.w + 2 * marco, r.h + 2 * marco);
+    ctx.restore();
   }
-  const w = 24 * esc, h = 16 * esc; // la bandera de respaldo (36×24) se escala a la misma caja 3:2
-  if (marco) { ctx.fillStyle = "#000"; ctx.fillRect(x - marco, y - marco, w + 2 * marco, h + 2 * marco); }
-  ctx.drawImage(src, x, y, w, h);
 }
 
 /* ════════════════════════════════════════════════════════════════════
@@ -646,6 +660,18 @@ function getSprite(frame, c1, c2) {
   return cv;
 }
 
+// Peleador con el uniforme real del equipo (sprites.js: camiseta con su patrón, cuello, escudito,
+// short y medias) a escala entera: lienzo de 16·escala × 22·escala. pal.sup / pal.osc = suplente u
+// oscurecido (paletasConContraste). Sin parámetros visuales, el palette swap plano de siempre.
+function spritePeleador(frame, eq, pal, escala = LIENZO.ESCALA) {
+  if (eq && eq.visual && typeof Sprites !== "undefined") {
+    return Sprites.peleador(frame, SPRITES[frame], eq, {
+      escala: Math.max(1, Math.round(escala)), suplente: !!(pal && pal.sup), oscuro: !!(pal && pal.osc),
+    });
+  }
+  return getSprite(frame, pal ? pal.c1 : eq.colorPrimario, pal ? pal.c2 : eq.colorSecundario);
+}
+
 // Silueta blanca del frame (parpadeo al recibir daño, estilo arcade).
 function getSpriteBlanco(frame) {
   const clave = `blanco|${frame}`;
@@ -678,7 +704,18 @@ function oscurecer(hex, f) {
   const [r, g, b] = hexARgb(hex).map(v => Math.round(clamp(v * f, 0, 255)));
   return `#${[r, g, b].map(v => v.toString(16).padStart(2, "0")).join("")}`;
 }
+// Paletas de los dos peleadores. Con parámetros visuales (sprites.js): colores del kit real y la
+// regla de Kit-Suplente (sup = el 2P viste el suplente; osc = ni así se separan y se oscurece).
+// Sin ellos, el intercambio de siempre.
 function paletasConContraste(eqA, eqB) {
+  if (eqA.visual && eqB.visual && typeof Sprites !== "undefined") {
+    const vA = eqA.visual, vB = eqB.visual, k = Sprites.parKits(eqA, eqB);
+    const pA = { c1: vA.color1, c2: vA.color2 || vA.color1, sup: false, osc: false };
+    const pB = k.suplente ? { c1: vB.color2 || vB.color1, c2: vB.color1, sup: true, osc: false }
+      : k.oscuro ? { c1: oscurecer(vB.color1, 0.55), c2: vB.color2 || vB.color1, sup: false, osc: true }
+      : { c1: vB.color1, c2: vB.color2 || vB.color1, sup: false, osc: false };
+    return [pA, pB];
+  }
   const pA = { c1: eqA.colorPrimario, c2: eqA.colorSecundario };
   let pB = { c1: eqB.colorPrimario, c2: eqB.colorSecundario };
   if (distColor(pA.c1, pB.c1) < 90) {
@@ -2064,7 +2101,7 @@ function dibujarPeleador(ctx, f, ahora) {
   const bob = f.frame === "idle" ? Math.round(Math.sin(ahora * 0.006 + f.fase) * 2) * 2 : 0;
   // destello al recibir daño: parpadea con la silueta blanca (sin rectángulos fantasma)
   const parpadeo = f.flash > 0 && Math.floor(f.flash / 60) % 2 === 0;
-  const sprite = parpadeo ? getSpriteBlanco(f.frame) : getSprite(f.frame, f.pal.c1, f.pal.c2);
+  const sprite = parpadeo ? getSpriteBlanco(f.frame) : spritePeleador(f.frame, f.eq, f.pal, escala);
   // sombra elíptica en el césped (acompaña al cuerpo, incluso tendido)
   const caido = Math.abs(f.rot) > 0.01;
   const sombraX = caido ? f.x + Math.sign(f.rot) * (h / 2 - 8) : f.x;
@@ -2103,7 +2140,10 @@ function dibujarHUD(ctx, ahora) {
       ctx.translate(x + 14, 20); ctx.rotate(esB ? -0.4 : 0.4); ctx.translate(-(x + 14), -20);
     }
     if (esB) { ctx.translate(x * 2 + 28, 0); ctx.scale(-1, 1); } // mira hacia adentro
-    ctx.drawImage(getSprite("idle", f.pal.c1, f.pal.c2), 4, 1, 8, 6, x, 8, 28, 24);
+    // Kit-Combate: el peleador ×3 (48×66) recortado a la cabeza y los hombros, con su camiseta
+    ctx.beginPath(); ctx.rect(x, 8, 28, 24); ctx.clip();
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(spritePeleador("idle", f.eq, f.pal, 3), x - 10, 6);
     ctx.restore();
     ctx.strokeStyle = "#ffd400"; ctx.lineWidth = 2; ctx.strokeRect(x - 2, 6, 32, 28);
     if (hpCero) dibujarEstrella(ctx, x + 26, 8, 5, "#ffd400");
@@ -2130,19 +2170,16 @@ function dibujarHUD(ctx, ahora) {
   barra(58, Combate.hpVis[0], Combate.hp[0], false);
   barra(W - 58 - anchoBarra, Combate.hpVis[1], Combate.hp[1], true);
 
-  // nombres + banderitas + goles (bandera 24×16 ×1 en y = 42; el escudo 24×24, en el mismo sitio)
-  const insigniaHUD = (eq, x) => {
-    const src = getBandera(eq);
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(src, x, 42, 24, src.height === 24 ? 24 : 16);
-  };
+  // nombres + insignias + goles (Kit-Combate: escudo 48×48 o bandera 48×32 ×1 bajo el retrato)
+  // (diseño 1280×720 a la mitad: insignia en (20, 42), nombre 8 px a su derecha, centrado en su alto)
   ctx.font = "900 13px Consolas, monospace";
-  ctx.fillStyle = "#fff"; ctx.textAlign = "left";
-  insigniaHUD(A.eq, 20);
-  ctx.fillText(`${A.eq.nombre.toUpperCase()}  ⚽${Combate.goles[0]}`, 46, y + alto + 17);
+  ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  const rA = dibujarInsigniaCaja(ctx, A.eq, 20, 42, 48, 48, "arriba");
+  ctx.fillText(`${A.eq.nombre.toUpperCase()}  ⚽${Combate.goles[0]}`, 76, rA.y + rA.h / 2);
   ctx.textAlign = "right";
-  insigniaHUD(B.eq, W - 44);
-  ctx.fillText(`⚽${Combate.goles[1]}  ${B.eq.nombre.toUpperCase()}`, W - 46, y + alto + 17);
+  const rB = dibujarInsigniaCaja(ctx, B.eq, W - 68, 42, 48, 48, "arriba");
+  ctx.fillText(`⚽${Combate.goles[1]}  ${B.eq.nombre.toUpperCase()}`, W - 76, rB.y + rB.h / 2);
+  ctx.textBaseline = "alphabetic";
 
   // reloj central
   ctx.fillStyle = "#000"; ctx.fillRect(W / 2 - 30, 8, 60, 34);
@@ -2161,8 +2198,8 @@ function dibujarHUD(ctx, ahora) {
     ctx.font = "900 10px Consolas, monospace";
     ctx.textAlign = Juego.prediccion === 0 ? "left" : "right";
     const xTxt = Juego.prediccion === 0 ? 22 : W - 22;
-    // bajo la bandera (16 px) o el escudo (24 px, que termina en y = 66)
-    const yAp = pred.eq.tipo === "club" ? 76 : 66;
+    // bajo la bandera (32 px, termina en y = 74) o el escudo (48 px, termina en y = 90)
+    const yAp = pred.eq.tipo === "club" ? 102 : 86;
     ctx.fillStyle = "#3affd0";
     ctx.fillText("▲ TU APUESTA", xTxt, yAp);
     if (riesgoTxt && !Juego.esLeyenda) {
@@ -2202,18 +2239,20 @@ function dibujarPantallaVS(ctx, t) {
   const p1 = easeOutCubic(clamp(t / 450, 0, 1));        // banderas
   const p2 = easeOutCubic(clamp((t - 220) / 500, 0, 1)); // peleadores
 
-  // banderas ×7 (168×112, marco negro de 5 px) o escudos ×5 (120×120) deslizándose desde los lados
-  const fw = 168, fh = 112, fy = 44;
-  const fxA = lerp(-fw - 40, 54, p1);
-  const fxB = lerp(W + 40, W - 54 - fw, p1);
-  const insigniaVS = (eq, fx) => {
-    if (eq.tipo === "club") {
-      ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(getBandera(eq), fx + 24, 40, 120, 120);
-    } else dibujarInsignia(ctx, eq, fx, fy, 7, 5);
+  // Kit-VS (diseño 1280×720 a la mitad): escudo 96 ×1 o bandera 48×32 ×2 centrados en x 136 / 504,
+  // nombre debajo, camiseta 64 ×2 junto al peleador (16×22 ×6, pies en y 300) — todo a escala entera
+  const cxA = Math.round(lerp(-120, 136, p1)), cxB = Math.round(lerp(W + 120, 504, p1));
+  const insigniaVS = (eq, cx) => {
+    if (eq.tipo === "club") dibujarInsigniaCaja(ctx, eq, cx - 48, 28, 96, 96);
+    else {
+      const r = dibujarInsigniaCaja(ctx, eq, cx - 48, 42, 96, 64);
+      ctx.save(); ctx.globalCompositeOperation = "destination-over";
+      ctx.fillStyle = "#000"; ctx.fillRect(r.x - 3, r.y - 3, r.w + 6, r.h + 6);
+      ctx.restore();
+    }
   };
-  insigniaVS(A.eq, fxA);
-  insigniaVS(B.eq, fxB);
+  insigniaVS(A.eq, cxA);
+  insigniaVS(B.eq, cxB);
 
   ctx.save();
   ctx.textAlign = "center"; ctx.textBaseline = "top";
@@ -2224,17 +2263,23 @@ function dibujarPantallaVS(ctx, t) {
   };
   // nombres bajo cada insignia (16 px, sombra de 2 px)
   const nombreVS = (eq) => (eq.corto || eq.nombre).toUpperCase();
-  textoSombra(nombreVS(A.eq), fxA + fw / 2, 173, 16, "#fff", 2);
-  textoSombra(nombreVS(B.eq), fxB + fw / 2, 173, 16, "#fff", 2);
+  const yNom = A.eq.tipo === "club" ? 132 : 126;
+  textoSombra(nombreVS(A.eq), cxA, yNom, 16, "#fff", 2);
+  textoSombra(nombreVS(B.eq), cxB, yNom, 16, "#fff", 2);
   ctx.restore();
 
-  // peleadores gigantes encarándose
+  // camisetas 64×64 ×2 (con el suplente del 2P si hace falta) y peleadores encarándose
+  ctx.imageSmoothingEnabled = false;
+  const xcA = Math.round(lerp(-140, 116, p2)), xcB = Math.round(lerp(W + 12, 396, p2));
+  const cA = Sprites.camiseta(A.eq, { suplente: A.pal.sup }), cB = Sprites.camiseta(B.eq, { suplente: B.pal.sup });
+  if (cA) ctx.drawImage(cA, xcA, 172, 128, 128);
+  if (cB) ctx.drawImage(cB, xcB, 172, 128, 128);
   const esc = 6, pw = SPRITE_W * esc, ph = SPRITE_H * esc;
-  const pxA = lerp(-pw, 152, p2), pxB = lerp(W + pw, W - 152, p2);
-  ctx.drawImage(getSprite("idle", A.pal.c1, A.pal.c2), pxA - pw / 2, H - ph - 4, pw, ph);
+  const pxA = Math.round(lerp(-pw, 60, p2)), pxB = Math.round(lerp(W + pw, W - 60, p2));
+  ctx.drawImage(spritePeleador("idle", A.eq, A.pal, esc), pxA - pw / 2, 300 - ph, pw, ph);
   ctx.save();
   ctx.translate(pxB, 0); ctx.scale(-1, 1);
-  ctx.drawImage(getSprite("idle", B.pal.c1, B.pal.c2), -pw / 2, H - ph - 4, pw, ph);
+  ctx.drawImage(spritePeleador("idle", B.eq, B.pal, esc), -pw / 2, 300 - ph, pw, ph);
   ctx.restore();
 
   ctx.save();
@@ -2243,16 +2288,16 @@ function dibujarPantallaVS(ctx, t) {
   textoSombra(Combate.modoInca ? "DUELO DE LEYENDA" : `PELEA ${Juego.ronda} DE 3`, W / 2, 16, 8, "#29d3ff", 1);
   ctx.restore();
 
-  // rótulo VS (img/vs.png ×3 = 216×120 en (212, 200)) estallando al centro
+  // rótulo VS (img/vs.png ×2 = 144×80 centrado en (320, 226), Kit-VS) estallando al centro
   if (t > 650 && IMG_VS.complete && IMG_VS.naturalWidth) {
     const pv = clamp((t - 650) / 250, 0, 1);
-    const escVS = 3.2 - 2.2 * easeOutCubic(pv);
+    const escVS = 3.2 - 2.2 * easeOutCubic(pv); // termina en 1 (×2 entero)
     ctx.save();
     ctx.imageSmoothingEnabled = false;
-    ctx.translate(W / 2, 260);
+    ctx.translate(W / 2, 226);
     ctx.scale(escVS, escVS);
     ctx.globalAlpha = Math.min(1, pv * 2.5);
-    ctx.drawImage(IMG_VS, -108, -60, 216, 120);
+    ctx.drawImage(IMG_VS, -72, -40, 144, 80);
     ctx.restore();
   }
   // flash del estallido
@@ -2265,7 +2310,7 @@ function dibujarPantallaVS(ctx, t) {
     ctx.save();
     ctx.textAlign = "center"; ctx.textBaseline = "top";
     ctx.globalAlpha = Math.floor((t - 1500) / 400) % 2 === 0 ? 1 : 0.35;
-    textoSombra("¡QUE COMIENCE EL DUELO!", W / 2, 342, 8, "#fff", 1);
+    textoSombra("¡QUE COMIENCE EL DUELO!", W / 2, 340, 8, "#fff", 1);
     ctx.restore();
   }
 }
@@ -2300,10 +2345,8 @@ function dibujarPenales(ctx, paso) {
     const goles = lado === 0 ? paso.p1 : paso.p2;
     ctx.font = "900 14px Consolas, monospace"; ctx.textAlign = "left";
     ctx.fillStyle = "#fff";
-    const ins = getBandera(eq);
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(ins, 90, ins.height === 24 ? yF - 18 : yF - 14, 24, ins.height);
-    ctx.fillText(eq.nombre.toUpperCase().slice(0, 14), 118, yF);
+    dibujarInsigniaCaja(ctx, eq, 76, yF - 30, 48, eq.tipo === "club" ? 48 : 32);
+    ctx.fillText(eq.nombre.toUpperCase().slice(0, 14), 132, yF);
     ctx.textAlign = "right"; ctx.font = "900 20px Consolas, monospace";
     for (let r = 0; r < paso.n; r++) {
       const yaPateado = r * 2 + lado < pateados;
@@ -2312,7 +2355,7 @@ function dibujarPenales(ctx, paso) {
       ctx.fillText(!yaPateado ? "○" : esGol ? "●" : "✕", W - 240 + r * 26, yF + 3);
     }
   };
-  fila(0, 160); fila(1, 205);
+  fila(0, 158); fila(1, 212);
 
   if (pateados >= paso.n * 2) {
     const gana = paso.p1 > paso.p2 ? A.eq : B.eq;
@@ -2452,7 +2495,7 @@ function iniciarCelebracion(alTerminar, textos = null) {
     const esc = 6, pw = SPRITE_W * esc, ph = SPRITE_H * esc;
     const salto = -Math.abs(Math.sin(t * 0.005)) * 14;
     const yPies = SUELO - 60 + salto;
-    ctx.drawImage(getSprite("win", ganador.pal.c1, ganador.pal.c2), px - pw / 2, yPies - ph, pw, ph);
+    ctx.drawImage(spritePeleador("win", ganador.eq, ganador.pal, esc), px - pw / 2, yPies - ph, pw, ph);
     // copa dorada entre los puños
     const cy = yPies - ph - 26;
     ctx.fillStyle = "#ffd400";
@@ -2904,10 +2947,10 @@ function generarCromo() {
   // peleadores flanqueando los datos de la partida
   const esc = 5, pw = SPRITE_W * esc, ph = SPRITE_H * esc;
   const [palA, palB] = paletasConContraste(a, b);
-  ctx.drawImage(getSprite(res.ganadorIdx === 0 ? "win" : "hit", palA.c1, palA.c2), 60, 450, pw, ph);
+  ctx.drawImage(spritePeleador(res.ganadorIdx === 0 ? "win" : "hit", a, palA, esc), 60, 450, pw, ph);
   ctx.save();
   ctx.translate(cw - 60, 0); ctx.scale(-1, 1);
-  ctx.drawImage(getSprite(res.ganadorIdx === 1 ? "win" : "hit", palB.c1, palB.c2), 0, 450, pw, ph);
+  ctx.drawImage(spritePeleador(res.ganadorIdx === 1 ? "win" : "hit", b, palB, esc), 0, 450, pw, ph);
   ctx.restore();
   ctx.font = "900 15px Consolas, monospace";
   ctx.fillStyle = "#fff";
@@ -3472,8 +3515,9 @@ function dibujarCajaFifa(ctx, caja, eq, o) {
     return;
   }
 
+  // caja de 26 px de alto: la bandera 48×32 del diseño a media resolución (1 de cada 2 píxeles)
   ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(getBandera(eq), x + 5, y + 5, 24, 16);
+  ctx.drawImage(Sprites.mitad(getBandera(eq)), x + 5, y + 5, 24, eq.tipo === "club" ? 24 : 16);
   ctx.strokeStyle = "#000"; ctx.lineWidth = 1; ctx.strokeRect(x + 4.5, y + 4.5, 25, 17);
 
   ctx.fillStyle = o.texto || "#e8e8f0"; ctx.textAlign = "left";
@@ -3530,10 +3574,9 @@ function dibujarCampeonFifa(ctx, ahora) {
   ctx.textAlign = "center"; ctx.fillStyle = "#ffd400";
   ctx.font = "900 13px Consolas, monospace";
   ctx.fillText("★ CAMPEÓN DEL MUNDO ★", x + w / 2, y + 22);
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(getBandera(eq), x + w / 2 - 24, y + 30, 48, 32);
+  const r = dibujarInsigniaCaja(ctx, eq, x + w / 2 - 24, y + 30, 48, 32);
   ctx.strokeStyle = "#000"; ctx.lineWidth = 2;
-  ctx.strokeRect(x + w / 2 - 24, y + 30, 48, 32);
+  ctx.strokeRect(r.x, r.y, r.w, r.h);
   ctx.fillStyle = "#fff"; ctx.font = "900 16px Consolas, monospace";
   ctx.fillText(eq.nombre.toUpperCase(), x + w / 2, y + 78);
   ctx.restore();
@@ -3613,7 +3656,8 @@ function abrirPartidoFifa(p) {
     `<div class="pt-eq"><canvas class="pixelado" data-code="${a.code}"></canvas><span>${a.nombre}</span></div>` +
     `<div class="pt-goles"><span id="pt-ga">0</span><em>-</em><span id="pt-gb">0</span></div>` +
     `<div class="pt-eq"><canvas class="pixelado" data-code="${b.code}"></canvas><span>${b.nombre}</span></div>`;
-  cont.querySelectorAll("canvas").forEach(cv => pintarBanderaEn(cv, cv.dataset.code));
+  const porCode = { [a.code]: a, [b.code]: b };
+  cont.querySelectorAll("canvas").forEach(cv => pintarBanderaEn(cv, porCode[cv.dataset.code]));
 
   $("#partido-eventos").innerHTML = "";
   $("#partido-pie").innerHTML = "";
@@ -3729,6 +3773,7 @@ function construirEquipos(d, tipo) {
     grupo: e.grupo ?? null, bombo: e.bombo ?? null, anfitrion: !!e.anfitrion,
     colorPrimario: e.colores[0], colorSecundario: e.colores[1],
     elo: e.elo, gfEsperados: e.ataque, gcEsperados: e.defensa, forma: e.forma ?? "",
+    visual: e.visual ?? null, // parámetros del kit (escudo, camiseta, short, medias): sprites.js
   }));
 }
 let DATOS = { champions: null, mundial: null };
@@ -3747,7 +3792,8 @@ async function init() {
   DATOS = { champions: dUcl, mundial: dMundial };
   EQUIPOS.champions = construirEquipos(dUcl, "club");
   EQUIPOS.mundial = construirEquipos(dMundial, "seleccion");
-  EXTRAS = (data.extras || []).map(e => ({ ...e, tipo: "seleccion" }));
+  const visExtra = dMundial.visual_extras || {};
+  EXTRAS = (data.extras || []).map(e => ({ ...e, tipo: "seleccion", visual: visExtra[e.code] ?? null }));
   elegirCompeticion("mundial");
 
   // banderas y escudos decorativos del hero (las dos competiciones)

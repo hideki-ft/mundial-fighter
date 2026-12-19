@@ -35,14 +35,12 @@ const equiposAdmin = () => EQUIPOS[Admin.comp];
 const datosAdmin = () => DATOS[Admin.comp].equipos;
 const rngAdmin = () => SORTEO.rngSemilla((Math.random() * 4294967296) >>> 0);
 
-/* — insignias como <img> (dataURL cacheado de pixelart.js) — */
-const _urlIns = new Map();
-function urlInsignia(eq) {
-  const k = `${eq.tipo}:${eq.code}`;
-  if (!_urlIns.has(k)) _urlIns.set(k, getBandera(eq).toDataURL());
-  return _urlIns.get(k);
+/* — insignias del kit como <img> (dataURL cacheado de sprites.js) —
+   tam 48: escudo 48 / bandera 48×32 · tam 96: el escudo de 96 (dibujo propio), para cajas de 96 o más */
+function urlInsignia(eq, tam = 48) {
+  return Sprites.url(eq, tam) || getBandera(eq.code).toDataURL();
 }
-const htmlIns = (eq, clase = "") => `<img class="ins ${clase}" src="${urlInsignia(eq)}" alt="">`;
+const htmlIns = (eq, clase = "", tam = /96/.test(clase) ? 96 : 48) => `<img class="ins ${clase}" src="${urlInsignia(eq, tam)}" alt="">`;
 const corto = (eq) => (eq.corto || eq.nombre).toUpperCase();
 
 /* ── marco: cabecera, pestañas y barra de acciones ───────────────── */
@@ -299,7 +297,7 @@ function refrescarBombos() {
     b.setAttribute("aria-label", hay ? L[i].nombre : "vacío");
     if (b.dataset.i === clave) return;
     b.dataset.i = clave;
-    b.innerHTML = hay ? `<img class="ins${p >= Admin.desde ? " cae" : ""}" style="--y:-128px" src="${urlInsignia(L[i])}" alt="">` : "";
+    b.innerHTML = hay ? `<img class="ins${p >= Admin.desde ? " cae" : ""}" style="--y:-128px" src="${urlInsignia(L[i], 96)}" alt="">` : "";
   });
   pista(man ? (Admin.sel === null ? "Elige un escudo" : "Elige el cambio") : `Escudos: ${Admin.n}/36`);
   const lista = [];
@@ -364,7 +362,7 @@ function verClubRivales(p) {
 function pintarRivales(animar) {
   const L = equiposAdmin(), t = Admin.orden[Admin.actual], R = Admin.rivales;
   const mios = new Set([...R.casa[t], ...R.fuera[t]]);
-  $("#adm-club-grande").innerHTML = `${htmlIns(L[t])}<span>${L[t].nombre}</span>`;
+  $("#adm-club-grande").innerHTML = `${htmlIns(L[t], "", 96)}<span>${L[t].nombre}</span>`;
   // nombre largo (p. ej. PARÍS SAINT-GERMAIN): 32 px → 24 px → nombre corto
   const nom = $("#adm-club-grande span"), ancho = $(".adm-club").clientWidth;
   if (nom.scrollWidth > ancho) nom.style.fontSize = "24px";
@@ -378,7 +376,7 @@ function pintarRivales(animar) {
     const b = +c.dataset.b, k = +c.dataset.k, r = (k === 0 ? R.casa : R.fuera)[t][b];
     c.classList.remove("giro");
     if (animar) { void c.offsetWidth; c.classList.add("giro"); c.style.animationDelay = `${(b * 2 + k) * 90}ms`; }
-    c.innerHTML = `${htmlIns(L[r])}<span>${corto(L[r])}</span>`;
+    c.innerHTML = `${htmlIns(L[r], "", 96)}<span>${corto(L[r])}</span>`;
   });
   pista(`Sorteados: ${Admin.vistos}/36`);
   if (Admin.vistos < 36) {

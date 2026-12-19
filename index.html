@@ -224,12 +224,12 @@
       </header>
       <h1 id="sel-nombre" class="sel-nombre"></h1>
       <section class="sel-jugador sel-1p" aria-label="Jugador 1P">
-        <canvas class="px sel-luchador" id="sel-luchador-1" width="16" height="22" aria-hidden="true"></canvas>
+        <canvas class="px sel-luchador" id="sel-luchador-1" width="80" height="110" aria-hidden="true"></canvas>
         <div class="sel-barra"></div><div class="sel-barra2"></div>
         <div class="sel-etiqueta"><span class="etq p1">1P</span><span id="sel-n1"></span></div>
       </section>
       <section class="sel-jugador sel-2p" aria-label="Jugador 2P">
-        <canvas class="px sel-luchador" id="sel-luchador-2" width="16" height="22" aria-hidden="true"></canvas>
+        <canvas class="px sel-luchador" id="sel-luchador-2" width="80" height="110" aria-hidden="true"></canvas>
         <div class="sel-barra"></div><div class="sel-barra2"></div>
         <div class="sel-etiqueta"><span class="etq p2">2P</span><span id="sel-n2"></span></div>
       </section>
@@ -238,11 +238,17 @@
         <div class="sel-cursor c1" id="sel-cursor-1" aria-hidden="true"><div class="bl"></div><span class="etq p1">1P</span></div>
         <div class="sel-cursor c2" id="sel-cursor-2" aria-hidden="true"><div class="bl"></div><span class="etq p2">2P</span></div>
       </div>
+      <!-- ficha (Kit-Seleccion): escudo 96 o bandera 48×32 ×3, camiseta 64 ×2, short y medias ×2 y stats -->
       <section id="sel-ficha" class="sel-ficha" aria-label="Ficha del equipo">
-        <div><span class="s gris">Elo</span><span id="ficha-elo"></span></div>
-        <div><span class="s gris">Ataque</span><span id="ficha-atq"></span></div>
-        <div><span class="s gris">Defensa</span><span id="ficha-def"></span></div>
-        <div class="ficha-forma"><span class="s gris">Forma</span><div id="ficha-forma"></div></div>
+        <canvas class="px ficha-insignia" id="ficha-insignia" width="96" height="96" role="img" aria-label="Insignia del equipo"></canvas>
+        <canvas class="px ficha-camiseta" id="ficha-camiseta" width="64" height="64" role="img" aria-label="Camiseta del equipo"></canvas>
+        <canvas class="px ficha-kit" id="ficha-kit" width="64" height="28" role="img" aria-label="Short y medias del equipo"></canvas>
+        <div class="ficha-stats">
+          <div><span class="s gris">Elo</span><span id="ficha-elo"></span></div>
+          <div><span class="s gris">Ataque</span><span id="ficha-atq"></span></div>
+          <div><span class="s gris">Defensa</span><span id="ficha-def"></span></div>
+          <div id="ficha-forma" aria-label="Forma: últimos 5 resultados"></div>
+        </div>
       </section>
       <div class="sel-play"><button class="b b1 grande" id="sel-play">PLAY</button></div>
       <!-- apuesta opcional de marcador exacto (1P : 2P) y factor de riesgo de la ronda -->
@@ -429,7 +435,8 @@
 
   <!-- App (script clásico). Motor2 (ES module en motor2/) se carga con import() dentro de init().
        motor.js (motor v1) queda en el repo como pieza histórica (ver LÍNEA DE TIEMPO). -->
-  <script src="pixelart.js"></script>
+  <script src="sprites_datos.js"></script>
+  <script src="sprites.js"></script>
   <script src="app.js"></script>
   <script src="sorteo.js"></script>
   <script src="arcade.js"></script>

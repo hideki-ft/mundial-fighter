@@ -163,6 +163,21 @@ const Sprites = (() => {
     return u;
   }
 
+  // Mitad exacta de un sprite (1 de cada 2 píxeles, sin suavizado), para cajas que no admiten
+  // el tamaño nativo (llave del Modo FIFA: bandera 24×16). Cacheada por sprite.
+  const mitades = new WeakMap();
+  function mitad(src) {
+    if (!src) return src;
+    if (mitades.has(src)) return mitades.get(src);
+    const w = src.width, h = src.height, W2 = Math.floor(w / 2), H2 = Math.floor(h / 2);
+    const d = src.getContext("2d").getImageData(0, 0, w, h).data;
+    const m = new Uint8ClampedArray(W2 * H2 * 4);
+    for (let y = 0; y < H2; y++) for (let x = 0; x < W2; x++) for (let c = 0; c < 4; c++) m[(y * W2 + x) * 4 + c] = d[((y * 2) * w + x * 2) * 4 + c];
+    const cv = aLienzo(W2, H2, m);
+    mitades.set(src, cv);
+    return cv;
+  }
+
   // ¿El 2P usa el suplente? (Kit-Suplente): si cada color principal de uno está a menos de 95
   // de distancia RGB de alguno del otro, el 2P cambia al suplente. Si ni así se separan las
   // telas, el 2P se oscurece (la regla de contraste de siempre).
@@ -468,7 +483,7 @@ const Sprites = (() => {
 
   return {
     tonos, mapaSuplente, kitSuplente, parKits, regiones, telaTorso,
-    escudo, bandera, camiseta, kit, insignia, url, peleador,
+    escudo, bandera, camiseta, kit, insignia, url, mitad, peleador,
     generarCamiseta, generarKit, generarEscudo, camposFaltantes,
     decodificar, SIMBOLOS, CUELLOS,
   };

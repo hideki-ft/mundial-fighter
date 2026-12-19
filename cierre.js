@@ -30,8 +30,9 @@ function ganadorPartido(p) {
   return -1;
 }
 
+// Insignia en <img> a escala entera: bandera 48×32 ×n, escudo 48 (cajas < 96) o 96 ×n.
 function insigniaGrande(eq, ancho, alto) {
-  return `<img class="ins" src="${urlInsignia(eq)}" alt="${eq.tipo === "club" ? "Escudo" : "Bandera"} de ${eq.nombre}" ` +
+  return `<img class="ins" src="${urlInsignia(eq, alto >= 96 ? 96 : 48)}" alt="${eq.tipo === "club" ? "Escudo" : "Bandera"} de ${eq.nombre}" ` +
     `style="width:${ancho}px;height:${alto}px">`;
 }
 
@@ -93,16 +94,16 @@ function paginaCampeon() {
       `<i style="left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px;background:${q.c};animation-delay:${q.d}ms"></i>`).join("")}</div>` +
     `<div class="cam-nombre"><span class="cam-etq">CAMPEÓN</span><h1 id="cam-h1">${eq.nombre.toUpperCase()}</h1></div>` +
     `<img class="cam-copa" src="img/trofeo-${mundial ? "oro" : "plata"}.png" alt="Copa">` +
-    `<canvas class="cam-peleador" id="cam-peleador" width="${SPRITE_W}" height="${SPRITE_H}" aria-hidden="true"></canvas>` +
-    `<div class="cam-ins" style="top:${mundial ? 192 : 168}px">` +
-    (mundial ? `<div class="cam-marco">${insigniaGrande(eq, 288, 192)}</div>` : insigniaGrande(eq, 240, 240)) + `</div>` +
+    `<canvas class="cam-peleador" id="cam-peleador" width="${SPRITE_W * 12}" height="${SPRITE_H * 12}" aria-hidden="true"></canvas>` +
+    `<div class="cam-ins" style="top:192px">` +
+    (mundial ? `<div class="cam-marco">${insigniaGrande(eq, 288, 192)}</div>` : insigniaGrande(eq, 192, 192)) + `</div>` +
     `<div class="cam-linea" style="left:${x0}px;width:${total}px" aria-hidden="true"></div>` +
     `<ol class="cam-recorrido" aria-label="Recorrido del campeón" style="left:${x0}px">${tarjetas.map(htmlTarjeta).join("")}</ol>`;
 
-  // peleador celebrando con los colores del equipo (palette swap de siempre)
+  // peleador celebrando con la camiseta real del equipo (16×22 ×12 = 192×264, nativo)
   const cv = $("#cam-peleador"), c = cv.getContext("2d");
   c.imageSmoothingEnabled = false;
-  c.drawImage(getSprite("win", eq.colorPrimario, eq.colorSecundario), 0, 0);
+  c.drawImage(spritePeleador("win", eq, null, 12), 0, 0, cv.width, cv.height);
 
   // nombre: 64 px como el diseño; se achica si una palabra no cabe en 500 px o pasa de 3 líneas
   const h1 = $("#cam-h1");

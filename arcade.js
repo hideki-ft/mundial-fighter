@@ -65,17 +65,22 @@ function manejarTeclaInicio(e) {
 const Sel = { comp: null, p1: 0, p2: 1, turno: 1, hover: null };
 const COLOR_FORMA = { V: "#3ddc6a", E: "#c8c8dc", D: "#ff2e4d" };
 
-// Canvas de la bandera (24×16) o del escudo (24×24) de un equipo, a tamaño nativo.
+// Canvas de la insignia del kit (sprites.js) a tamaño nativo: bandera 48×32 o escudo 48×48.
 function iconoEquipo(eq) {
   const cv = document.createElement("canvas");
-  const esClub = eq.tipo === "club";
-  const fuente = esClub ? PIXELART.escudo(eq.code) : PIXELART.bandera(eq.code);
-  cv.width = 24; cv.height = esClub ? 24 : 16;
-  if (esClub) cv.className = "escudo";
+  pintarBanderaEn(cv, eq);
+  return cv;
+}
+
+// Dibuja un sprite en un <canvas> a su tamaño nativo (el CSS lo amplía a escala entera).
+function pintarNativo(cv, src) {
+  if (!src) return;
+  if (cv.width !== src.width) cv.width = src.width;
+  if (cv.height !== src.height) cv.height = src.height;
   const ctx = cv.getContext("2d");
   ctx.imageSmoothingEnabled = false;
-  if (fuente) ctx.drawImage(fuente, 0, 0);
-  return cv;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.drawImage(src, 0, 0);
 }
 
 function construirRejilla() {
@@ -113,11 +118,13 @@ function elegirCasilla(i) {
   pintarSeleccion();
 }
 
-function pintarLuchador(cv, pal) {
+// Peleador de la selección: 80×110 (16×22 ×5, con la camiseta real) mostrado ×3 por el CSS.
+function pintarLuchador(cv, eq, pal) {
   const ctx = cv.getContext("2d");
   ctx.imageSmoothingEnabled = false;
   ctx.clearRect(0, 0, cv.width, cv.height);
-  ctx.drawImage(getSprite("idle", pal.c1, pal.c2), 0, 0);
+  const src = spritePeleador("idle", eq, pal, 5);
+  ctx.drawImage(src, 0, 0, cv.width, cv.height);
 }
 
 function pintarSeleccion() {
@@ -130,17 +137,25 @@ function pintarSeleccion() {
   Object.assign($("#sel-cursor-1").style, { left: x1 + "px", top: y1 + "px" });
   Object.assign($("#sel-cursor-2").style, { left: x2 + "px", top: y2 + "px" });
   // peleadores grandes con el palette swap del combate (mismo contraste)
-  const [palA, palB] = a === b
+  // (el mismo equipo en los dos lados: con visual, parKits ya pone el suplente al 2P)
+  const [palA, palB] = a === b && !L[a].visual
     ? [{ c1: L[a].colorPrimario, c2: L[a].colorSecundario }, { c1: L[b].colorSecundario, c2: L[b].colorPrimario }]
     : paletasConContraste(L[a], L[b]);
-  pintarLuchador($("#sel-luchador-1"), palA);
-  pintarLuchador($("#sel-luchador-2"), palB);
+  pintarLuchador($("#sel-luchador-1"), L[a], palA);
+  pintarLuchador($("#sel-luchador-2"), L[b], palB);
   $("#sel-n1").textContent = L[a].corto || L[a].nombre;
   $("#sel-n2").textContent = L[b].corto || L[b].nombre;
   const h1 = $("#sel-nombre");
   h1.textContent = foco.nombre;
   h1.classList.toggle("t2", Sel.turno === 2);
-  // ficha: solo nombre (arriba), Elo, ataque, defensa y forma (últimos 5)
+  // ficha (Kit-Seleccion): insignia grande, camiseta, short y medias, Elo, ataque, defensa y forma
+  const ins = $("#ficha-insignia");
+  pintarNativo(ins, insigniaPara(foco, 96));
+  ins.classList.toggle("bandera", ins.width !== ins.height);
+  ins.setAttribute("aria-label", `${foco.tipo === "club" ? "Escudo" : "Bandera"} de ${foco.nombre}`);
+  pintarNativo($("#ficha-camiseta"), Sprites.camiseta(foco));
+  pintarNativo($("#ficha-kit"), Sprites.kit(foco));
+  $("#ficha-camiseta").setAttribute("aria-label", `Camiseta de ${foco.nombre}`);
   $("#ficha-elo").textContent = Math.round(foco.elo);
   $("#ficha-atq").textContent = foco.gfEsperados.toFixed(2);
   $("#ficha-def").textContent = foco.gcEsperados.toFixed(2);
