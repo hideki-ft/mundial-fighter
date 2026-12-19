@@ -260,7 +260,7 @@ no responden), baja resultados y calendario de las dos competiciones y aplica de
 resultados a 90' (más prórroga y penales), cruces nuevos, Elo (K de `elo_params`, solo partidos
 posteriores a `fecha_corte`) y forma; la ficha se recalcula. El ajuste del modelo sigue en
 GitHub Actions. Sin clave, el juego usa los últimos datos publicados. football-data.org solo
-responde CORS a `http://localhost`; el formato de API-Football está como TODO(verificar).
+responde CORS al origen exacto `http://localhost` (puerto 80; ni Pages ni `localhost:8000`), y el modal lo avisa; el formato de API-Football está como TODO(verificar).
 
 ## Colores dinámicos (clave)
 

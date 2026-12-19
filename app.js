@@ -4111,16 +4111,21 @@ async function init() {
   EXTRAS = (data.extras || []).map(e => ({ ...e, tipo: "seleccion", visual: visExtra[e.code] ?? null }));
   elegirCompeticion("mundial");
 
-  // banderas y escudos decorativos del hero (las dos competiciones)
+  // banderas y escudos decorativos del hero: a la izquierda 7 banderas del Mundial y a la
+  // derecha 7 escudos de la Champions, cada grupo junto (sin intercalar)
   const cont = $("#hero-banderitas");
   const barajar = (arr, n) => [...arr].sort(() => Math.random() - 0.5).slice(0, n);
-  const muestra = barajar([...barajar(EQUIPOS.mundial, 8), ...barajar(EQUIPOS.champions, 6)], 14);
-  for (const eq of muestra) {
-    const cv = document.createElement("canvas");
-    cv.className = "pixelado";
-    cv.title = eq.nombre;
-    pintarBanderaEn(cv, eq);
-    cont.appendChild(cv);
+  for (const lista of [barajar(EQUIPOS.mundial, 7), barajar(EQUIPOS.champions, 7)]) {
+    const grupo = document.createElement("div");
+    grupo.className = "hero-grupo";
+    for (const eq of lista) {
+      const cv = document.createElement("canvas");
+      cv.className = "pixelado";
+      cv.title = eq.nombre;
+      pintarBanderaEn(cv, eq);
+      grupo.appendChild(cv);
+    }
+    cont.appendChild(grupo);
   }
 
   // cursor arcade de guante de boxeo
