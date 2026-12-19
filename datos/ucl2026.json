@@ -21,7 +21,21 @@
    "ataque": 1.903,
    "defensa": 1.058,
    "forma": "EVVEV",
-   "corto": "París SG"
+   "corto": "París SG",
+   "visual": {
+    "forma_escudo": "redondo",
+    "simbolo": null,
+    "borde_escudo": "#ffffff",
+    "patron": "franja_central",
+    "color1": "#0b2a5c",
+    "color2": "#da291c",
+    "color3": "#ffffff",
+    "cuello": "redondo",
+    "color_cuello": "#da291c",
+    "punos": "#da291c",
+    "short": "#0b2a5c",
+    "medias": "#0b2a5c"
+   }
   },
   {
    "id": "bayern-munchen",
@@ -37,7 +51,21 @@
    "ataque": 2.159,
    "defensa": 1.125,
    "forma": "DEVDD",
-   "corto": "Bayern"
+   "corto": "Bayern",
+   "visual": {
+    "forma_escudo": "ovalado",
+    "simbolo": "balon",
+    "borde_escudo": "#ffffff",
+    "patron": "lisa",
+    "color1": "#dc052d",
+    "color2": "#ffffff",
+    "color3": "#ffffff",
+    "cuello": "redondo",
+    "color_cuello": "#ffffff",
+    "punos": "#ffffff",
+    "short": "#dc052d",
+    "medias": "#dc052d"
+   }
   },
   {
    "id": "real-madrid",
@@ -53,7 +81,21 @@
    "ataque": 1.887,
    "defensa": 1.002,
    "forma": "DVEVV",
-   "corto": "Real Madrid"
+   "corto": "Real Madrid",
+   "visual": {
+    "forma_escudo": "doble",
+    "simbolo": "estrella",
+    "borde_escudo": "#f2b927",
+    "patron": "lisa",
+    "color1": "#ffffff",
+    "color2": "#f2b927",
+    "color3": "#2b3a78",
+    "cuello": "polo",
+    "color_cuello": "#f2b927",
+    "punos": "#f2b927",
+    "short": "#ffffff",
+    "medias": "#ffffff"
+   }
   },
   {
    "id": "liverpool",
@@ -69,7 +111,21 @@
    "ataque": 1.941,
    "defensa": 0.992,
    "forma": "EVDDE",
-   "corto": "Liverpool"
+   "corto": "Liverpool",
+   "visual": {
+    "forma_escudo": "clasico",
+    "simbolo": "ola",
+    "borde_escudo": "#ffffff",
+    "patron": "lisa",
+    "color1": "#c8102e",
+    "color2": "#ffffff",
+    "color3": "#00a398",
+    "cuello": "v",
+    "color_cuello": "#ffffff",
+    "punos": "#ffffff",
+    "short": "#c8102e",
+    "medias": "#c8102e"
+   }
   },
   {
    "id": "inter",
@@ -85,7 +141,22 @@
    "ataque": 1.71,
    "defensa": 1.017,
    "forma": "VVEDE",
-   "corto": "Inter"
+   "corto": "Inter",
+   "visual": {
+    "forma_escudo": "redondo",
+    "simbolo": "rombo",
+    "borde_escudo": "#f2b927",
+    "patron": "rayas_verticales",
+    "color1": "#1b1c26",
+    "color2": "#0068c8",
+    "color3": "#f2b927",
+    "ancho": 5,
+    "cuello": "polo",
+    "color_cuello": "#1b1c26",
+    "punos": "#1b1c26",
+    "short": "#1b1c26",
+    "medias": "#1b1c26"
+   }
   },
   {
    "id": "manchester-city",
@@ -101,7 +172,22 @@
    "ataque": 2.139,
    "defensa": 0.893,
    "forma": "EVEDE",
-   "corto": "Man. City"
+   "corto": "Man. City",
+   "visual": {
+    "forma_escudo": "corona",
+    "simbolo": null,
+    "borde_escudo": "#1c2c5b",
+    "patron": "lisa",
+    "color1": "#6cabdd",
+    "color2": "#ffffff",
+    "color3": "#1c2c5b",
+    "cuello": "redondo",
+    "color_cuello": "#ffffff",
+    "punos": "#ffffff",
+    "hombros": "#4a86bd",
+    "short": "#ffffff",
+    "medias": "#6cabdd"
+   }
   },
   {
    "id": "arsenal",
@@ -117,7 +203,25 @@
    "ataque": 1.89,
    "defensa": 0.751,
    "forma": "EEEDV",
-   "corto": "Arsenal"
+   "corto": "Arsenal",
+   "visual": {
+    "forma_escudo": "doble",
+    "simbolo": "torre",
+    "borde_escudo": "#ffffff",
+    "patron": "mangas_contraste",
+    "color1": "#db0007",
+    "color2": "#ffffff",
+    "color3": "#14285a",
+    "cuello": "redondo",
+    "color_cuello": "#ffffff",
+    "punos": "#db0007",
+    "mangas": [
+     "#ffffff",
+     "#ffffff"
+    ],
+    "short": "#ffffff",
+    "medias": "#db0007"
+   }
   },
   {
    "id": "barcelona",
@@ -133,7 +237,22 @@
    "ataque": 2.063,
    "defensa": 1.134,
    "forma": "VVVVV",
-   "corto": "Barcelona"
+   "corto": "Barcelona",
+   "visual": {
+    "forma_escudo": "clasico",
+    "simbolo": "ola",
+    "borde_escudo": "#f2b927",
+    "patron": "rayas_verticales",
+    "color1": "#a50044",
+    "color2": "#0a4da2",
+    "color3": "#f2b927",
+    "ancho": 8,
+    "cuello": "redondo",
+    "color_cuello": "#0a4da2",
+    "punos": "#f2b927",
+    "short": "#0a4da2",
+    "medias": "#0a4da2"
+   }
   },
   {
    "id": "atletico-madrid",
@@ -149,7 +268,22 @@
    "ataque": 1.547,
    "defensa": 1.128,
    "forma": "VDDEE",
-   "corto": "Atlético"
+   "corto": "Atlético",
+   "visual": {
+    "forma_escudo": "corona",
+    "simbolo": null,
+    "borde_escudo": "#272e61",
+    "patron": "rayas_verticales",
+    "color1": "#d32626",
+    "color2": "#ffffff",
+    "color3": "#272e61",
+    "ancho": 5,
+    "cuello": "v",
+    "color_cuello": "#272e61",
+    "punos": "#272e61",
+    "short": "#272e61",
+    "medias": "#d32626"
+   }
   },
   {
    "id": "borussia-dortmund",
@@ -165,7 +299,21 @@
    "ataque": 1.619,
    "defensa": 1.255,
    "forma": "EDVVV",
-   "corto": "Dortmund"
+   "corto": "Dortmund",
+   "visual": {
+    "forma_escudo": "redondo",
+    "simbolo": "balon",
+    "borde_escudo": "#1b1c26",
+    "patron": "lisa",
+    "color1": "#fde100",
+    "color2": "#1b1c26",
+    "color3": "#1b1c26",
+    "cuello": "polo",
+    "color_cuello": "#1b1c26",
+    "punos": "#1b1c26",
+    "short": "#1b1c26",
+    "medias": "#fde100"
+   }
   },
   {
    "id": "roma",
@@ -181,7 +329,21 @@
    "ataque": 1.281,
    "defensa": 1.101,
    "forma": "EVDED",
-   "corto": "Roma"
+   "corto": "Roma",
+   "visual": {
+    "forma_escudo": "clasico",
+    "simbolo": "torre",
+    "borde_escudo": "#f0a832",
+    "patron": "lisa",
+    "color1": "#8e1f2f",
+    "color2": "#f0a832",
+    "color3": "#f0a832",
+    "cuello": "redondo",
+    "color_cuello": "#f0a832",
+    "punos": "#f0a832",
+    "short": "#8e1f2f",
+    "medias": "#8e1f2f"
+   }
   },
   {
    "id": "sporting-cp",
@@ -197,7 +359,23 @@
    "ataque": 1.47,
    "defensa": 1.27,
    "forma": "EDVEV",
-   "corto": "Sporting"
+   "corto": "Sporting",
+   "visual": {
+    "forma_escudo": "ovalado",
+    "simbolo": "ola",
+    "borde_escudo": "#f2b927",
+    "patron": "franjas_horizontales",
+    "color1": "#00804f",
+    "color2": "#ffffff",
+    "color3": "#f2b927",
+    "ancho": 7,
+    "onda": 0,
+    "cuello": "redondo",
+    "color_cuello": "#00804f",
+    "punos": "#00804f",
+    "short": "#1b1c26",
+    "medias": "#00804f"
+   }
   },
   {
    "id": "aston-villa",
@@ -213,7 +391,25 @@
    "ataque": 1.534,
    "defensa": 1.185,
    "forma": "EVEEV",
-   "corto": "Aston Villa"
+   "corto": "Aston Villa",
+   "visual": {
+    "forma_escudo": "banda",
+    "simbolo": "sol",
+    "borde_escudo": "#95bfe5",
+    "patron": "mangas_contraste",
+    "color1": "#7a1240",
+    "color2": "#95bfe5",
+    "color3": "#f2b927",
+    "cuello": "v",
+    "color_cuello": "#95bfe5",
+    "punos": "#7a1240",
+    "mangas": [
+     "#95bfe5",
+     "#95bfe5"
+    ],
+    "short": "#ffffff",
+    "medias": "#95bfe5"
+   }
   },
   {
    "id": "porto",
@@ -229,7 +425,22 @@
    "ataque": 1.275,
    "defensa": 1.091,
    "forma": "VVEVV",
-   "corto": "Porto"
+   "corto": "Porto",
+   "visual": {
+    "forma_escudo": "doble",
+    "simbolo": "estrella",
+    "borde_escudo": "#00428c",
+    "patron": "rayas_verticales",
+    "color1": "#ffffff",
+    "color2": "#00428c",
+    "color3": "#d42a2a",
+    "ancho": 8,
+    "cuello": "v",
+    "color_cuello": "#00428c",
+    "punos": "#00428c",
+    "short": "#00428c",
+    "medias": "#ffffff"
+   }
   },
   {
    "id": "manchester-united",
@@ -245,7 +456,21 @@
    "ataque": 1.446,
    "defensa": 1.249,
    "forma": "DDVED",
-   "corto": "Man. United"
+   "corto": "Man. United",
+   "visual": {
+    "forma_escudo": "banda",
+    "simbolo": "rayo",
+    "borde_escudo": "#ffe14d",
+    "patron": "lisa",
+    "color1": "#da291c",
+    "color2": "#1b1c26",
+    "color3": "#ffe14d",
+    "cuello": "polo",
+    "color_cuello": "#1b1c26",
+    "punos": "#1b1c26",
+    "short": "#ffffff",
+    "medias": "#1b1c26"
+   }
   },
   {
    "id": "club-brugge",
@@ -261,7 +486,22 @@
    "ataque": 1.262,
    "defensa": 1.477,
    "forma": "VDDDV",
-   "corto": "Brujas"
+   "corto": "Brujas",
+   "visual": {
+    "forma_escudo": "clasico",
+    "simbolo": "torre",
+    "borde_escudo": "#ffffff",
+    "patron": "rayas_verticales",
+    "color1": "#0067c1",
+    "color2": "#1b1c26",
+    "color3": "#ffffff",
+    "ancho": 10,
+    "cuello": "redondo",
+    "color_cuello": "#1b1c26",
+    "punos": "#ffffff",
+    "short": "#1b1c26",
+    "medias": "#1b1c26"
+   }
   },
   {
    "id": "real-betis",
@@ -277,7 +517,22 @@
    "ataque": 1.153,
    "defensa": 1.309,
    "forma": "VDVEE",
-   "corto": "Betis"
+   "corto": "Betis",
+   "visual": {
+    "forma_escudo": "doble",
+    "simbolo": "sol",
+    "borde_escudo": "#00693a",
+    "patron": "rayas_verticales",
+    "color1": "#00954c",
+    "color2": "#ffffff",
+    "color3": "#f2b927",
+    "ancho": 5,
+    "cuello": "polo",
+    "color_cuello": "#00954c",
+    "punos": "#00954c",
+    "short": "#ffffff",
+    "medias": "#00954c"
+   }
   },
   {
    "id": "psv",
@@ -293,7 +548,22 @@
    "ataque": 1.627,
    "defensa": 1.509,
    "forma": "DVVEV",
-   "corto": "PSV"
+   "corto": "PSV",
+   "visual": {
+    "forma_escudo": "ovalado",
+    "simbolo": "rayo",
+    "borde_escudo": "#b80f1c",
+    "patron": "rayas_verticales",
+    "color1": "#ed1c24",
+    "color2": "#ffffff",
+    "color3": "#1b1c26",
+    "ancho": 8,
+    "cuello": "redondo",
+    "color_cuello": "#ed1c24",
+    "punos": "#ed1c24",
+    "short": "#ffffff",
+    "medias": "#ffffff"
+   }
   },
   {
    "id": "feyenoord",
@@ -309,7 +579,25 @@
    "ataque": 1.347,
    "defensa": 1.575,
    "forma": "DEDDD",
-   "corto": "Feyenoord"
+   "corto": "Feyenoord",
+   "visual": {
+    "forma_escudo": "redondo",
+    "simbolo": "ola",
+    "borde_escudo": "#1b1c26",
+    "patron": "mitades",
+    "color1": "#e2001a",
+    "color2": "#ffffff",
+    "color3": "#1b1c26",
+    "cuello": "polo",
+    "color_cuello": "#1b1c26",
+    "punos": "#1b1c26",
+    "mangas": [
+     "#e2001a",
+     "#ffffff"
+    ],
+    "short": "#1b1c26",
+    "medias": "#1b1c26"
+   }
   },
   {
    "id": "lille",
@@ -325,7 +613,23 @@
    "ataque": 1.14,
    "defensa": 1.222,
    "forma": "VDEVD",
-   "corto": "Lille"
+   "corto": "Lille",
+   "visual": {
+    "forma_escudo": "doble",
+    "simbolo": "rombo",
+    "borde_escudo": "#20325f",
+    "patron": "faja_pecho",
+    "color1": "#e01e13",
+    "color2": "#20325f",
+    "color3": "#ffffff",
+    "doble": 1,
+    "color_doble": "#ffffff",
+    "cuello": "redondo",
+    "color_cuello": "#20325f",
+    "punos": "#20325f",
+    "short": "#20325f",
+    "medias": "#e01e13"
+   }
   },
   {
    "id": "bodo-glimt",
@@ -341,7 +645,22 @@
    "ataque": 1.297,
    "defensa": 1.647,
    "forma": "VVVDV",
-   "corto": "Bodø/Glimt"
+   "corto": "Bodø/Glimt",
+   "visual": {
+    "forma_escudo": "ovalado",
+    "simbolo": "sol",
+    "borde_escudo": "#1b1c26",
+    "patron": "lisa",
+    "color1": "#ffd700",
+    "color2": "#1b1c26",
+    "color3": "#ffffff",
+    "cuello": "v",
+    "color_cuello": "#1b1c26",
+    "punos": "#1b1c26",
+    "costados": "#1b1c26",
+    "short": "#ffd700",
+    "medias": "#ffd700"
+   }
   },
   {
    "id": "napoli",
@@ -357,7 +676,21 @@
    "ataque": 1.391,
    "defensa": 1.106,
    "forma": "EEDVE",
-   "corto": "Napoli"
+   "corto": "Napoli",
+   "visual": {
+    "forma_escudo": "redondo",
+    "simbolo": "montana",
+    "borde_escudo": "#0c3f7a",
+    "patron": "lisa",
+    "color1": "#12a0d7",
+    "color2": "#ffffff",
+    "color3": "#0c3f7a",
+    "cuello": "polo",
+    "color_cuello": "#ffffff",
+    "punos": "#ffffff",
+    "short": "#ffffff",
+    "medias": "#12a0d7"
+   }
   },
   {
    "id": "rb-leipzig",
@@ -373,7 +706,26 @@
    "ataque": 1.491,
    "defensa": 1.36,
    "forma": "VEDED",
-   "corto": "Leipzig"
+   "corto": "Leipzig",
+   "visual": {
+    "forma_escudo": "banda",
+    "simbolo": "balon",
+    "borde_escudo": "#dd0741",
+    "patron": "rayas_verticales",
+    "color1": "#ffffff",
+    "color2": "#e8405f",
+    "color3": "#dd0741",
+    "ancho": 3,
+    "cuello": "redondo",
+    "color_cuello": "#dd0741",
+    "punos": "#ffffff",
+    "mangas": [
+     "#dd0741",
+     "#dd0741"
+    ],
+    "short": "#dd0741",
+    "medias": "#ffffff"
+   }
   },
   {
    "id": "villarreal",
@@ -389,7 +741,22 @@
    "ataque": 1.462,
    "defensa": 1.446,
    "forma": "VVVVV",
-   "corto": "Villarreal"
+   "corto": "Villarreal",
+   "visual": {
+    "forma_escudo": "clasico",
+    "simbolo": "sol",
+    "borde_escudo": "#005187",
+    "patron": "lisa",
+    "color1": "#ffe14d",
+    "color2": "#005187",
+    "color3": "#005187",
+    "cuello": "v",
+    "color_cuello": "#005187",
+    "punos": "#005187",
+    "costados": "#005187",
+    "short": "#ffe14d",
+    "medias": "#ffe14d"
+   }
   },
   {
    "id": "fenerbahce",
@@ -405,7 +772,22 @@
    "ataque": 1.231,
    "defensa": 1.754,
    "forma": "VVEEV",
-   "corto": "Fenerbahçe"
+   "corto": "Fenerbahçe",
+   "visual": {
+    "forma_escudo": "redondo",
+    "simbolo": "ola",
+    "borde_escudo": "#00205b",
+    "patron": "rayas_verticales",
+    "color1": "#ffed00",
+    "color2": "#00205b",
+    "color3": "#ffffff",
+    "ancho": 7,
+    "cuello": "v",
+    "color_cuello": "#00205b",
+    "punos": "#00205b",
+    "short": "#ffffff",
+    "medias": "#ffed00"
+   }
   },
   {
    "id": "shakhtar-donetsk",
@@ -421,7 +803,21 @@
    "ataque": 1.049,
    "defensa": 1.567,
    "forma": "VDDDV",
-   "corto": "Shakhtar"
+   "corto": "Shakhtar",
+   "visual": {
+    "forma_escudo": "banda",
+    "simbolo": "montana",
+    "borde_escudo": "#1b1c26",
+    "patron": "lisa",
+    "color1": "#f26522",
+    "color2": "#1b1c26",
+    "color3": "#ffffff",
+    "cuello": "polo",
+    "color_cuello": "#1b1c26",
+    "punos": "#1b1c26",
+    "short": "#1b1c26",
+    "medias": "#f26522"
+   }
   },
   {
    "id": "galatasaray",
@@ -437,7 +833,25 @@
    "ataque": 1.18,
    "defensa": 1.61,
    "forma": "VEVEV",
-   "corto": "Galatasaray"
+   "corto": "Galatasaray",
+   "visual": {
+    "forma_escudo": "corona",
+    "simbolo": null,
+    "borde_escudo": "#a90432",
+    "patron": "mitades",
+    "color1": "#fdb912",
+    "color2": "#a90432",
+    "color3": "#ffffff",
+    "cuello": "v",
+    "color_cuello": "#a90432",
+    "punos": "#fdb912",
+    "mangas": [
+     "#a90432",
+     "#fdb912"
+    ],
+    "short": "#a90432",
+    "medias": "#a90432"
+   }
   },
   {
    "id": "slavia-praha",
@@ -453,7 +867,25 @@
    "ataque": 1.11,
    "defensa": 1.954,
    "forma": "DEDDV",
-   "corto": "Slavia P."
+   "corto": "Slavia P.",
+   "visual": {
+    "forma_escudo": "clasico",
+    "simbolo": "torre",
+    "borde_escudo": "#14285a",
+    "patron": "mitades",
+    "color1": "#e30613",
+    "color2": "#ffffff",
+    "color3": "#14285a",
+    "cuello": "redondo",
+    "color_cuello": "#14285a",
+    "punos": "#14285a",
+    "mangas": [
+     "#e30613",
+     "#ffffff"
+    ],
+    "short": "#ffffff",
+    "medias": "#e30613"
+   }
   },
   {
    "id": "slovan-bratislava",
@@ -469,7 +901,22 @@
    "ataque": 0.662,
    "defensa": 2.911,
    "forma": "DDDDD",
-   "corto": "Slovan B."
+   "corto": "Slovan B.",
+   "visual": {
+    "forma_escudo": "banda",
+    "simbolo": "ola",
+    "borde_escudo": "#1d4f91",
+    "patron": "lisa",
+    "color1": "#6cace4",
+    "color2": "#ffffff",
+    "color3": "#1d4f91",
+    "cuello": "v",
+    "color_cuello": "#ffffff",
+    "punos": "#ffffff",
+    "hombros": "#ffffff",
+    "short": "#6cace4",
+    "medias": "#6cace4"
+   }
   },
   {
    "id": "stuttgart",
@@ -485,7 +932,21 @@
    "ataque": 1.32,
    "defensa": 1.535,
    "forma": "DEDDV",
-   "corto": "Stuttgart"
+   "corto": "Stuttgart",
+   "visual": {
+    "forma_escudo": "corona",
+    "simbolo": null,
+    "borde_escudo": "#e32219",
+    "patron": "faja_pecho",
+    "color1": "#ffffff",
+    "color2": "#e32219",
+    "color3": "#ffd23a",
+    "cuello": "redondo",
+    "color_cuello": "#e32219",
+    "punos": "#e32219",
+    "short": "#ffffff",
+    "medias": "#ffffff"
+   }
   },
   {
    "id": "aek-athen",
@@ -501,7 +962,22 @@
    "ataque": 0.876,
    "defensa": 1.65,
    "forma": "DVEVV",
-   "corto": "AEK Atenas"
+   "corto": "AEK Atenas",
+   "visual": {
+    "forma_escudo": "doble",
+    "simbolo": "torre",
+    "borde_escudo": "#1b1c26",
+    "patron": "rayas_verticales",
+    "color1": "#f7d117",
+    "color2": "#1b1c26",
+    "color3": "#1b1c26",
+    "ancho": 8,
+    "cuello": "redondo",
+    "color_cuello": "#1b1c26",
+    "punos": "#1b1c26",
+    "short": "#1b1c26",
+    "medias": "#f7d117"
+   }
   },
   {
    "id": "lask",
@@ -517,7 +993,22 @@
    "ataque": 0.754,
    "defensa": 2.307,
    "forma": "DEVEV",
-   "corto": "LASK"
+   "corto": "LASK",
+   "visual": {
+    "forma_escudo": "ovalado",
+    "simbolo": "rombo",
+    "borde_escudo": "#1b1c26",
+    "patron": "rayas_verticales",
+    "color1": "#ffffff",
+    "color2": "#1b1c26",
+    "color3": "#e3242b",
+    "ancho": 5,
+    "cuello": "redondo",
+    "color_cuello": "#e3242b",
+    "punos": "#e3242b",
+    "short": "#1b1c26",
+    "medias": "#ffffff"
+   }
   },
   {
    "id": "como",
@@ -533,7 +1024,22 @@
    "ataque": 1.391,
    "defensa": 1.159,
    "forma": "VVDEV",
-   "corto": "Como"
+   "corto": "Como",
+   "visual": {
+    "forma_escudo": "ovalado",
+    "simbolo": "montana",
+    "borde_escudo": "#ffffff",
+    "patron": "rayas_verticales",
+    "color1": "#1c3f94",
+    "color2": "#2850ae",
+    "color3": "#f2b927",
+    "ancho": 4,
+    "cuello": "polo",
+    "color_cuello": "#ffffff",
+    "punos": "#ffffff",
+    "short": "#1c3f94",
+    "medias": "#1c3f94"
+   }
   },
   {
    "id": "lens",
@@ -549,7 +1055,22 @@
    "ataque": 1.187,
    "defensa": 1.271,
    "forma": "DVDVV",
-   "corto": "Lens"
+   "corto": "Lens",
+   "visual": {
+    "forma_escudo": "banda",
+    "simbolo": "estrella",
+    "borde_escudo": "#e10612",
+    "patron": "lisa",
+    "color1": "#ffd400",
+    "color2": "#e10612",
+    "color3": "#e10612",
+    "cuello": "redondo",
+    "color_cuello": "#e10612",
+    "punos": "#e10612",
+    "hombros": "#e10612",
+    "short": "#ffd400",
+    "medias": "#ffd400"
+   }
   },
   {
    "id": "viking",
@@ -565,7 +1086,21 @@
    "ataque": 1.136,
    "defensa": 2.184,
    "forma": "DVVVV",
-   "corto": "Viking"
+   "corto": "Viking",
+   "visual": {
+    "forma_escudo": "clasico",
+    "simbolo": "estrella",
+    "borde_escudo": "#ffffff",
+    "patron": "lisa",
+    "color1": "#0d2450",
+    "color2": "#ffffff",
+    "color3": "#9fb6d8",
+    "cuello": "v",
+    "color_cuello": "#ffffff",
+    "punos": "#ffffff",
+    "short": "#ffffff",
+    "medias": "#0d2450"
+   }
   },
   {
    "id": "sabah",
@@ -581,7 +1116,21 @@
    "ataque": 0.929,
    "defensa": 2.501,
    "forma": "VDDDD",
-   "corto": "Sabah"
+   "corto": "Sabah",
+   "visual": {
+    "forma_escudo": "redondo",
+    "simbolo": "sol",
+    "borde_escudo": "#f0609a",
+    "patron": "lisa",
+    "color1": "#1b1c26",
+    "color2": "#f0609a",
+    "color3": "#1e6ad0",
+    "cuello": "redondo",
+    "color_cuello": "#f0609a",
+    "punos": "#f0609a",
+    "short": "#1b1c26",
+    "medias": "#1b1c26"
+   }
   }
  ]
 }

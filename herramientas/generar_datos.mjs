@@ -2,7 +2,8 @@
    generar_datos.mjs — datos/ucl2026.json (36) y datos/mundial2026.json (48)
    a partir de la copia fijada de Motor2 (motor2/datos/*.json).
 
-   Por equipo: nombre, código, colores, bombo (y grupo en el Mundial), y desde los
+   Por equipo: nombre, código, colores, bombo (y grupo en el Mundial), parámetros visuales
+   del kit de insignias (campo "visual", ver abajo), y desde los
    params de Motor2: Elo, λ de ataque y de defensa contra un rival promedio en cancha
    neutral (panel de Motor2 en el estado inicial, sin sorteo de incertidumbre) y forma
    (últimos 5 resultados a 90', forma.json del pipeline).
@@ -106,6 +107,40 @@ const CORTO = {
 };
 for (const e of [...clubes, ...selecciones]) e.corto = CORTO[e.codigo] ?? e.nombre;
 
+/* ── Parámetros visuales (S3) ───────────────────────────────────────
+   Del kit de insignias de Claude Design, leídos de sus hojas por herramientas/extraer_insignias.py
+   (herramientas/insignias_params.json) con el esquema de las fichas Patron-* y Forma-*:
+   patron, color1 (tela o primera raya), color2, color3 (escudito y acento del escudo), ancho,
+   onda, doble, cuello, color_cuello, punos, mangas, costados, hombros, detalle, short, medias;
+   y en los clubes forma_escudo, simbolo (null = el diseño no dibuja símbolo: forma corona y PSG)
+   y borde del escudo. Lo que falta se reporta, no se inventa. */
+const PARAMS_VIS = leer('herramientas/insignias_params.json');
+const OBLIGATORIOS = ['patron', 'color1', 'color2', 'color3', 'cuello', 'color_cuello', 'punos', 'short', 'medias'];
+const faltantes = [];
+// Perú (extra del modo inca, fuera de los 48) también tiene camiseta y bandera en el diseño.
+const extrasVisual = [{ codigo: 'PER' }];
+for (const e of [...clubes, ...selecciones, ...extrasVisual]) {
+  const pv = PARAMS_VIS[e.codigo];
+  if (!pv) { faltantes.push(`${e.codigo}: sin parámetros visuales`); continue; }
+  const c = pv.camiseta, v = {};
+  if (pv.escudo) {
+    v.forma_escudo = pv.escudo.forma;
+    v.simbolo = pv.escudo.simbolo;
+    v.borde_escudo = pv.escudo.borde;
+  }
+  for (const k of ['patron', 'color1', 'color2', 'color3', 'ancho', 'onda', 'doble', 'color_doble', 'cuello', 'color_cuello',
+    'punos', 'mangas', 'costados', 'hombros']) if (c[k] != null) v[k] = c[k];
+  if (c.detalle) v.detalle = { color: c.detalle.color };
+  v.short = pv.kit.short;
+  v.medias = pv.kit.medias;
+  const req = pv.escudo ? [...OBLIGATORIOS, 'forma_escudo'] : OBLIGATORIOS;
+  for (const k of req) if (v[k] == null) faltantes.push(`${e.codigo}: falta ${k}`);
+  e.visual = v;
+}
+if (faltantes.length) console.warn('AVISO: parámetros visuales incompletos:\n  ' + faltantes.join('\n  '));
+const sinSimbolo = clubes.filter((e) => e.visual && e.visual.simbolo == null).map((e) => `${e.codigo} (${e.visual.forma_escudo})`);
+console.log(`visual: ${clubes.length + selecciones.length + extrasVisual.length - faltantes.length} equipos completos (84 + PER); sin símbolo por diseño: ${sinSimbolo.join(', ')}`);
+
 const comun = (p, f) => ({ esquema: 1, fecha_corte: p.fecha_corte, forma_corte: f?.corte ?? null, modelo: p.modelo, motor2: version });
 writeFileSync(join(RAIZ, 'datos/ucl2026.json'), JSON.stringify({
   ...comun(pUcl, forma.clubes), competicion: 'champions', temporada: '2026-27', equipos: clubes,
@@ -113,5 +148,6 @@ writeFileSync(join(RAIZ, 'datos/ucl2026.json'), JSON.stringify({
 writeFileSync(join(RAIZ, 'datos/mundial2026.json'), JSON.stringify({
   ...comun(pMun, forma.selecciones), competicion: 'mundial', temporada: '2026',
   anfitriones: pMun.torneo.anfitriones, equipos: selecciones,
+  visual_extras: Object.fromEntries(extrasVisual.map((e) => [e.codigo, e.visual])),
 }, null, 1) + '\n');
 console.log(`datos/ucl2026.json (${clubes.length}) y datos/mundial2026.json (${selecciones.length}) generados`);
