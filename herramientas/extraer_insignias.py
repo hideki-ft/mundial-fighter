@@ -382,6 +382,12 @@ def main():
                 datos['banderas'][cod] = codificar(band.pieza(i))
             params[cod] = v
 
+    # plantillas ABC del diseño para el generador paramétrico de respaldo (sprites.js):
+    # cuellos.png (lisa con cuello redondo, en V y polo: A = tela #0A4DA2, B = cuello/puños blancos,
+    # C = escudito #F2B927) y simbolos.png (escudo redondo 96 con los 9 símbolos y la placa "ABC")
+    plantillas = {'cuellos': [codificar(Hoja('cuellos', 64, 64, 3).pieza(i)) for i in range(3)],
+                  'simbolos': [codificar(p) for p in piezas_sim]}
+
     def a_hex(o):
         if isinstance(o, dict):
             return {k: a_hex(v) for k, v in o.items()}
@@ -395,7 +401,8 @@ def main():
         json.dumps(a_hex(params), ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     cab = ('/* sprites_datos.js — escudos 48×48 y 96×96, banderas 48×32, camisetas 64×64 y short +\n'
            '   medias 64×28 del kit de insignias de Claude Design (docs/diseno/sprites), al píxel, como\n'
-           '   matrices de paleta. Generado por herramientas/extraer_insignias.py: no editar a mano.\n'
+           '   matrices de paleta; plantillas ABC (3 cuellos, 9 símbolos) para el generador de respaldo.\n'
+           '   Generado por herramientas/extraer_insignias.py: no editar a mano.\n'
            '   Formato: p = paleta; d = filas corridas, una letra por píxel (A = transparente, B = p[0]…)\n'
            '   seguida del largo de la racha si es mayor que 1. */\n')
     cuerpo = ['"use strict";', 'const SPRITES_DATOS = {']
@@ -406,6 +413,10 @@ def main():
         for cod, pz in piezas.items():
             cuerpo.append(f'    {cod}: {{ p: {json.dumps(pz["p"])}, d: "{pz["d"]}" }},')
         cuerpo.append('  } },')
+    cuerpo.append('  plantillas: {')
+    cuerpo.append('    cuellos: [' + ', '.join(f'{{ p: {json.dumps(z["p"])}, d: "{z["d"]}" }}' for z in plantillas['cuellos']) + '],')
+    cuerpo.append('    simbolos: [' + ', '.join(f'{{ p: {json.dumps(z["p"])}, d: "{z["d"]}" }}' for z in plantillas['simbolos']) + '],')
+    cuerpo.append('  },')
     cuerpo.append('};')
     (RAIZ / 'sprites_datos.js').write_text(cab + '\n'.join(cuerpo) + '\n', encoding='utf-8')
     print('sprites_datos.js:', (RAIZ / 'sprites_datos.js').stat().st_size, 'bytes;',
