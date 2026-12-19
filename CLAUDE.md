@@ -151,7 +151,7 @@ ante errores de consola, excepciones o HTTP ≥ 400). Tests del sorteo: `node --
 - `window.__peruTest = true` → fuerza la leyenda de Perú en el próximo PLAY del Mundial (o en la próxima ruleta del demo).
 - `window.__comboTest = "directo"|"barrida"|"aereo"|"energia"` → fuerza ese combo.
 - `window.__fatalityTest = 0|1` → fuerza el remate final (0 ráfaga, 1 golazo cósmico).
-- `Sonido.estadoMusica()` → `{ chiptune, muteado }` (el chiptune procedural suena y si está en silencio).
+- `Sonido.estadoMusica()` → `{ chiptune, muteado, paso }` (el tema de combate suena, si está en silencio y por qué semicorchea va).
 - `window.__velocidadCombate = 10` → acelera la animación del combate (pruebas).
 - `window.__mfListo` (true cuando `init()` terminó) → para pruebas.
 
@@ -272,8 +272,16 @@ Garantiza contraste si ambos comparten un color (ej. los dos con blanco): usa el
 
 ## Audio
 
-- **Todo procedural** (Web Audio API): SFX (golpe, gol, K.O., caramelo, pitido final, campana…)
-  y el loop chiptune. Nada de música ni efectos de Street Fighter ni de otros juegos.
+- **Todo procedural** (Web Audio API, sin archivos de audio ni samples): SFX (golpe, gol, caramelo,
+  pitido final, campana…), el tema de combate y los efectos especiales.
+- **Tema de combate**: chiptune épico original en re menor a 152 BPM (16 compases: bajo galopante,
+  arpegio de pulso, melodía con vibrato y batería), secuenciado con el reloj de audio.
+- **K.O. arcade** (`sfx.koArcade`) al ganar un equipo: golpe, cámara lenta y la voz «K.O.»
+  sintetizada por formantes con eco; luego `sfx.gana` y la campana. Es un K.O. *al estilo* de las
+  recreativas de lucha: ninguna voz, melodía ni efecto se copia de Street Fighter ni de otro juego.
+- **Campeón del Mundial** (`sfx.campeonMundial`): redoble de timbales, platillo, fanfarria de metales,
+  fuegos artificiales y tribuna; en pantalla, fuegos artificiales pixel, rayos dorados y destello
+  (Modo Admin y Modo FIFA). La Champions mantiene su jingle de siempre.
 - Botón **mute/volumen** siempre visible. El audio arranca solo tras una interacción del usuario.
 
 ## Propiedad intelectual

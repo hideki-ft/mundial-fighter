@@ -435,6 +435,7 @@
 
 /* CAMPEÓN */
 .cam-fondo { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: url(img/fondo-estadio.png) 0 0 / 1280px 720px; image-rendering: pixelated; }
+.cam-fuegos { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; image-rendering: pixelated; pointer-events: none; } /* 640×360 ×2 */
 .cf i { position: absolute; animation: confeti 2400ms steps(24) infinite; }
 @keyframes confeti { 0% { transform: translate(0, -160px); } 50% { transform: translate(16px, 0); } 100% { transform: translate(-8px, 160px); } }
 .cam-nombre { position: absolute; left: 34px; top: 176px; width: 500px; display: flex; flex-direction: column; gap: 28px; }

@@ -16,50 +16,143 @@ const azar = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
 /* ════════════════════════════════════════════════════════════════════
    AUDIO — chiptune y SFX 100% procedurales con Web Audio API
+   Sin archivos de audio ni samples: todo se sintetiza aquí (osciladores, ruido y filtros).
+   · Música de combate: tema épico original en re menor, 152 BPM, secuenciado con reloj de
+     audio (ctx.currentTime) para que no se desfase: bajo galopante, arpegio de pulso,
+     melodía con vibrato y batería (bombo, caja, charles, platillo).
+   · K.O. arcade: impacto, barrido en cámara lenta y la voz «K.O.» sintetizada por formantes
+     (diente de sierra por tres filtros pasa-banda, como un tracto vocal), con eco.
+   · Campeón del Mundial: redoble de timbales, platillo, fanfarria de metales y fuegos.
+   Todo es composición propia: ninguna melodía, voz ni efecto viene de otro juego.
    ════════════════════════════════════════════════════════════════════ */
 const Sonido = (() => {
-  let ctx = null, master = null, muteado = false, timerMusica = null, paso = 0;
+  let ctx = null, master = null, eco = null, bufRuido = null, pulso = null, muteado = false;
+  let musica = null; // { timer, sig, paso, bus }
+  const VOL = 0.32;
 
   function asegurar() {
     if (!ctx) {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
       master = ctx.createGain();
-      master.gain.value = 0.32;
+      master.gain.value = muteado ? 0 : VOL;
       master.connect(ctx.destination);
+      // ruido blanco compartido (2 s): cada golpe de ruido lee un trozo al azar
+      bufRuido = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+      const d = bufRuido.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      // eco: reverberación con respuesta al impulso sintética (ruido que decae en 1,8 s)
+      const n = Math.floor(ctx.sampleRate * 1.8), ir = ctx.createBuffer(2, n, ctx.sampleRate);
+      for (let c = 0; c < 2; c++) {
+        const x = ir.getChannelData(c);
+        for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+      }
+      eco = ctx.createConvolver(); eco.buffer = ir;
+      const gEco = ctx.createGain(); gEco.gain.value = 0.5;
+      eco.connect(gEco); gEco.connect(master);
+      // onda de pulso al 25 % (timbre de consola de 8 bits) para el arpegio y la melodía
+      const N = 32, re = new Float32Array(N), im = new Float32Array(N);
+      for (let k = 1; k < N; k++) im[k] = (2 / (k * Math.PI)) * Math.sin(k * Math.PI * 0.25) * 2;
+      pulso = ctx.createPeriodicWave(re, im);
     }
     if (ctx.state === "suspended") ctx.resume();
   }
 
-  function tono(freq, dur, tipo = "square", vol = 0.25, retraso = 0, freqFin = null) {
-    if (!ctx || muteado) return;
-    const t0 = ctx.currentTime + retraso;
-    const osc = ctx.createOscillator();
-    const g = ctx.createGain();
-    osc.type = tipo;
+  const hz = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
+
+  // Nota en un instante absoluto t0 (segundos de ctx). op: tipo, vol, fin (Hz final), ataque,
+  // vibrato (cents), bus (destino), eco (0..1 enviado a la reverberación).
+  function nota(t0, freq, dur, op = {}) {
+    const osc = ctx.createOscillator(), g = ctx.createGain();
+    if (op.tipo === "pulso") osc.setPeriodicWave(pulso); else osc.type = op.tipo || "square";
     osc.frequency.setValueAtTime(freq, t0);
-    if (freqFin) osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqFin), t0 + dur);
-    g.gain.setValueAtTime(vol, t0);
-    g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-    osc.connect(g); g.connect(master);
-    osc.start(t0); osc.stop(t0 + dur + 0.02);
+    if (op.fin) osc.frequency.exponentialRampToValueAtTime(Math.max(20, op.fin), t0 + dur);
+    if (op.detune) osc.detune.value = op.detune;
+    const vol = op.vol ?? 0.2, at = op.ataque ?? 0.005;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + at);
+    g.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
+    osc.connect(g); g.connect(op.bus || master);
+    if (op.eco && eco) { const s = ctx.createGain(); s.gain.value = op.eco; g.connect(s); s.connect(eco); }
+    if (op.vibrato && dur > 0.25) {
+      const lfo = ctx.createOscillator(), lg = ctx.createGain();
+      lfo.frequency.value = 6; lg.gain.setValueAtTime(0, t0); lg.gain.linearRampToValueAtTime(op.vibrato, t0 + 0.18);
+      lfo.connect(lg); lg.connect(osc.detune); lfo.start(t0); lfo.stop(t0 + dur + 0.02);
+    }
+    osc.start(t0); osc.stop(t0 + dur + 0.03);
+  }
+  // Ruido filtrado en t0. op: filtro (lowpass|highpass|bandpass), f, q, vol, fin (Hz final del filtro), bus, eco.
+  function ruidoEn(t0, dur, op = {}) {
+    const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = bufRuido;
+    f.type = op.filtro || "lowpass"; f.frequency.setValueAtTime(op.f || 1800, t0); f.Q.value = op.q ?? 0.8;
+    if (op.fin) f.frequency.exponentialRampToValueAtTime(op.fin, t0 + dur);
+    const vol = op.vol ?? 0.3;
+    g.gain.setValueAtTime(op.ataque ? 0.0001 : vol, t0);
+    if (op.ataque) g.gain.exponentialRampToValueAtTime(vol, t0 + op.ataque);
+    g.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
+    src.connect(f); f.connect(g); g.connect(op.bus || master);
+    if (op.eco && eco) { const s = ctx.createGain(); s.gain.value = op.eco; g.connect(s); s.connect(eco); }
+    src.start(t0, Math.random() * 1.2, dur + 0.05);
+  }
+  // atajos relativos a "ahora" (los SFX de siempre)
+  const listo = () => ctx && !muteado;
+  function tono(freq, dur, tipo = "square", vol = 0.25, retraso = 0, freqFin = null) {
+    if (!listo()) return;
+    nota(ctx.currentTime + retraso, freq, dur, { tipo, vol, fin: freqFin });
+  }
+  function ruido(dur, vol = 0.3, retraso = 0, freqFiltro = 1800) {
+    if (!listo()) return;
+    ruidoEn(ctx.currentTime + retraso, dur, { vol, f: freqFiltro });
   }
 
-  function ruido(dur, vol = 0.3, retraso = 0, freqFiltro = 1800) {
-    if (!ctx || muteado) return;
-    const t0 = ctx.currentTime + retraso;
-    const n = Math.floor(ctx.sampleRate * dur);
-    const buf = ctx.createBuffer(1, n, ctx.sampleRate);
-    const d = buf.getChannelData(0);
-    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
-    const src = ctx.createBufferSource();
-    src.buffer = buf;
-    const filtro = ctx.createBiquadFilter();
-    filtro.type = "lowpass"; filtro.frequency.value = freqFiltro;
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(vol, t0);
-    g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-    src.connect(filtro); filtro.connect(g); g.connect(master);
-    src.start(t0);
+  /* — batería sintética — */
+  const bombo = (t, bus, vol = 0.5) => { nota(t, 150, 0.16, { tipo: "sine", fin: 42, vol, bus }); };
+  const caja = (t, bus, vol = 0.22) => {
+    ruidoEn(t, 0.14, { filtro: "highpass", f: 1400, vol, bus });
+    nota(t, 196, 0.07, { tipo: "triangle", fin: 120, vol: vol * 0.8, bus });
+  };
+  const charles = (t, bus, vol = 0.05, dur = 0.03) => ruidoEn(t, dur, { filtro: "highpass", f: 7500, vol, bus });
+  const platillo = (t, bus, vol = 0.16, dur = 1.6) => ruidoEn(t, dur, { filtro: "highpass", f: 4800, vol, bus, eco: 0.3 });
+
+  /* — voz «K.O.» por formantes — */
+  // Formantes F1–F3 (Hz) de las vocales de una voz grave: e → i (la «ei» de «kei») y o → u («ou»).
+  const VOCAL = { e: [530, 1840, 2480], i: [300, 2200, 2950], o: [520, 860, 2410], u: [330, 800, 2240] };
+  function silaba(t0, dur, desde, hasta, f0, f0fin, vol) {
+    const fuente = ctx.createOscillator();
+    fuente.type = "sawtooth";
+    fuente.frequency.setValueAtTime(f0, t0);
+    fuente.frequency.exponentialRampToValueAtTime(f0fin, t0 + dur);
+    const sub = ctx.createOscillator(); // una octava abajo: cuerpo de locutor de estadio
+    sub.type = "triangle";
+    sub.frequency.setValueAtTime(f0 / 2, t0);
+    sub.frequency.exponentialRampToValueAtTime(f0fin / 2, t0 + dur);
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, t0);
+    env.gain.exponentialRampToValueAtTime(vol, t0 + 0.03);
+    env.gain.setValueAtTime(vol, t0 + dur * 0.7);
+    env.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
+    const sat = ctx.createWaveShaper(); // saturación suave: el «grano» de un altavoz de recreativa
+    const curva = new Float32Array(256);
+    for (let i = 0; i < 256; i++) { const x = i / 128 - 1; curva[i] = Math.tanh(2.2 * x); }
+    sat.curve = curva;
+    [0, 1, 2].forEach((k) => {
+      const bp = ctx.createBiquadFilter();
+      bp.type = "bandpass"; bp.Q.value = [7, 11, 13][k];
+      bp.frequency.setValueAtTime(desde[k], t0);
+      bp.frequency.linearRampToValueAtTime(hasta[k], t0 + dur * 0.8);
+      const g = ctx.createGain(); g.gain.value = [1.4, 0.9, 0.45][k];
+      fuente.connect(bp); bp.connect(g); g.connect(env);
+    });
+    const gs = ctx.createGain(); gs.gain.value = 0.25; sub.connect(gs); gs.connect(env);
+    env.connect(sat); sat.connect(master);
+    const s = ctx.createGain(); s.gain.value = 0.55; sat.connect(s); s.connect(eco);
+    fuente.start(t0); sub.start(t0); fuente.stop(t0 + dur + 0.05); sub.stop(t0 + dur + 0.05);
+  }
+  function vozKO(t0) {
+    // «K»: explosión de ruido brillante; «EI» corta y aguda; «OU» larga, cayendo de tono
+    ruidoEn(t0, 0.06, { filtro: "bandpass", f: 2600, q: 1.2, vol: 0.5, eco: 0.4 });
+    silaba(t0 + 0.05, 0.34, VOCAL.e, VOCAL.i, 150, 128, 0.5);
+    silaba(t0 + 0.5, 0.95, VOCAL.o, VOCAL.u, 132, 84, 0.55);
   }
 
   /* — SFX — */
@@ -72,6 +165,29 @@ const Sonido = (() => {
     ko:       () => { tono(660, 0.6, "sawtooth", 0.35, 0, 70); ruido(0.5, 0.4, 0.05, 600); },
     // — paquete K.O.: impacto grave + rugido del público + campana de boxeo —
     koGolpe:  () => { tono(95, 0.55, "sine", 0.55, 0, 26); tono(180, 0.2, "square", 0.25, 0, 60); ruido(0.4, 0.5, 0, 450); },
+    // K.O. arcade: golpe seco, todo se frena (barrido grave) y el locutor grita «K.O.» con eco
+    koArcade: () => {
+      if (!listo()) return;
+      const t = ctx.currentTime;
+      nota(t, 110, 0.9, { tipo: "sine", fin: 28, vol: 0.7, eco: 0.3 });
+      nota(t, 220, 0.25, { tipo: "square", fin: 55, vol: 0.25 });
+      ruidoEn(t, 0.5, { f: 3200, fin: 160, vol: 0.55, eco: 0.35 });
+      ruidoEn(t + 0.08, 0.7, { filtro: "bandpass", f: 900, fin: 120, q: 2, vol: 0.18 }); // cámara lenta
+      platillo(t + 0.05, master, 0.12, 1.4);
+      vozKO(t + 0.25);
+      nota(t + 1.45, 55, 0.8, { tipo: "sine", fin: 40, vol: 0.45 }); // golpe de cierre bajo la «O»
+    },
+    // fanfarria corta de «¡GANA …!» (tras el K.O.)
+    gana: () => {
+      if (!listo()) return;
+      const t = ctx.currentTime;
+      [[74, 0, 0.1], [74, 0.1, 0.1], [74, 0.2, 0.1], [79, 0.3, 0.45], [78, 0.75, 0.12], [79, 0.87, 0.6]]
+        .forEach(([m, d, du]) => {
+          nota(t + d, hz(m), du + 0.05, { tipo: "pulso", vol: 0.16, eco: 0.2 });
+          nota(t + d, hz(m - 12), du + 0.05, { tipo: "triangle", vol: 0.2 });
+        });
+      bombo(t + 0.3, master, 0.45); bombo(t + 0.87, master, 0.5); platillo(t + 0.87, master, 0.12, 1.2);
+    },
     publico:  () => { for (let i = 0; i < 5; i++) ruido(0.6, 0.07 + i * 0.035, i * 0.28, 900 + i * 350); },
     campana:  () => [0, 0.4, 0.8].forEach(d => { tono(1568, 0.55, "triangle", 0.3, d); tono(2349, 0.35, "square", 0.1, d); }),
     caramelo: () => [1047, 1319, 1568, 2093].forEach((f, i) => tono(f, 0.09, "square", 0.22, i * 0.06)),
@@ -80,39 +196,152 @@ const Sonido = (() => {
     prorroga: () => [392, 466, 392, 466].forEach((f, i) => tono(f, 0.14, "square", 0.22, i * 0.15)),
     jingleVictoria: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tono(f, 0.16, "square", 0.25, i * 0.13)),
     jingleDerrota:  () => [392, 330, 262, 196].forEach((f, i) => tono(f, 0.25, "sawtooth", 0.2, i * 0.22)),
+    // fuego artificial: silbido que sube, estallido y chisporroteo
+    fuego: (retraso = 0) => {
+      if (!listo()) return;
+      const t = ctx.currentTime + retraso;
+      nota(t, 500 + Math.random() * 300, 0.45, { tipo: "triangle", fin: 2200, vol: 0.06 });
+      ruidoEn(t + 0.45, 0.5, { f: 2400, fin: 300, vol: 0.4, eco: 0.4 });
+      nota(t + 0.45, 70, 0.4, { tipo: "sine", fin: 35, vol: 0.4 });
+      for (let i = 0; i < 9; i++) ruidoEn(t + 0.6 + Math.random() * 0.7, 0.03, { filtro: "highpass", f: 5000, vol: 0.1 });
+    },
+    // estallido suelto de un fuego artificial (los de la pantalla del campeón)
+    estallido: () => {
+      if (!listo()) return;
+      const t = ctx.currentTime;
+      ruidoEn(t, 0.4, { f: 2000 + Math.random() * 1200, fin: 260, vol: 0.18, eco: 0.35 });
+      nota(t, 65, 0.3, { tipo: "sine", fin: 34, vol: 0.2 });
+      for (let i = 0; i < 6; i++) ruidoEn(t + 0.12 + Math.random() * 0.5, 0.025, { filtro: "highpass", f: 5500, vol: 0.06 });
+    },
+    // ★ campeón del Mundial: redoble, platillo, fanfarria de metales con eco, fuegos y tribuna
+    campeonMundial: () => {
+      if (!listo()) return;
+      const t = ctx.currentTime;
+      // redoble de timbales que acelera (1,3 s) y estalla
+      for (let i = 0, d = 0; d < 1.3; i++, d += Math.max(0.045, 0.16 - i * 0.008)) {
+        nota(t + d, 98, 0.22, { tipo: "sine", fin: 80, vol: 0.12 + d * 0.22 });
+        ruidoEn(t + d, 0.05, { f: 900, vol: 0.05 + d * 0.06 });
+      }
+      const T = t + 1.35;
+      platillo(T, master, 0.22, 2.6); bombo(T, master, 0.7);
+      // metales: cada nota es un acorde de sierra + cuadrada desafinadas (±8 cents) con eco
+      const metal = (t0, midis, dur, vol = 0.07) => midis.forEach((m) => {
+        nota(t0, hz(m), dur, { tipo: "sawtooth", vol, detune: -8, ataque: 0.03, eco: 0.35 });
+        nota(t0, hz(m), dur, { tipo: "square", vol: vol * 0.6, detune: 8, ataque: 0.03 });
+      });
+      // fanfarria original en fa mayor: tresillo de anacrusa, subida y acorde final sostenido
+      const F = [
+        [0, [65, 69, 72], 0.12], [0.13, [65, 69, 72], 0.12], [0.26, [65, 69, 72], 0.12],
+        [0.39, [69, 72, 77], 0.55], [0.98, [70, 74, 77], 0.3], [1.3, [72, 76, 79], 0.3],
+        [1.62, [74, 77, 81], 0.3], [1.94, [72, 76, 79], 0.2], [2.16, [77, 81, 84], 1.6],
+      ];
+      F.forEach(([d, ms, du]) => metal(T + d, ms, du));
+      // bajo y timbales que acompañan
+      [[0.39, 41], [0.98, 46], [1.3, 48], [1.62, 50], [2.16, 41]].forEach(([d, m]) => {
+        nota(T + d, hz(m), 0.5, { tipo: "triangle", vol: 0.3 }); bombo(T + d, master, 0.45);
+      });
+      platillo(T + 2.16, master, 0.2, 3);
+      // fuegos artificiales y la tribuna
+      [2.4, 2.9, 3.3, 3.9, 4.4].forEach((d) => sfx.fuego(1.35 + d));
+      for (let i = 0; i < 7; i++) ruido(0.9, 0.06 + i * 0.03, 1.4 + i * 0.35, 800 + i * 300);
+      [4.1, 4.5, 4.9].forEach((d) => { tono(1568, 0.55, "triangle", 0.22, d); tono(2349, 0.35, "square", 0.08, d); });
+    },
   };
 
-  /* — música de combate: loop chiptune 100% procedural (sin archivos de audio) — */
-  const BAJO  = [55, 55, 65.41, 55, 82.41, 55, 65.41, 73.42];
-  const LEAD  = [220, 0, 262, 330, 0, 392, 330, 262, 440, 0, 392, 330, 262, 0, 330, 0];
+  /* — música de combate: tema épico original (re menor, 152 BPM, 16 compases) — */
+  const SEMI = 60 / 152 / 4; // un semicorchea
+  // acordes por compás: [raíz del bajo (MIDI), notas del arpegio]
+  const ACORDES = {
+    Dm: [38, [62, 65, 69]], Bb: [34, [58, 62, 65]], F: [41, [60, 65, 69]], C: [36, [60, 64, 67]],
+    Gm: [43, [62, 67, 70]], A: [45, [61, 64, 69]], A7: [45, [61, 64, 67]],
+  };
+  const PROG = ["Dm", "Bb", "F", "C", "Dm", "Bb", "Gm", "A", "Bb", "C", "Dm", "Dm", "Bb", "C", "A", "A7"];
+  // melodía: por compás, [nota MIDI, duración en semicorcheas] (0 = silencio); 16 semicorcheas por compás
+  const MELODIA = [
+    [[69, 4], [74, 2], [76, 2], [77, 4], [76, 2], [74, 2]],
+    [[74, 3], [72, 1], [70, 4], [77, 4], [74, 4]],
+    [[72, 4], [77, 2], [79, 2], [81, 6], [79, 2]],
+    [[79, 4], [76, 4], [72, 4], [76, 2], [79, 2]],
+    [[81, 6], [79, 2], [77, 4], [76, 2], [77, 2]],
+    [[74, 4], [77, 4], [82, 6], [81, 2]],
+    [[79, 4], [77, 2], [76, 2], [74, 4], [70, 4]],
+    [[73, 4], [76, 4], [81, 8]],
+    [[77, 2], [77, 2], [77, 2], [79, 2], [81, 4], [77, 4]],
+    [[79, 2], [79, 2], [79, 2], [81, 2], [82, 4], [79, 4]],
+    [[81, 4], [86, 4], [84, 4], [81, 4]],
+    [[77, 4], [81, 4], [74, 8]],
+    [[86, 6], [84, 2], [82, 4], [81, 4]],
+    [[79, 6], [81, 2], [82, 4], [84, 4]],
+    [[85, 4], [83, 4], [81, 8]],
+    [[76, 4], [79, 4], [81, 4], [85, 4]],
+  ];
+  // índice: compás → (semicorchea → [nota, duración])
+  const GUION = MELODIA.map((c) => { const m = {}; let s = 0; for (const [n, d] of c) { if (n) m[s] = [n, d]; s += d; } return m; });
+
+  function tocarPaso(p, t, bus) {
+    const compas = Math.floor(p / 16) % 16, s = p % 16, B = compas >= 8; // B = sección intensa
+    const [raiz, arp] = ACORDES[PROG[compas]];
+    // bajo galopante (corchea + dos semicorcheas) con salto de octava
+    if (s % 4 !== 1) nota(t, hz(raiz + (s % 8 === 6 ? 12 : 0)), SEMI * (s % 4 === 0 ? 1.8 : 0.9), { tipo: "triangle", vol: 0.32, bus });
+    if (s % 4 === 0) nota(t, hz(raiz + 12), SEMI * 0.9, { tipo: "square", vol: 0.05, bus });
+    // arpegio de pulso en semicorcheas (sube y baja por el acorde)
+    const orden = [0, 1, 2, 1];
+    nota(t, hz(arp[orden[s % 4]] + (B && s >= 8 ? 12 : 0)), SEMI * 0.85, { tipo: "pulso", vol: B ? 0.045 : 0.035, bus });
+    // melodía (con vibrato en las notas largas y un eco de octava en la sección B)
+    const m = GUION[compas][s];
+    if (m) {
+      const dur = m[1] * SEMI * 0.95;
+      nota(t, hz(m[0]), dur, { tipo: "square", vol: 0.075, vibrato: 18, bus, ataque: 0.01 });
+      if (B) nota(t, hz(m[0] - 12), dur, { tipo: "pulso", vol: 0.035, bus });
+    }
+    // batería: bombo en 1 y 3 (+ síncopas), caja en 2 y 4, charles en corcheas; redoble al final de cada 4 compases
+    if (s === 0 || s === 8 || (s === 10 && B) || (s === 6 && compas % 2)) bombo(t, bus, 0.42);
+    if (s === 4 || s === 12) caja(t, bus);
+    if (compas % 4 === 3 && s >= 12) caja(t, bus, 0.08 + (s - 12) * 0.04);
+    if (s % 2 === 0) charles(t, bus, s % 4 === 0 ? 0.05 : 0.03);
+    else if (B) charles(t, bus, 0.02);
+    if (s === 0 && compas % 8 === 0) platillo(t, bus, 0.11, 1.4);
+  }
+
   function iniciarChiptune() {
-    if (!ctx || timerMusica) return;
-    paso = 0;
-    timerMusica = setInterval(() => {
-      if (muteado) { paso++; return; }
-      const b = BAJO[paso % 8];
-      tono(b, 0.11, "square", 0.10);
-      const l = LEAD[paso % 16];
-      if (l) tono(l, 0.10, "square", 0.055);
-      ruido(0.02, paso % 4 === 0 ? 0.09 : 0.04, 0, 6000); // hi-hat
-      paso++;
-    }, 125);
+    if (!ctx || musica) return;
+    const bus = ctx.createGain();
+    bus.gain.value = 0.55;
+    bus.connect(master);
+    musica = { sig: ctx.currentTime + 0.08, paso: 0, bus, timer: null };
+    const programar = () => {
+      if (!musica) return;
+      // programa 0,15 s por delante con el reloj de audio (sin saltos aunque el hilo se trabe)
+      while (musica.sig < ctx.currentTime + 0.15) {
+        if (!muteado) tocarPaso(musica.paso, musica.sig, musica.bus);
+        musica.sig += SEMI; musica.paso++;
+      }
+    };
+    programar();
+    musica.timer = setInterval(programar, 30);
   }
 
   function iniciarMusica() { iniciarChiptune(); }
 
+  // Detiene la música con un fundido corto (lo ya programado se apaga, no se corta en seco).
   function detenerMusica() {
-    if (timerMusica) { clearInterval(timerMusica); timerMusica = null; }
+    if (!musica) return;
+    clearInterval(musica.timer);
+    const bus = musica.bus, t = ctx.currentTime;
+    bus.gain.setValueAtTime(bus.gain.value, t);
+    bus.gain.linearRampToValueAtTime(0, t + 0.25);
+    setTimeout(() => bus.disconnect(), 600);
+    musica = null;
   }
 
   function toggleMute() {
     muteado = !muteado;
-    if (master) master.gain.value = muteado ? 0 : 0.32;
+    if (master) master.gain.value = muteado ? 0 : VOL;
     return muteado;
   }
 
   // estado para depuración/pruebas
-  const estadoMusica = () => ({ chiptune: !!timerMusica, muteado });
+  const estadoMusica = () => ({ chiptune: !!musica, muteado, paso: musica ? musica.paso : 0 });
 
   return { asegurar, sfx, iniciarMusica, detenerMusica, toggleMute, estadoMusica };
 })();
@@ -723,6 +952,74 @@ function paletasConContraste(eqA, eqB) {
     if (distColor(pA.c1, pB.c1) < 90) pB = { c1: oscurecer(eqB.colorPrimario, 0.55), c2: eqB.colorSecundario };
   }
   return [pA, pB];
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   FUEGOS — fuegos artificiales pixel para el campeón del Mundial: cohetes que suben con
+   estela y estallan en chispas cuadradas (anillo + chispas sueltas) que caen con gravedad.
+   F = crearFuegos(W, H, colores, px); pasoFuegos(F, dt); dibujarFuegos(ctx, F).
+   ════════════════════════════════════════════════════════════════════ */
+function crearFuegos(W, H, colores, px = 2, sonar = 0) {
+  return { W, H, colores, px, cohetes: [], chispas: [], t: 0, prox: 0, sonar };
+}
+function pasoFuegos(F, dt) {
+  if (!F) return;
+  dt = Math.min(dt, 50);
+  F.t += dt;
+  if (F.t >= F.prox) {
+    F.prox = F.t + 360 + Math.random() * 520;
+    F.cohetes.push({
+      x: F.W * (0.08 + Math.random() * 0.84), y: F.H + 4, vy: -F.H * (0.0012 + Math.random() * 0.0004),
+      alto: F.H * (0.1 + Math.random() * 0.32), c: azar(F.colores),
+    });
+  }
+  for (const k of F.cohetes) {
+    k.y += k.vy * dt;
+    if (Math.random() < 0.6) F.chispas.push({ x: k.x, y: k.y + 4, vx: 0, vy: 0.02, vida: 260, max: 260, c: "#ffe9a0" });
+    if (k.y <= k.alto) {
+      k.fin = true;
+      const n = 26 + Math.floor(Math.random() * 14), rapidez = 0.07 + Math.random() * 0.05;
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2, v = rapidez * (0.85 + Math.random() * 0.3);
+        F.chispas.push({ x: k.x, y: k.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1100, max: 1100, c: k.c });
+      }
+      for (let i = 0; i < 10; i++) {
+        F.chispas.push({ x: k.x, y: k.y, vx: (Math.random() - 0.5) * 0.08, vy: (Math.random() - 0.5) * 0.08, vida: 800, max: 800, c: "#ffffff" });
+      }
+      if (F.sonar > 0 && F.t < F.sonar) Sonido.sfx.estallido();
+    }
+  }
+  F.cohetes = F.cohetes.filter((k) => !k.fin);
+  for (const c of F.chispas) {
+    c.x += c.vx * dt; c.y += c.vy * dt; c.vy += 0.00012 * dt; c.vx *= 0.995; c.vida -= dt;
+  }
+  F.chispas = F.chispas.filter((c) => c.vida > 0);
+}
+function dibujarFuegos(ctx, F) {
+  if (!F) return;
+  const p = F.px;
+  ctx.save();
+  for (const k of F.cohetes) { ctx.fillStyle = "#ffffff"; ctx.fillRect(Math.round(k.x), Math.round(k.y), p, p * 2); }
+  for (const c of F.chispas) {
+    const v = c.vida / c.max;
+    if (v < 0.25 && Math.floor(c.vida / 60) % 2) continue; // parpadeo al apagarse
+    ctx.fillStyle = c.c;
+    ctx.fillRect(Math.round(c.x / p) * p, Math.round(c.y / p) * p, p, p);
+  }
+  ctx.restore();
+}
+// Rayos dorados que giran a saltos detrás de la copa (cx, cy), estilo marquesina arcade.
+function dibujarRayos(ctx, cx, cy, r, ahora, n = 14) {
+  const giro = Math.floor(ahora / 120) * 0.035;
+  ctx.save();
+  ctx.translate(cx, cy);
+  for (let i = 0; i < n; i++) {
+    const a = giro + (i / n) * Math.PI * 2, b = a + Math.PI / n;
+    ctx.fillStyle = i % 2 ? "rgba(255, 212, 0, 0.22)" : "rgba(255, 243, 166, 0.12)";
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); ctx.lineTo(Math.cos(b) * r, Math.sin(b) * r);
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
 }
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1857,9 +2154,9 @@ function actualizarCombate(dt, ahora) {
         Combate.hp[paso.lado] = 0; // garantía: el perdedor siempre termina en 0
         caido.dy = 0; caido.herido = 0;
         Combate.proyectiles = [];
-        // K.O.: archivo del usuario si existe; si no, el respaldo procedural
-        Sonido.sfx.ko(); Sonido.sfx.koGolpe();
+        // K.O. arcade (procedural): golpe, cámara lenta y el locutor «K.O.» con eco
         Sonido.detenerMusica();
+        Sonido.sfx.koArcade();
       }
       caido.rot = lerp(0, (paso.lado === 0 ? -1 : 1) * Math.PI / 2, easeOutCubic(clamp(t / 380, 0, 1)));
       caido.frame = "hit";
@@ -1868,7 +2165,11 @@ function actualizarCombate(dt, ahora) {
         ganador.dy = -Math.abs(Math.sin(t * 0.006)) * 10; // saltitos de festejo
         if (!paso._festejo) {
           paso._festejo = true;
-          Sonido.sfx.publico();   // rugido de la tribuna
+          Sonido.sfx.publico();   // rugido de la tribuna (la campana espera a que el locutor termine)
+        }
+        if (t > 1750 && !paso._gana) {
+          paso._gana = true;
+          Sonido.sfx.gana();      // fanfarria corta del «¡GANA …!»
           Sonido.sfx.campana();   // campana de fin de pelea
         }
         if (!paso._confeti) {
@@ -3158,7 +3459,7 @@ function nuevoTorneoFifa() {
   });
 
   Fifa.ronda = 0; Fifa.anim = null; Fifa.campeon = null;
-  Fifa.confeti = []; Fifa.hover = null;
+  Fifa.confeti = []; Fifa.hover = null; Fifa.fuegos = null; Fifa.destello = 0;
   actualizarBarraFifa();
 }
 
@@ -3247,6 +3548,7 @@ function simularRondaFifa() {
 }
 
 function actualizarFifa(dt, ahora) {
+  pasoFuegos(Fifa.fuegos, dt); // fuegos artificiales del campeón
   // confeti del campeón
   for (const c of Fifa.confeti) {
     c.y += c.vy * dt / 1000;
@@ -3303,10 +3605,13 @@ function coronarCampeonFifa(partidoFinal) {
       c: azar(["#ffd400", "#ff2e63", "#21e6c1", "#ffffff", "#ff9a3c"]),
     });
   }
+  // ★ campeón del Mundial: fanfarria con timbales, platillo, metales y fuegos artificiales pixel
+  const v = Fifa.campeon.visual || {};
+  Fifa.fuegos = crearFuegos(FIFA.W, FIFA.H * 0.6, [v.color1 || "#ffd400", v.color2 || "#ffffff", "#ffd400", "#ff2e63", "#29d3ff"], 3, 7000);
+  Fifa.fuegos.prox = 1400; // los primeros estallan con el platillo de la fanfarria
+  Fifa.destello = performance.now();
   Sonido.detenerMusica(true);
-  Sonido.sfx.jingleVictoria();
-  Sonido.sfx.publico();
-  [0, 320, 660].forEach(d => setTimeout(() => Sonido.sfx.cohete(), d));
+  Sonido.sfx.campeonMundial();
   avisoToast(`🏆 ¡${Fifa.campeon.nombre.toUpperCase()} CAMPEÓN DEL MUNDO!`, 4600);
 }
 
@@ -3386,6 +3691,16 @@ function dibujarFifa(ahora) {
     }
   }
 
+  // fuegos artificiales, rayos y destello del campeón, detrás de la marquesina
+  if (Fifa.campeon) {
+    dibujarFuegos(ctx, Fifa.fuegos);
+    const td = ahora - (Fifa.destello || 0);
+    if (td >= 0 && td < 1700) { // destello blanco con el platillo de la fanfarria (a los 1,35 s)
+      const a = td < 1350 ? 0 : 0.7 * (1 - (td - 1350) / 350);
+      if (a > 0) { ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.fillRect(0, 0, FIFA.W, FIFA.H); }
+    }
+    dibujarRayos(ctx, FIFA.W / 2, 435, 240, ahora);
+  }
   // marquesina del campeón
   if (Fifa.campeon) dibujarCampeonFifa(ctx, ahora);
 
