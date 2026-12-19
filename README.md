@@ -43,7 +43,8 @@ Es HTML + CSS + JavaScript sin dependencias ni build, pero necesita HTTP (usa `f
 | `estilos.css` · `escenario.css` | Estética retro / pixel y las pantallas del diseño (`docs/diseno/`) |
 | `app.js` | Router, Modo Apuesta, combate, celebración, Modo FIFA y extras |
 | `arcade.js` | INICIO, SELECCIÓN en rejilla y TOP DEL DÍA |
-| `pixelart.js` | 48 banderas 24×16 y 36 escudos originales 24×24 como matrices de paleta |
+| `sprites.js` · `sprites_datos.js` | Insignias del kit (Claude Design): 36 escudos 48/96, 49 banderas 48×32 con onda, camisetas 64×64, short y medias, y el uniforme de los peleadores. `sprites_datos.js` son las hojas del diseño como matrices de paleta; `sprites.js` las dibuja en canvas (con caché) y trae un generador paramétrico de respaldo |
+| `herramientas/` | `extraer_insignias.py` (hojas del diseño → `sprites_datos.js`), `generar_datos.mjs` (fichas y campo `visual` de los equipos), `generar_alias.mjs` |
 | `sorteo.js` · `admin.js` · `llaves.js` · `cierre.js` | Modo Admin: sorteos, grupos/liga, llaves, campeón y estadísticas |
 | `datosapi.js` | ACTUALIZAR DATOS (API-Football o football-data.org con la key del jugador) |
 | `datos/` | `mundial2026.json`, `ucl2026.json` (fichas desde Motor2) y `alias_api.json` |
@@ -52,6 +53,8 @@ Es HTML + CSS + JavaScript sin dependencias ni build, pero necesita HTTP (usa `f
 | `selecciones_mundial2026.json` | Banderas y colores de las 48 selecciones (las fuerzas vienen de Motor2) |
 | `pruebas/probar_mf.mjs` | Prueba de punta a punta con Playwright: Apuesta y Admin en las dos competiciones |
 | `pruebas/sorteo.test.mjs` | Reglas de los sorteos en muchas semillas (`node --test`) |
+| `pruebas/hojas_sprites.cjs` | Rearma las hojas de insignias desde `sprites.js` y las compara píxel a píxel con las del diseño (`docs/figuras/sprites_*.png`) |
+| `pruebas/capturas_sprites.mjs` | Capturas de rejilla, ficha, VS y combate con kits parecidos, tiempo de carga de la rejilla, fps del combate y prueba del sonido |
 
 ## Pruebas
 
@@ -59,6 +62,8 @@ Es HTML + CSS + JavaScript sin dependencias ni build, pero necesita HTTP (usa `f
 node pruebas/probar_mf.mjs                      # levanta su propio servidor estático
 node pruebas/probar_mf.mjs --capturas <carpeta> # además guarda capturas mf_*.png
 node --test pruebas/sorteo.test.mjs
+node pruebas/hojas_sprites.cjs                  # hojas sprites_*.png y diferencia con el diseño
+node pruebas/capturas_sprites.mjs               # capturas sprites_*.png, rendimiento y sonido
 ```
 
 Falla si hay un error de consola, una excepción de página, una respuesta HTTP ≥ 400 o un pedido a
@@ -66,8 +71,9 @@ un host externo no simulado. Las capturas del último pase están en `docs/figur
 
 ## Créditos
 
-- Sprites, banderas, escudos de club, SFX y código: originales. Sin escudos ni logos oficiales
-  (UEFA, FIFA, clubes): los escudos del juego son diseños propios con el código de 3 letras y
-  los colores del club.
-- Audio 100 % procedural (Web Audio): chiptune y efectos generados por código.
+- Sprites, banderas, escudos de club, camisetas, SFX y código: originales (kit de insignias de
+  Claude Design). Sin escudos ni logos oficiales (UEFA, FIFA, clubes) ni marcas: los escudos son
+  diseños propios con forma genérica, símbolo genérico, el código de 3 letras y colores propios.
+- Audio 100 % procedural (Web Audio): tema de combate chiptune, K.O. arcade con voz sintetizada,
+  fanfarria y fuegos del campeón del Mundial. Nada se copia de otros juegos.
 - Modelo y parámetros: Motor2, del *Simulador Champions v2* (mismo equipo).

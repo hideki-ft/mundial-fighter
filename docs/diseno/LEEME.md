@@ -15,8 +15,8 @@ Es la referencia que el juego sigue al pie de la letra. No se carga desde el jue
 
 | id (6) | tamaño | qué es | dónde se usa en el juego |
 |---|---|---|---|
-| 473a9e | 288×64 | 48 banderas 24×16 (12×4), orden de grupos A–L | convertida 1:1 a matrices de paleta en `pixelart.js` (`herramientas/generar_pixelart.py`) |
-| d2a349 | 288×72 | 36 escudos 24×24 (12×3) | de aquí sale la fuente de 5 px; `pixelart.js` regenera los 36 con la plantilla y coincide píxel a píxel |
+| 473a9e | 288×64 | 48 banderas 24×16 (12×4), orden de grupos A–L | versión anterior; reemplazada por las banderas 48×32 de `sprites/` (`sprites.js`) |
+| d2a349 | 288×72 | 36 escudos 24×24 (12×3) | versión anterior; reemplazada por los escudos 48/96 de `sprites/` (`sprites.js`) |
 | f9ca60 | 144×24 | 6 patrones de escudo | plantilla |
 | 6b98ab | 24×24 | silueta del escudo | plantilla |
 | 2ffee3 | 192×88 | 48 peleadores 16×22 (Mundial) | selección |
