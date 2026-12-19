@@ -142,8 +142,9 @@
 .top-caja #top-cerrar { grid-column: 1 / -1; }
 
 /* ── 2 · SELECCIÓN (rejilla arcade) ────────────────────────────────── */
-#fase-seleccion { --sel-h1: 108px; --sel-rejilla: 168px; --sel-ficha: 436px; --sel-play: 572px; --sel-pie: 670px; }
-#fase-seleccion.champions { --sel-h1: 136px; --sel-rejilla: 200px; --sel-ficha: 408px; --sel-play: 544px; --sel-pie: 646px; }
+/* posiciones de Kit-Seleccion-Mundial (4 filas de banderas) y Kit-Seleccion-Champions (3 de escudos) */
+#fase-seleccion { --sel-h1: 84px; --sel-rejilla: 144px; --sel-ficha: 404px; --sel-play: 600px; --sel-play-h: 72px; --sel-pie: 682px; --sel-stats: 176px; }
+#fase-seleccion.champions { --sel-h1: 108px; --sel-rejilla: 168px; --sel-ficha: 368px; --sel-play: 576px; --sel-play-h: 80px; --sel-pie: 668px; --sel-stats: 208px; }
 .sel-cabecera {
   position: absolute; left: 32px; top: 24px; width: 1216px;
   display: flex; justify-content: space-between; align-items: center;
@@ -155,11 +156,11 @@
 }
 .sel-nombre.t2 { color: var(--d-cian); }
 .sel-jugador {
-  position: absolute; top: 184px; width: 258px;
+  position: absolute; top: 200px; width: 258px;
   display: flex; flex-direction: column; align-items: center;
 }
 .sel-1p { left: 16px; } .sel-2p { left: 1006px; }
-.sel-luchador { width: 256px; height: 352px; }
+.sel-luchador { width: 240px; height: 330px; } /* peleador 80×110 ×3 */
 .sel-2p .sel-luchador { transform: scaleX(-1); }
 .sel-barra { width: 224px; height: 8px; background: var(--d-rojo); }
 .sel-barra2 { width: 208px; height: 4px; background: var(--d-rojo); opacity: 0.45; }
@@ -186,22 +187,27 @@
 .sel-cursor .etq { position: absolute; top: -14px; left: 0; }
 .sel-cursor.c2 .etq { left: auto; right: 0; }
 .sel-ficha {
-  position: absolute; left: 282px; top: var(--sel-ficha); width: 716px; height: 100px;
-  box-sizing: border-box; padding: 18px 24px; display: flex; justify-content: space-between;
+  position: absolute; left: 282px; top: var(--sel-ficha); width: 716px; height: 160px;
+  box-sizing: border-box; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center;
   background: var(--d-panel); box-shadow: 0 -2px 0 #3a3a6a, 0 2px 0 #3a3a6a, -2px 0 0 #3a3a6a, 2px 0 0 #3a3a6a;
 }
-.sel-ficha > div { display: flex; flex-direction: column; gap: 12px; width: 160px; }
-.sel-ficha > div > span:first-child { font-size: 16px; line-height: 20px; }
-.sel-ficha > div > span:last-child { font-size: 32px; }
-.sel-ficha > .ficha-forma { width: 152px; }
-#ficha-forma { display: flex; gap: 4px; }
+.sel-ficha canvas { flex: none; image-rendering: pixelated; }
+.ficha-insignia { width: 96px; height: 96px; }            /* escudo 96 ×1 */
+.ficha-insignia.bandera { width: 144px; height: 96px; }   /* bandera 48×32 ×3 */
+.ficha-camiseta { width: 128px; height: 128px; }          /* camiseta 64 ×2 */
+.ficha-kit { width: 128px; height: 56px; }                /* short y medias 64×28 ×2 */
+.ficha-stats { flex: none; width: var(--sel-stats); display: flex; flex-direction: column; gap: 12px; }
+.ficha-stats > div { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ficha-stats > div > span:first-child { font-size: 16px; line-height: 20px; }
+#ficha-forma { display: flex; gap: 4px; justify-content: flex-end; }
 #ficha-forma span {
-  display: flex; align-items: center; justify-content: center; width: 26px; height: 28px;
+  display: flex; align-items: center; justify-content: center; width: 26px; height: 24px;
   font: 700 16px/1 'Silkscreen', monospace; color: var(--d-fondo);
 }
 .sel-play {
   position: absolute; left: 282px; top: var(--sel-play); width: 716px; display: flex; justify-content: center;
 }
+.sel-play #sel-play { height: var(--sel-play-h); padding: 0 72px; }
 .sel-pie {
   position: absolute; left: 282px; top: var(--sel-pie); width: 716px; height: 32px;
   display: flex; justify-content: space-between; align-items: center;
@@ -429,6 +435,7 @@
 
 /* CAMPEÓN */
 .cam-fondo { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: url(img/fondo-estadio.png) 0 0 / 1280px 720px; image-rendering: pixelated; }
+.cam-fuegos { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; image-rendering: pixelated; pointer-events: none; } /* 640×360 ×2 */
 .cf i { position: absolute; animation: confeti 2400ms steps(24) infinite; }
 @keyframes confeti { 0% { transform: translate(0, -160px); } 50% { transform: translate(16px, 0); } 100% { transform: translate(-8px, 160px); } }
 .cam-nombre { position: absolute; left: 34px; top: 176px; width: 500px; display: flex; flex-direction: column; gap: 28px; }

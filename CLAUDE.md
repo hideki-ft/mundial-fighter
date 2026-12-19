@@ -60,7 +60,8 @@ index.html        # nav superior + pantallas (inicio, timeline, juego, fifa) + p
 estilos.css       # estética retro/pixel del juego original
 escenario.css     # pantallas del diseño (INICIO, SELECCIÓN, VS/HUD, Modo Admin, modal)
 app.js            # router + Modo Apuesta (ruletas del demo, combate, caramelos) + Modo FIFA + extras
-pixelart.js       # 48 banderas 24×16 (+ Perú) y 36 escudos ORIGINALES 24×24 como matrices de paleta
+sprites_datos.js  # [GENERADO] hojas del kit de insignias como matrices de paleta (herramientas/extraer_insignias.py)
+sprites.js        # Sprites: escudos 48/96, banderas 48×32, camisetas 64×64, short/medias, uniforme del peleador
 arcade.js         # INICIO, SELECCIÓN en rejilla con ficha, VS y HUD del diseño
 sorteo.js         # sorteos del Mundial (bombos + confederaciones) y de la Champions (rivales, jornadas)
 admin.js          # Modo Admin: marco, SORTEO, GRUPOS/LIGA, panel del equipo
@@ -68,13 +69,14 @@ llaves.js         # Modo Admin: LLAVES en un canvas y la final como combate
 cierre.js         # Modo Admin: CAMPEÓN y ESTADÍSTICAS
 datosapi.js       # ACTUALIZAR DATOS (API key del jugador, solo en memoria)
 datos/            # ucl2026.json, mundial2026.json, alias_api.json (generados)
-herramientas/     # generar_datos.mjs, generar_alias.mjs
+herramientas/     # generar_datos.mjs (fichas + campo visual), generar_alias.mjs, extraer_insignias.py
 img/              # assets del diseño (fondo, logo, copas, marcas de la X, scanlines…)
 docs/diseno/      # maquetas y guía de estilo (Claude Design): se siguen al pie de la letra
 motor2/           # [COPIA FIJADA] Motor2 (ES modules + worker.js + datos/) — NO TOCAR a mano
 motor.js          # [DADO] motor v1, solo pieza histórica de la línea de tiempo — NO TOCAR
 selecciones_mundial2026.json  # [DADO] colores de las 48 + Perú extra — NO TOCAR
-pruebas/          # probar_mf.mjs (Playwright de punta a punta), sorteo.test.mjs, hojas_pixelart.cjs
+pruebas/          # probar_mf.mjs (Playwright de punta a punta), sorteo.test.mjs, hojas_sprites.cjs,
+                  # capturas_sprites.mjs (capturas, rendimiento y sonido)
 CLAUDE.md         # este archivo
 ```
 Prueba: `node pruebas/probar_mf.mjs [--capturas <carpeta>]` (servidor estático propio; falla
@@ -151,7 +153,7 @@ ante errores de consola, excepciones o HTTP ≥ 400). Tests del sorteo: `node --
 - `window.__peruTest = true` → fuerza la leyenda de Perú en el próximo PLAY del Mundial (o en la próxima ruleta del demo).
 - `window.__comboTest = "directo"|"barrida"|"aereo"|"energia"` → fuerza ese combo.
 - `window.__fatalityTest = 0|1` → fuerza el remate final (0 ráfaga, 1 golazo cósmico).
-- `Sonido.estadoMusica()` → `{ chiptune, muteado }` (el chiptune procedural suena y si está en silencio).
+- `Sonido.estadoMusica()` → `{ chiptune, muteado, paso }` (el tema de combate suena, si está en silencio y por qué semicorchea va).
 - `window.__velocidadCombate = 10` → acelera la animación del combate (pruebas).
 - `window.__mfListo` (true cuando `init()` terminó) → para pruebas.
 
@@ -262,18 +264,35 @@ responde CORS a `http://localhost`; el formato de API-Football está como TODO(v
 
 ## Colores dinámicos (clave)
 
-Cada peleador se tiñe con `colorPrimario` (cuerpo/uniforme) y `colorSecundario` (detalles) de su
-país o club, vía **palette-swap en runtime**. Un único sprite genérico recoloreable.
-Insignias en pixel art (`pixelart.js`, dibujadas en canvas con `image-rendering: pixelated`):
-**banderas 24×16** fieles y simplificadas, y **escudos de club ORIGINALES 24×24** (silueta genérica
-con los 2 colores del club y su código de 3 letras). **Prohibido** copiar escudos reales o logos
-de UEFA/FIFA. Hojas de verificación: `docs/figuras/mf_banderas.png` y `mf_escudos.png`.
-Garantiza contraste si ambos comparten un color (ej. los dos con blanco): usa el secundario o un borde.
+Cada equipo trae en `datos/*.json` su campo `visual` (forma del escudo, color1-3, símbolo,
+patrón, cuello, ribete, short y medias), tomado de las fichas del kit de Claude Design
+(`docs/diseno/sprites/`). `sprites.js` dibuja todo en canvas con `image-rendering: pixelated` y
+**escalas enteras**, y guarda cada sprite una sola vez en caché:
+- **Escudos 48×48 y 96×96** (36 clubes, originales: forma genérica, símbolo genérico, código de 3
+  letras) y **banderas 48×32 con onda** (48 + Perú): primero la matriz de paleta de la hoja del
+  diseño (`sprites_datos.js`, idéntica al píxel); si falta, el generador paramétrico.
+- **Camisetas 64×64** con su patrón (lisa, rayas, franjas, banda, mitades, mangas…), cuello,
+  ribetes, contorno de 1 px y sombreado de 3 tonos, más **short y medias**.
+- **Peleadores**: se conservan los avatares 16×22 y en cada cuadro (idle, walk, golpe, patada,
+  block, K.O.) se pinta el uniforme real sobre el torso, el short y las medias.
+- **Contraste**: si los dos kits chocan (`Sprites.parKits`), el 2P viste el **suplente** (color1 y
+  color2 intercambiados, Kit-Suplente); si aun así se parecen, el 2P se oscurece 45 %.
+**Prohibido** copiar escudos reales o logos de UEFA/FIFA/marcas. Hojas de verificación:
+`docs/figuras/sprites_escudos_ucl.png`, `sprites_camisetas_ucl.png`, `sprites_banderas.png`,
+`sprites_camisetas_mundial.png` y `sprites_comparacion.png` (`node pruebas/hojas_sprites.cjs`).
 
 ## Audio
 
-- **Todo procedural** (Web Audio API): SFX (golpe, gol, K.O., caramelo, pitido final, campana…)
-  y el loop chiptune. Nada de música ni efectos de Street Fighter ni de otros juegos.
+- **Todo procedural** (Web Audio API, sin archivos de audio ni samples): SFX (golpe, gol, caramelo,
+  pitido final, campana…), el tema de combate y los efectos especiales.
+- **Tema de combate**: chiptune épico original en re menor a 152 BPM (16 compases: bajo galopante,
+  arpegio de pulso, melodía con vibrato y batería), secuenciado con el reloj de audio.
+- **K.O. arcade** (`sfx.koArcade`) al ganar un equipo: golpe, cámara lenta y la voz «K.O.»
+  sintetizada por formantes con eco; luego `sfx.gana` y la campana. Es un K.O. *al estilo* de las
+  recreativas de lucha: ninguna voz, melodía ni efecto se copia de Street Fighter ni de otro juego.
+- **Campeón del Mundial** (`sfx.campeonMundial`): redoble de timbales, platillo, fanfarria de metales,
+  fuegos artificiales y tribuna; en pantalla, fuegos artificiales pixel, rayos dorados y destello
+  (Modo Admin y Modo FIFA). La Champions mantiene su jingle de siempre.
 - Botón **mute/volumen** siempre visible. El audio arranca solo tras una interacción del usuario.
 
 ## Propiedad intelectual

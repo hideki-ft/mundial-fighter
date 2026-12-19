@@ -30,8 +30,9 @@ function ganadorPartido(p) {
   return -1;
 }
 
+// Insignia en <img> a escala entera: bandera 48×32 ×n, escudo 48 (cajas < 96) o 96 ×n.
 function insigniaGrande(eq, ancho, alto) {
-  return `<img class="ins" src="${urlInsignia(eq)}" alt="${eq.tipo === "club" ? "Escudo" : "Bandera"} de ${eq.nombre}" ` +
+  return `<img class="ins" src="${urlInsignia(eq, alto >= 96 ? 96 : 48)}" alt="${eq.tipo === "club" ? "Escudo" : "Bandera"} de ${eq.nombre}" ` +
     `style="width:${ancho}px;height:${alto}px">`;
 }
 
@@ -89,20 +90,21 @@ function paginaCampeon() {
 
   $("#adm-cuerpo").innerHTML =
     `<div class="cam-fondo" aria-hidden="true"></div>` +
+    (mundial ? `<canvas class="cam-fuegos" id="cam-fuegos" width="640" height="360" aria-hidden="true"></canvas>` : "") +
     `<div class="cf" aria-hidden="true">${CONFETI.map((q) =>
       `<i style="left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px;background:${q.c};animation-delay:${q.d}ms"></i>`).join("")}</div>` +
     `<div class="cam-nombre"><span class="cam-etq">CAMPEÓN</span><h1 id="cam-h1">${eq.nombre.toUpperCase()}</h1></div>` +
     `<img class="cam-copa" src="img/trofeo-${mundial ? "oro" : "plata"}.png" alt="Copa">` +
-    `<canvas class="cam-peleador" id="cam-peleador" width="${SPRITE_W}" height="${SPRITE_H}" aria-hidden="true"></canvas>` +
-    `<div class="cam-ins" style="top:${mundial ? 192 : 168}px">` +
-    (mundial ? `<div class="cam-marco">${insigniaGrande(eq, 288, 192)}</div>` : insigniaGrande(eq, 240, 240)) + `</div>` +
+    `<canvas class="cam-peleador" id="cam-peleador" width="${SPRITE_W * 12}" height="${SPRITE_H * 12}" aria-hidden="true"></canvas>` +
+    `<div class="cam-ins" style="top:192px">` +
+    (mundial ? `<div class="cam-marco">${insigniaGrande(eq, 288, 192)}</div>` : insigniaGrande(eq, 192, 192)) + `</div>` +
     `<div class="cam-linea" style="left:${x0}px;width:${total}px" aria-hidden="true"></div>` +
     `<ol class="cam-recorrido" aria-label="Recorrido del campeón" style="left:${x0}px">${tarjetas.map(htmlTarjeta).join("")}</ol>`;
 
-  // peleador celebrando con los colores del equipo (palette swap de siempre)
+  // peleador celebrando con la camiseta real del equipo (16×22 ×12 = 192×264, nativo)
   const cv = $("#cam-peleador"), c = cv.getContext("2d");
   c.imageSmoothingEnabled = false;
-  c.drawImage(getSprite("win", eq.colorPrimario, eq.colorSecundario), 0, 0);
+  c.drawImage(spritePeleador("win", eq, null, 12), 0, 0, cv.width, cv.height);
 
   // nombre: 64 px como el diseño; se achica si una palabra no cabe en 500 px o pasa de 3 líneas
   const h1 = $("#cam-h1");
@@ -111,11 +113,40 @@ function paginaCampeon() {
     h1.style.fontSize = `${t - 8}px`; h1.style.lineHeight = `${(t - 8) * 1.25}px`;
   }
 
+  if (mundial) fuegosCampeonMundial(eq, !Admin.campeonVisto);
   if (!Admin.campeonVisto) {
     Admin.campeonVisto = true;
-    Sonido.sfx.jingleVictoria();
-    setTimeout(() => Sonido.sfx.publico(), 350);
+    if (mundial) Sonido.sfx.campeonMundial(); // ★ fanfarria, timbales, platillo y fuegos
+    else { Sonido.sfx.jingleVictoria(); setTimeout(() => Sonido.sfx.publico(), 350); }
   }
+}
+
+// ★ Campeón del Mundial: rayos dorados que giran detrás de la copa, fuegos artificiales pixel con
+// los colores del campeón y un destello con el platillo de la fanfarria. Lienzo 640×360 ×2 (nítido).
+// Corre mientras la página siga en pantalla; con «reducir movimiento», un solo cuadro quieto.
+function fuegosCampeonMundial(eq, estreno) {
+  const cv = $("#cam-fuegos");
+  if (!cv) return;
+  const c = cv.getContext("2d");
+  const v = eq.visual || {};
+  const F = crearFuegos(640, 230, [v.color1 || "#ffd400", v.color2 || "#ffffff", "#ffd400", "#ff2e63", "#29d3ff"], 2, estreno ? 6500 : 0);
+  F.prox = estreno ? 1400 : 0;
+  const quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const t0 = performance.now();
+  let previo = t0;
+  const cuadro = (ahora) => {
+    if (!cv.isConnected) return;
+    const dt = ahora - previo; previo = ahora;
+    c.clearRect(0, 0, 640, 360);
+    dibujarRayos(c, 320, 84, 220, ahora);
+    pasoFuegos(F, dt);
+    dibujarFuegos(c, F);
+    const td = ahora - t0;
+    if (estreno && td > 1350 && td < 1700) { c.fillStyle = `rgba(255,255,255,${0.6 * (1 - (td - 1350) / 350)})`; c.fillRect(0, 0, 640, 360); }
+    if (!quieto) requestAnimationFrame(cuadro);
+  };
+  if (quieto) { for (let i = 0; i < 60; i++) pasoFuegos(F, 40); F.sonar = 0; }
+  requestAnimationFrame(cuadro);
 }
 
 /* ════════════════════════════════════════════════════════════════════

@@ -1,0 +1,2099 @@
+{
+ "PSG": {
+  "camiseta": {
+   "patron": "franja_central",
+   "color1": "#0b2a5c",
+   "color2": "#da291c",
+   "color3": "#ffffff",
+   "punos": "#da291c",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#da291c",
+   "colores_torso": [
+    "#0b2a5c",
+    "#da291c"
+   ]
+  },
+  "kit": {
+   "short": "#0b2a5c",
+   "medias": "#0b2a5c"
+  },
+  "escudo": {
+   "simbolo": null,
+   "simbolo_parecido": 0.296,
+   "borde": "#ffffff",
+   "campo": [
+    "#0b2a5c",
+    "#da291c",
+    "#ffffff"
+   ],
+   "forma": "redondo"
+  }
+ },
+ "BAY": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#dc052d",
+   "color2": "#ffffff",
+   "color3": "#ffffff",
+   "punos": "#ffffff",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "colores_torso": [
+    "#dc052d"
+   ]
+  },
+  "kit": {
+   "short": "#dc052d",
+   "medias": "#dc052d"
+  },
+  "escudo": {
+   "simbolo": "balon",
+   "simbolo_parecido": 1.0,
+   "borde": "#ffffff",
+   "campo": [
+    "#dc052d",
+    "#ffffff"
+   ],
+   "forma": "ovalado"
+  }
+ },
+ "RMA": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#ffffff",
+   "color2": "#f2b927",
+   "color3": "#2b3a78",
+   "punos": "#f2b927",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#f2b927",
+   "colores_torso": [
+    "#ffffff"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#ffffff"
+  },
+  "escudo": {
+   "simbolo": "estrella",
+   "simbolo_parecido": 1.0,
+   "borde": "#f2b927",
+   "campo": [
+    "#ffffff",
+    "#f2b927",
+    "#2b3a78"
+   ],
+   "forma": "doble"
+  }
+ },
+ "LIV": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#c8102e",
+   "color2": "#ffffff",
+   "color3": "#00a398",
+   "punos": "#ffffff",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "colores_torso": [
+    "#c8102e"
+   ]
+  },
+  "kit": {
+   "short": "#c8102e",
+   "medias": "#c8102e"
+  },
+  "escudo": {
+   "simbolo": "ola",
+   "simbolo_parecido": 1.0,
+   "borde": "#ffffff",
+   "campo": [
+    "#c8102e",
+    "#ffffff",
+    "#00a398"
+   ],
+   "forma": "clasico"
+  }
+ },
+ "INT": {
+  "camiseta": {
+   "patron": "rayas_verticales",
+   "color1": "#1b1c26",
+   "color2": "#0068c8",
+   "color3": "#f2b927",
+   "ancho": 5,
+   "punos": "#1b1c26",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#1b1c26",
+   "colores_torso": [
+    "#0068c8",
+    "#1b1c26"
+   ]
+  },
+  "kit": {
+   "short": "#1b1c26",
+   "medias": "#1b1c26"
+  },
+  "escudo": {
+   "simbolo": "rombo",
+   "simbolo_parecido": 1.0,
+   "borde": "#f2b927",
+   "campo": [
+    "#0068c8",
+    "#1b1c26",
+    "#f2b927"
+   ],
+   "forma": "redondo"
+  }
+ },
+ "MCI": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#6cabdd",
+   "color2": "#ffffff",
+   "color3": "#1c2c5b",
+   "punos": "#ffffff",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "hombros": "#4a86bd",
+   "colores_torso": [
+    "#6cabdd"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#6cabdd"
+  },
+  "escudo": {
+   "simbolo": null,
+   "simbolo_parecido": 0.178,
+   "borde": "#1c2c5b",
+   "campo": [
+    "#1c2c5b",
+    "#f2b927"
+   ],
+   "forma": "corona"
+  }
+ },
+ "ARS": {
+  "camiseta": {
+   "patron": "mangas_contraste",
+   "color1": "#db0007",
+   "color2": "#ffffff",
+   "color3": "#14285a",
+   "mangas": [
+    "#ffffff",
+    "#ffffff"
+   ],
+   "punos": "#db0007",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "colores_torso": [
+    "#db0007"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#db0007"
+  },
+  "escudo": {
+   "simbolo": "torre",
+   "simbolo_parecido": 1.0,
+   "borde": "#ffffff",
+   "campo": [
+    "#db0007",
+    "#f2b927"
+   ],
+   "forma": "doble"
+  }
+ },
+ "BAR": {
+  "camiseta": {
+   "patron": "rayas_verticales",
+   "color1": "#a50044",
+   "color2": "#0a4da2",
+   "color3": "#f2b927",
+   "ancho": 8,
+   "punos": "#f2b927",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#0a4da2",
+   "colores_torso": [
+    "#a50044",
+    "#0a4da2"
+   ]
+  },
+  "kit": {
+   "short": "#0a4da2",
+   "medias": "#0a4da2"
+  },
+  "escudo": {
+   "simbolo": "ola",
+   "simbolo_parecido": 1.0,
+   "borde": "#f2b927",
+   "campo": [
+    "#a50044",
+    "#8fd0f5",
+    "#0a4da2"
+   ],
+   "forma": "clasico"
+  }
+ },
+ "ATM": {
+  "camiseta": {
+   "patron": "rayas_verticales",
+   "color1": "#d32626",
+   "color2": "#ffffff",
+   "color3": "#272e61",
+   "ancho": 5,
+   "punos": "#272e61",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#272e61",
+   "colores_torso": [
+    "#ffffff",
+    "#d32626"
+   ]
+  },
+  "kit": {
+   "short": "#272e61",
+   "medias": "#d32626"
+  },
+  "escudo": {
+   "simbolo": null,
+   "simbolo_parecido": 0.178,
+   "borde": "#272e61",
+   "campo": [
+    "#272e61",
+    "#f2b927",
+    "#ffffff"
+   ],
+   "forma": "corona"
+  }
+ },
+ "BVB": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#fde100",
+   "color2": "#1b1c26",
+   "color3": "#1b1c26",
+   "punos": "#1b1c26",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#1b1c26",
+   "colores_torso": [
+    "#fde100"
+   ]
+  },
+  "kit": {
+   "short": "#1b1c26",
+   "medias": "#fde100"
+  },
+  "escudo": {
+   "simbolo": "balon",
+   "simbolo_parecido": 1.0,
+   "borde": "#1b1c26",
+   "campo": [
+    "#fde100",
+    "#ffffff",
+    "#1b1c26"
+   ],
+   "forma": "redondo"
+  }
+ },
+ "ROM": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#8e1f2f",
+   "color2": "#f0a832",
+   "color3": "#f0a832",
+   "punos": "#f0a832",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#f0a832",
+   "colores_torso": [
+    "#8e1f2f"
+   ]
+  },
+  "kit": {
+   "short": "#8e1f2f",
+   "medias": "#8e1f2f"
+  },
+  "escudo": {
+   "simbolo": "torre",
+   "simbolo_parecido": 1.0,
+   "borde": "#f0a832",
+   "campo": [
+    "#f0a832",
+    "#8e1f2f"
+   ],
+   "forma": "clasico"
+  }
+ },
+ "SCP": {
+  "camiseta": {
+   "patron": "franjas_horizontales",
+   "color1": "#00804f",
+   "color2": "#ffffff",
+   "color3": "#f2b927",
+   "ancho": 7,
+   "onda": 0,
+   "punos": "#00804f",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#00804f",
+   "colores_torso": [
+    "#ffffff",
+    "#00804f"
+   ]
+  },
+  "kit": {
+   "short": "#1b1c26",
+   "medias": "#00804f"
+  },
+  "escudo": {
+   "simbolo": "ola",
+   "simbolo_parecido": 1.0,
+   "borde": "#f2b927",
+   "campo": [
+    "#00613c",
+    "#00804f",
+    "#f2b927"
+   ],
+   "forma": "ovalado"
+  }
+ },
+ "AVL": {
+  "camiseta": {
+   "patron": "mangas_contraste",
+   "color1": "#7a1240",
+   "color2": "#95bfe5",
+   "color3": "#f2b927",
+   "mangas": [
+    "#95bfe5",
+    "#95bfe5"
+   ],
+   "punos": "#7a1240",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#95bfe5",
+   "colores_torso": [
+    "#7a1240"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#95bfe5"
+  },
+  "escudo": {
+   "simbolo": "sol",
+   "simbolo_parecido": 1.0,
+   "borde": "#95bfe5",
+   "campo": [
+    "#7a1240",
+    "#f2b927",
+    "#95bfe5"
+   ],
+   "forma": "banda"
+  }
+ },
+ "FCP": {
+  "camiseta": {
+   "patron": "rayas_verticales",
+   "color1": "#ffffff",
+   "color2": "#00428c",
+   "color3": "#d42a2a",
+   "ancho": 8,
+   "punos": "#00428c",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#00428c",
+   "colores_torso": [
+    "#ffffff",
+    "#00428c"
+   ]
+  },
+  "kit": {
+   "short": "#00428c",
+   "medias": "#ffffff"
+  },
+  "escudo": {
+   "simbolo": "estrella",
+   "simbolo_parecido": 1.0,
+   "borde": "#00428c",
+   "campo": [
+    "#00428c",
+    "#ffffff",
+    "#f2b927"
+   ],
+   "forma": "doble"
+  }
+ },
+ "MUN": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#da291c",
+   "color2": "#1b1c26",
+   "color3": "#ffe14d",
+   "punos": "#1b1c26",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#1b1c26",
+   "colores_torso": [
+    "#da291c"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#1b1c26"
+  },
+  "escudo": {
+   "simbolo": "rayo",
+   "simbolo_parecido": 1.0,
+   "borde": "#ffe14d",
+   "campo": [
+    "#da291c",
+    "#1b1c26",
+    "#ffe14d"
+   ],
+   "forma": "banda"
+  }
+ },
+ "BRU": {
+  "camiseta": {
+   "patron": "rayas_verticales",
+   "color1": "#0067c1",
+   "color2": "#1b1c26",
+   "color3": "#ffffff",
+   "ancho": 10,
+   "punos": "#ffffff",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#1b1c26",
+   "colores_torso": [
+    "#1b1c26",
+    "#0067c1"
+   ]
+  },
+  "kit": {
+   "short": "#1b1c26",
+   "medias": "#1b1c26"
+  },
+  "escudo": {
+   "simbolo": "torre",
+   "simbolo_parecido": 1.0,
+   "borde": "#ffffff",
+   "campo": [
+    "#1b1c26",
+    "#ffffff",
+    "#0067c1"
+   ],
+   "forma": "clasico"
+  }
+ },
+ "BET": {
+  "camiseta": {
+   "patron": "rayas_verticales",
+   "color1": "#00954c",
+   "color2": "#ffffff",
+   "color3": "#f2b927",
+   "ancho": 5,
+   "punos": "#00954c",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#00954c",
+   "colores_torso": [
+    "#ffffff",
+    "#00954c"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#00954c"
+  },
+  "escudo": {
+   "simbolo": "sol",
+   "simbolo_parecido": 1.0,
+   "borde": "#00693a",
+   "campo": [
+    "#f2b927",
+    "#00954c",
+    "#ffffff"
+   ],
+   "forma": "doble"
+  }
+ },
+ "PSV": {
+  "camiseta": {
+   "patron": "rayas_verticales",
+   "color1": "#ed1c24",
+   "color2": "#ffffff",
+   "color3": "#1b1c26",
+   "ancho": 8,
+   "punos": "#ed1c24",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ed1c24",
+   "colores_torso": [
+    "#ed1c24",
+    "#ffffff"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#ffffff"
+  },
+  "escudo": {
+   "simbolo": "rayo",
+   "simbolo_parecido": 1.0,
+   "borde": "#b80f1c",
+   "campo": [
+    "#ffffff",
+    "#f2b927",
+    "#ed1c24"
+   ],
+   "forma": "ovalado"
+  }
+ },
+ "FEY": {
+  "camiseta": {
+   "patron": "mitades",
+   "color1": "#e2001a",
+   "color2": "#ffffff",
+   "color3": "#1b1c26",
+   "mangas": [
+    "#e2001a",
+    "#ffffff"
+   ],
+   "punos": "#1b1c26",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#1b1c26",
+   "colores_torso": [
+    "#e2001a",
+    "#ffffff"
+   ]
+  },
+  "kit": {
+   "short": "#1b1c26",
+   "medias": "#1b1c26"
+  },
+  "escudo": {
+   "simbolo": "ola",
+   "simbolo_parecido": 1.0,
+   "borde": "#1b1c26",
+   "campo": [
+    "#ffffff",
+    "#e2001a",
+    "#f2b927"
+   ],
+   "forma": "redondo"
+  }
+ },
+ "LIL": {
+  "camiseta": {
+   "patron": "faja_pecho",
+   "color1": "#e01e13",
+   "color2": "#20325f",
+   "color3": "#ffffff",
+   "doble": 1,
+   "color_doble": "#ffffff",
+   "punos": "#20325f",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#20325f",
+   "colores_torso": [
+    "#e01e13",
+    "#ffffff",
+    "#20325f"
+   ]
+  },
+  "kit": {
+   "short": "#20325f",
+   "medias": "#e01e13"
+  },
+  "escudo": {
+   "simbolo": "rombo",
+   "simbolo_parecido": 1.0,
+   "borde": "#20325f",
+   "campo": [
+    "#e01e13",
+    "#ffffff"
+   ],
+   "forma": "doble"
+  }
+ },
+ "BOD": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#ffd700",
+   "color2": "#1b1c26",
+   "color3": "#ffffff",
+   "punos": "#1b1c26",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#1b1c26",
+   "costados": "#1b1c26",
+   "colores_torso": [
+    "#ffd700"
+   ]
+  },
+  "kit": {
+   "short": "#ffd700",
+   "medias": "#ffd700"
+  },
+  "escudo": {
+   "simbolo": "sol",
+   "simbolo_parecido": 1.0,
+   "borde": "#1b1c26",
+   "campo": [
+    "#ff8a1f",
+    "#1b1c26",
+    "#ffd700"
+   ],
+   "forma": "ovalado"
+  }
+ },
+ "NAP": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#12a0d7",
+   "color2": "#ffffff",
+   "color3": "#0c3f7a",
+   "punos": "#ffffff",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "colores_torso": [
+    "#12a0d7"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#12a0d7"
+  },
+  "escudo": {
+   "simbolo": "montana",
+   "simbolo_parecido": 1.0,
+   "borde": "#0c3f7a",
+   "campo": [
+    "#12a0d7",
+    "#0c3f7a",
+    "#ffffff"
+   ],
+   "forma": "redondo"
+  }
+ },
+ "RBL": {
+  "camiseta": {
+   "patron": "rayas_verticales",
+   "color1": "#ffffff",
+   "color2": "#e8405f",
+   "color3": "#dd0741",
+   "ancho": 3,
+   "mangas": [
+    "#dd0741",
+    "#dd0741"
+   ],
+   "punos": "#ffffff",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#dd0741",
+   "colores_torso": [
+    "#e8405f",
+    "#ffffff"
+   ]
+  },
+  "kit": {
+   "short": "#dd0741",
+   "medias": "#ffffff"
+  },
+  "escudo": {
+   "simbolo": "balon",
+   "simbolo_parecido": 1.0,
+   "borde": "#dd0741",
+   "campo": [
+    "#ffffff",
+    "#dd0741"
+   ],
+   "forma": "banda"
+  }
+ },
+ "VIL": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#ffe14d",
+   "color2": "#005187",
+   "color3": "#005187",
+   "punos": "#005187",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#005187",
+   "costados": "#005187",
+   "colores_torso": [
+    "#ffe14d"
+   ]
+  },
+  "kit": {
+   "short": "#ffe14d",
+   "medias": "#ffe14d"
+  },
+  "escudo": {
+   "simbolo": "sol",
+   "simbolo_parecido": 1.0,
+   "borde": "#005187",
+   "campo": [
+    "#ffe14d",
+    "#d0392b",
+    "#005187"
+   ],
+   "forma": "clasico"
+  }
+ },
+ "FEN": {
+  "camiseta": {
+   "patron": "rayas_verticales",
+   "color1": "#ffed00",
+   "color2": "#00205b",
+   "color3": "#ffffff",
+   "ancho": 7,
+   "punos": "#00205b",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#00205b",
+   "colores_torso": [
+    "#ffed00",
+    "#00205b"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#ffed00"
+  },
+  "escudo": {
+   "simbolo": "ola",
+   "simbolo_parecido": 1.0,
+   "borde": "#00205b",
+   "campo": [
+    "#ffed00",
+    "#ffffff",
+    "#00205b"
+   ],
+   "forma": "redondo"
+  }
+ },
+ "SHA": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#f26522",
+   "color2": "#1b1c26",
+   "color3": "#ffffff",
+   "punos": "#1b1c26",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#1b1c26",
+   "colores_torso": [
+    "#f26522"
+   ]
+  },
+  "kit": {
+   "short": "#1b1c26",
+   "medias": "#f26522"
+  },
+  "escudo": {
+   "simbolo": "montana",
+   "simbolo_parecido": 1.0,
+   "borde": "#1b1c26",
+   "campo": [
+    "#f26522",
+    "#ffffff",
+    "#1b1c26"
+   ],
+   "forma": "banda"
+  }
+ },
+ "GAL": {
+  "camiseta": {
+   "patron": "mitades",
+   "color1": "#fdb912",
+   "color2": "#a90432",
+   "color3": "#ffffff",
+   "mangas": [
+    "#a90432",
+    "#fdb912"
+   ],
+   "punos": "#fdb912",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#a90432",
+   "colores_torso": [
+    "#fdb912",
+    "#a90432"
+   ]
+  },
+  "kit": {
+   "short": "#a90432",
+   "medias": "#a90432"
+  },
+  "escudo": {
+   "simbolo": null,
+   "simbolo_parecido": 0.178,
+   "borde": "#a90432",
+   "campo": [
+    "#7a0226",
+    "#f2b927",
+    "#a90432"
+   ],
+   "forma": "corona"
+  }
+ },
+ "SLA": {
+  "camiseta": {
+   "patron": "mitades",
+   "color1": "#e30613",
+   "color2": "#ffffff",
+   "color3": "#14285a",
+   "mangas": [
+    "#e30613",
+    "#ffffff"
+   ],
+   "punos": "#14285a",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#14285a",
+   "colores_torso": [
+    "#e30613",
+    "#ffffff"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#e30613"
+  },
+  "escudo": {
+   "simbolo": "torre",
+   "simbolo_parecido": 1.0,
+   "borde": "#14285a",
+   "campo": [
+    "#e30613",
+    "#ffffff",
+    "#f2b927"
+   ],
+   "forma": "clasico"
+  }
+ },
+ "SLO": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#6cace4",
+   "color2": "#ffffff",
+   "color3": "#1d4f91",
+   "punos": "#ffffff",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "hombros": "#ffffff",
+   "colores_torso": [
+    "#6cace4"
+   ]
+  },
+  "kit": {
+   "short": "#6cace4",
+   "medias": "#6cace4"
+  },
+  "escudo": {
+   "simbolo": "ola",
+   "simbolo_parecido": 1.0,
+   "borde": "#1d4f91",
+   "campo": [
+    "#6cace4",
+    "#1d4f91"
+   ],
+   "forma": "banda"
+  }
+ },
+ "VFB": {
+  "camiseta": {
+   "patron": "faja_pecho",
+   "color1": "#ffffff",
+   "color2": "#e32219",
+   "color3": "#ffd23a",
+   "punos": "#e32219",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#e32219",
+   "colores_torso": [
+    "#ffffff",
+    "#e32219"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#ffffff"
+  },
+  "escudo": {
+   "simbolo": null,
+   "simbolo_parecido": 0.178,
+   "borde": "#e32219",
+   "campo": [
+    "#e32219",
+    "#f2b927",
+    "#ffffff"
+   ],
+   "forma": "corona"
+  }
+ },
+ "AEK": {
+  "camiseta": {
+   "patron": "rayas_verticales",
+   "color1": "#f7d117",
+   "color2": "#1b1c26",
+   "color3": "#1b1c26",
+   "ancho": 8,
+   "punos": "#1b1c26",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#1b1c26",
+   "colores_torso": [
+    "#f7d117",
+    "#1b1c26"
+   ]
+  },
+  "kit": {
+   "short": "#1b1c26",
+   "medias": "#f7d117"
+  },
+  "escudo": {
+   "simbolo": "torre",
+   "simbolo_parecido": 1.0,
+   "borde": "#1b1c26",
+   "campo": [
+    "#1b1c26",
+    "#ffffff",
+    "#f7d117"
+   ],
+   "forma": "doble"
+  }
+ },
+ "LAS": {
+  "camiseta": {
+   "patron": "rayas_verticales",
+   "color1": "#ffffff",
+   "color2": "#1b1c26",
+   "color3": "#e3242b",
+   "ancho": 5,
+   "punos": "#e3242b",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#e3242b",
+   "colores_torso": [
+    "#1b1c26",
+    "#ffffff"
+   ]
+  },
+  "kit": {
+   "short": "#1b1c26",
+   "medias": "#ffffff"
+  },
+  "escudo": {
+   "simbolo": "rombo",
+   "simbolo_parecido": 1.0,
+   "borde": "#1b1c26",
+   "campo": [
+    "#1b1c26",
+    "#ffffff",
+    "#e3242b"
+   ],
+   "forma": "ovalado"
+  }
+ },
+ "COM": {
+  "camiseta": {
+   "patron": "rayas_verticales",
+   "color1": "#1c3f94",
+   "color2": "#2850ae",
+   "color3": "#f2b927",
+   "ancho": 4,
+   "punos": "#ffffff",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "colores_torso": [
+    "#1c3f94",
+    "#2850ae"
+   ]
+  },
+  "kit": {
+   "short": "#1c3f94",
+   "medias": "#1c3f94"
+  },
+  "escudo": {
+   "simbolo": "montana",
+   "simbolo_parecido": 1.0,
+   "borde": "#ffffff",
+   "campo": [
+    "#1c3f94",
+    "#2850ae",
+    "#8fb4e8"
+   ],
+   "forma": "ovalado"
+  }
+ },
+ "LEN": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#ffd400",
+   "color2": "#e10612",
+   "color3": "#e10612",
+   "punos": "#e10612",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#e10612",
+   "hombros": "#e10612",
+   "colores_torso": [
+    "#ffd400"
+   ]
+  },
+  "kit": {
+   "short": "#ffd400",
+   "medias": "#ffd400"
+  },
+  "escudo": {
+   "simbolo": "estrella",
+   "simbolo_parecido": 1.0,
+   "borde": "#e10612",
+   "campo": [
+    "#ffd400",
+    "#e10612",
+    "#ffffff"
+   ],
+   "forma": "banda"
+  }
+ },
+ "VIK": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#0d2450",
+   "color2": "#ffffff",
+   "color3": "#9fb6d8",
+   "punos": "#ffffff",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "colores_torso": [
+    "#0d2450"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#0d2450"
+  },
+  "escudo": {
+   "simbolo": "estrella",
+   "simbolo_parecido": 1.0,
+   "borde": "#ffffff",
+   "campo": [
+    "#0d2450",
+    "#9fb6d8",
+    "#ffffff"
+   ],
+   "forma": "clasico"
+  }
+ },
+ "SAB": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#1b1c26",
+   "color2": "#f0609a",
+   "color3": "#1e6ad0",
+   "punos": "#f0609a",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#f0609a",
+   "colores_torso": [
+    "#1b1c26"
+   ]
+  },
+  "kit": {
+   "short": "#1b1c26",
+   "medias": "#1b1c26"
+  },
+  "escudo": {
+   "simbolo": "sol",
+   "simbolo_parecido": 1.0,
+   "borde": "#f0609a",
+   "campo": [
+    "#1b1c26",
+    "#f0609a"
+   ],
+   "forma": "redondo"
+  }
+ },
+ "MEX": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#006847",
+   "color2": "#ce1126",
+   "color3": "#ce1126",
+   "punos": "#ce1126",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "colores_torso": [
+    "#006847"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#ce1126"
+  }
+ },
+ "RSA": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#ffb81c",
+   "color2": "#007749",
+   "color3": "#ffffff",
+   "punos": "#007749",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#007749",
+   "colores_torso": [
+    "#ffb81c"
+   ]
+  },
+  "kit": {
+   "short": "#007749",
+   "medias": "#ffb81c"
+  }
+ },
+ "KOR": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#d21a30",
+   "color2": "#1b1c26",
+   "color3": "#16449a",
+   "punos": "#1b1c26",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#1b1c26",
+   "costados": "#1b1c26",
+   "colores_torso": [
+    "#d21a30"
+   ]
+  },
+  "kit": {
+   "short": "#d21a30",
+   "medias": "#d21a30"
+  }
+ },
+ "CZE": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#b5121b",
+   "color2": "#11457e",
+   "color3": "#ffffff",
+   "punos": "#11457e",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "colores_torso": [
+    "#b5121b"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#11457e"
+  }
+ },
+ "CAN": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#e4141e",
+   "color2": "#ffffff",
+   "color3": "#1b1c26",
+   "punos": "#ffffff",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "hombros": "#a90d18",
+   "colores_torso": [
+    "#e4141e"
+   ]
+  },
+  "kit": {
+   "short": "#e4141e",
+   "medias": "#e4141e"
+  }
+ },
+ "BIH": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#0a2a8c",
+   "color2": "#ffd100",
+   "color3": "#ffffff",
+   "punos": "#ffd100",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffd100",
+   "colores_torso": [
+    "#0a2a8c"
+   ]
+  },
+  "kit": {
+   "short": "#0a2a8c",
+   "medias": "#0a2a8c"
+  }
+ },
+ "QAT": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#8a1538",
+   "color2": "#ffffff",
+   "color3": "#ffffff",
+   "punos": "#ffffff",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "colores_torso": [
+    "#8a1538"
+   ]
+  },
+  "kit": {
+   "short": "#8a1538",
+   "medias": "#8a1538"
+  }
+ },
+ "SUI": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#da291c",
+   "color2": "#ffffff",
+   "color3": "#ffffff",
+   "punos": "#ffffff",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "colores_torso": [
+    "#da291c"
+   ]
+  },
+  "kit": {
+   "short": "#b51e14",
+   "medias": "#da291c"
+  }
+ },
+ "BRA": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#ffdc1a",
+   "color2": "#009739",
+   "color3": "#1b3f94",
+   "punos": "#009739",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#009739",
+   "colores_torso": [
+    "#ffdc1a"
+   ]
+  },
+  "kit": {
+   "short": "#1b4fb0",
+   "medias": "#ffffff"
+  }
+ },
+ "MAR": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#c1272d",
+   "color2": "#006233",
+   "color3": "#ffffff",
+   "punos": "#006233",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#006233",
+   "colores_torso": [
+    "#c1272d"
+   ]
+  },
+  "kit": {
+   "short": "#006233",
+   "medias": "#c1272d"
+  }
+ },
+ "HAI": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#1237b0",
+   "color2": "#d21034",
+   "color3": "#ffffff",
+   "punos": "#d21034",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#d21034",
+   "colores_torso": [
+    "#1237b0"
+   ]
+  },
+  "kit": {
+   "short": "#1237b0",
+   "medias": "#1237b0"
+  }
+ },
+ "SCO": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#14224a",
+   "color2": "#ffffff",
+   "color3": "#7fa8e0",
+   "punos": "#ffffff",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "colores_torso": [
+    "#14224a"
+   ]
+  },
+  "kit": {
+   "short": "#14224a",
+   "medias": "#14224a"
+  }
+ },
+ "USA": {
+  "camiseta": {
+   "patron": "franjas_horizontales",
+   "color1": "#c8202f",
+   "color2": "#ffffff",
+   "color3": "#16244a",
+   "ancho": 6,
+   "onda": 1,
+   "punos": "#16244a",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#16244a",
+   "colores_torso": [
+    "#c8202f",
+    "#ffffff"
+   ]
+  },
+  "kit": {
+   "short": "#16244a",
+   "medias": "#ffffff"
+  }
+ },
+ "PAR": {
+  "camiseta": {
+   "patron": "rayas_verticales",
+   "color1": "#d52b1e",
+   "color2": "#ffffff",
+   "color3": "#0038a8",
+   "ancho": 6,
+   "punos": "#0038a8",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#0038a8",
+   "colores_torso": [
+    "#d52b1e",
+    "#ffffff"
+   ]
+  },
+  "kit": {
+   "short": "#0038a8",
+   "medias": "#0038a8"
+  }
+ },
+ "AUS": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#ffc21a",
+   "color2": "#00694a",
+   "color3": "#ffffff",
+   "punos": "#00694a",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#00694a",
+   "colores_torso": [
+    "#ffc21a"
+   ]
+  },
+  "kit": {
+   "short": "#00694a",
+   "medias": "#ffffff"
+  }
+ },
+ "TUR": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#e30a17",
+   "color2": "#ffffff",
+   "color3": "#ffffff",
+   "punos": "#ffffff",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "colores_torso": [
+    "#e30a17"
+   ]
+  },
+  "kit": {
+   "short": "#e30a17",
+   "medias": "#e30a17"
+  }
+ },
+ "GER": {
+  "camiseta": {
+   "patron": "faja_pecho",
+   "color1": "#ffffff",
+   "color2": "#e0a81c",
+   "color3": "#e0a81c",
+   "punos": "#d8141c",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#1b1c26",
+   "colores_torso": [
+    "#ffffff",
+    "#e0a81c"
+   ]
+  },
+  "kit": {
+   "short": "#1b1c26",
+   "medias": "#ffffff"
+  }
+ },
+ "CUW": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#1546b8",
+   "color2": "#ffd100",
+   "color3": "#ffffff",
+   "punos": "#ffd100",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffd100",
+   "colores_torso": [
+    "#1546b8"
+   ]
+  },
+  "kit": {
+   "short": "#1546b8",
+   "medias": "#1546b8"
+  }
+ },
+ "CIV": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#ff8200",
+   "color2": "#009e60",
+   "color3": "#ffffff",
+   "punos": "#009e60",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#009e60",
+   "colores_torso": [
+    "#ff8200"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#009e60"
+  }
+ },
+ "ECU": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#ffd100",
+   "color2": "#e0242e",
+   "color3": "#e0242e",
+   "punos": "#e0242e",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#0a4da2",
+   "colores_torso": [
+    "#ffd100"
+   ]
+  },
+  "kit": {
+   "short": "#0a4da2",
+   "medias": "#e0242e"
+  }
+ },
+ "NED": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#f36c21",
+   "color2": "#16244a",
+   "color3": "#ffffff",
+   "punos": "#16244a",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#16244a",
+   "colores_torso": [
+    "#f36c21"
+   ]
+  },
+  "kit": {
+   "short": "#f36c21",
+   "medias": "#f36c21"
+  }
+ },
+ "JPN": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#0a38b0",
+   "color2": "#e0203c",
+   "color3": "#ffffff",
+   "punos": "#e0203c",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "colores_torso": [
+    "#0a38b0"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#0a38b0"
+  }
+ },
+ "SWE": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#fecc02",
+   "color2": "#0a5aa8",
+   "color3": "#ffffff",
+   "punos": "#0a5aa8",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#0a5aa8",
+   "colores_torso": [
+    "#fecc02"
+   ]
+  },
+  "kit": {
+   "short": "#0a5aa8",
+   "medias": "#fecc02"
+  }
+ },
+ "TUN": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#e70013",
+   "color2": "#ffffff",
+   "color3": "#ffffff",
+   "punos": "#ffffff",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "hombros": "#ffffff",
+   "colores_torso": [
+    "#e70013"
+   ]
+  },
+  "kit": {
+   "short": "#e70013",
+   "medias": "#e70013"
+  }
+ },
+ "BEL": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#b01020",
+   "color2": "#e8b923",
+   "color3": "#1b1c26",
+   "punos": "#e8b923",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#e8b923",
+   "colores_torso": [
+    "#b01020"
+   ]
+  },
+  "kit": {
+   "short": "#1b1c26",
+   "medias": "#b01020"
+  }
+ },
+ "EGY": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#d01828",
+   "color2": "#1b1c26",
+   "color3": "#f2b927",
+   "punos": "#1b1c26",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#1b1c26",
+   "colores_torso": [
+    "#d01828"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#1b1c26"
+  }
+ },
+ "IRN": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#ffffff",
+   "color2": "#da0000",
+   "color3": "#da0000",
+   "punos": "#da0000",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#239f40",
+   "costados": "#239f40",
+   "colores_torso": [
+    "#ffffff"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#ffffff"
+  }
+ },
+ "NZL": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#ffffff",
+   "color2": "#8fc4e8",
+   "color3": "#1b1c26",
+   "punos": "#8fc4e8",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#8fc4e8",
+   "colores_torso": [
+    "#ffffff"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#ffffff"
+  }
+ },
+ "ESP": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#c60b1e",
+   "color2": "#ffc400",
+   "color3": "#14224a",
+   "punos": "#ffc400",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffc400",
+   "colores_torso": [
+    "#c60b1e"
+   ]
+  },
+  "kit": {
+   "short": "#14224a",
+   "medias": "#14224a"
+  }
+ },
+ "CPV": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#0a2f7c",
+   "color2": "#cf2027",
+   "color3": "#ffffff",
+   "punos": "#cf2027",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#cf2027",
+   "hombros": "#cf2027",
+   "colores_torso": [
+    "#0a2f7c"
+   ]
+  },
+  "kit": {
+   "short": "#0a2f7c",
+   "medias": "#0a2f7c"
+  }
+ },
+ "KSA": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#00713a",
+   "color2": "#ffffff",
+   "color3": "#9ad6a8",
+   "punos": "#ffffff",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "colores_torso": [
+    "#00713a"
+   ]
+  },
+  "kit": {
+   "short": "#00713a",
+   "medias": "#00713a"
+  }
+ },
+ "URU": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#62bdee",
+   "color2": "#ffffff",
+   "color3": "#f2b927",
+   "punos": "#ffffff",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "colores_torso": [
+    "#62bdee"
+   ]
+  },
+  "kit": {
+   "short": "#1b1c26",
+   "medias": "#1b1c26"
+  }
+ },
+ "FRA": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#17307c",
+   "color2": "#e0222e",
+   "color3": "#f2b927",
+   "punos": "#e0222e",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "colores_torso": [
+    "#17307c"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#e0222e"
+  }
+ },
+ "SEN": {
+  "camiseta": {
+   "patron": "faja_pecho",
+   "color1": "#ffffff",
+   "color2": "#00853f",
+   "color3": "#e31b23",
+   "doble": 1,
+   "color_doble": "#e31b23",
+   "punos": "#f2c81e",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#00853f",
+   "colores_torso": [
+    "#ffffff",
+    "#e31b23",
+    "#00853f"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#ffffff"
+  }
+ },
+ "IRQ": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#0a8a48",
+   "color2": "#ffffff",
+   "color3": "#ffffff",
+   "punos": "#ffffff",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "costados": "#ffffff",
+   "colores_torso": [
+    "#0a8a48"
+   ]
+  },
+  "kit": {
+   "short": "#0a8a48",
+   "medias": "#0a8a48"
+  }
+ },
+ "NOR": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#c8102e",
+   "color2": "#00205b",
+   "color3": "#ffffff",
+   "punos": "#00205b",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "colores_torso": [
+    "#c8102e"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#00205b"
+  }
+ },
+ "ARG": {
+  "camiseta": {
+   "patron": "rayas_verticales",
+   "color1": "#ffffff",
+   "color2": "#75b2e4",
+   "color3": "#f2b927",
+   "ancho": 8,
+   "punos": "#1b1c26",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#1b1c26",
+   "colores_torso": [
+    "#ffffff",
+    "#75b2e4"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#ffffff"
+  }
+ },
+ "ALG": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#ffffff",
+   "color2": "#00783e",
+   "color3": "#d21034",
+   "punos": "#00783e",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#00783e",
+   "hombros": "#00783e",
+   "colores_torso": [
+    "#ffffff"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#ffffff"
+  }
+ },
+ "AUT": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#ed2939",
+   "color2": "#ffffff",
+   "color3": "#ffffff",
+   "punos": "#ffffff",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "colores_torso": [
+    "#ed2939"
+   ]
+  },
+  "kit": {
+   "short": "#1b1c26",
+   "medias": "#ed2939"
+  }
+ },
+ "JOR": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#ffffff",
+   "color2": "#ce1126",
+   "color3": "#1b1c26",
+   "punos": "#ce1126",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ce1126",
+   "hombros": "#ce1126",
+   "colores_torso": [
+    "#ffffff"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#ffffff"
+  }
+ },
+ "POR": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#d8202a",
+   "color2": "#00693e",
+   "color3": "#f2b927",
+   "punos": "#00693e",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#00693e",
+   "colores_torso": [
+    "#d8202a"
+   ]
+  },
+  "kit": {
+   "short": "#00693e",
+   "medias": "#d8202a"
+  }
+ },
+ "COD": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#2a9df4",
+   "color2": "#f7d618",
+   "color3": "#f7d618",
+   "punos": "#f7d618",
+   "cuello": "v",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ce1021",
+   "colores_torso": [
+    "#2a9df4"
+   ]
+  },
+  "kit": {
+   "short": "#2a9df4",
+   "medias": "#2a9df4"
+  }
+ },
+ "UZB": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#ffffff",
+   "color2": "#1b3f94",
+   "color3": "#1eb5a0",
+   "punos": "#1b3f94",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#1b3f94",
+   "colores_torso": [
+    "#ffffff"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#ffffff"
+  }
+ },
+ "COL": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#fcd116",
+   "color2": "#c8202f",
+   "color3": "#14306c",
+   "punos": "#c8202f",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#c8202f",
+   "colores_torso": [
+    "#fcd116"
+   ]
+  },
+  "kit": {
+   "short": "#14306c",
+   "medias": "#c8202f"
+  }
+ },
+ "ENG": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#ffffff",
+   "color2": "#ce1124",
+   "color3": "#ce1124",
+   "punos": "#ce1124",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#16244a",
+   "colores_torso": [
+    "#ffffff"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#ffffff"
+  }
+ },
+ "CRO": {
+  "camiseta": {
+   "patron": "damero",
+   "color1": "#e8141e",
+   "color2": "#ffffff",
+   "color3": "#171796",
+   "ancho": 9,
+   "punos": "#171796",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#171796",
+   "colores_torso": [
+    "#ffffff",
+    "#e8141e"
+   ]
+  },
+  "kit": {
+   "short": "#171796",
+   "medias": "#171796"
+  }
+ },
+ "GHA": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#ffffff",
+   "color2": "#006b3f",
+   "color3": "#f2b927",
+   "punos": "#006b3f",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ce1126",
+   "detalle": {
+    "color": "#1b1c26",
+    "px": 70
+   },
+   "colores_torso": [
+    "#ffffff",
+    "#1b1c26"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#ffffff"
+  }
+ },
+ "PAN": {
+  "camiseta": {
+   "patron": "lisa",
+   "color1": "#da121a",
+   "color2": "#16449a",
+   "color3": "#ffffff",
+   "punos": "#16449a",
+   "cuello": "polo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#ffffff",
+   "colores_torso": [
+    "#da121a"
+   ]
+  },
+  "kit": {
+   "short": "#da121a",
+   "medias": "#da121a"
+  }
+ },
+ "PER": {
+  "camiseta": {
+   "patron": "banda_diagonal",
+   "color1": "#ffffff",
+   "color2": "#d91023",
+   "color3": "#f2b927",
+   "ancho": 14,
+   "punos": "#d91023",
+   "cuello": "redondo",
+   "cuello_parecido": 1.0,
+   "color_cuello": "#d91023",
+   "colores_torso": [
+    "#ffffff",
+    "#d91023"
+   ]
+  },
+  "kit": {
+   "short": "#ffffff",
+   "medias": "#ffffff"
+  }
+ }
+}

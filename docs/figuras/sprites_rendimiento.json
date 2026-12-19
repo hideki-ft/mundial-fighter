@@ -1,0 +1,21 @@
+{
+  "rejilla_mundial": {
+    "ms": 263.9,
+    "caliente_ms": 3.6
+  },
+  "rejilla_champions": {
+    "ms": 258.7,
+    "caliente_ms": 5
+  },
+  "combate": {
+    "fps": 59.83,
+    "cuadrosLentos": 0,
+    "cuadros": 241,
+    "costoMedio": 0.57,
+    "costoP95": 0.7,
+    "costoMax": 7.5
+  },
+  "musica_semicorcheas_por_segundo": 10,
+  "errores": [],
+  "fallos": []
+}

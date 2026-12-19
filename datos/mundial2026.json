@@ -28,7 +28,18 @@
    "ataque": 1.121,
    "defensa": 1.068,
    "forma": "EEVVV",
-   "corto": "México"
+   "corto": "México",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#006847",
+    "color2": "#ce1126",
+    "color3": "#ce1126",
+    "cuello": "v",
+    "color_cuello": "#ffffff",
+    "punos": "#ce1126",
+    "short": "#ffffff",
+    "medias": "#ce1126"
+   }
   },
   {
    "id": "rsa",
@@ -46,7 +57,18 @@
    "ataque": 0.737,
    "defensa": 1.389,
    "forma": "DEDEE",
-   "corto": "Sudáfrica"
+   "corto": "Sudáfrica",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#ffb81c",
+    "color2": "#007749",
+    "color3": "#ffffff",
+    "cuello": "polo",
+    "color_cuello": "#007749",
+    "punos": "#007749",
+    "short": "#007749",
+    "medias": "#ffb81c"
+   }
   },
   {
    "id": "kor",
@@ -64,7 +86,19 @@
    "ataque": 1.044,
    "defensa": 1.255,
    "forma": "VDDVV",
-   "corto": "Corea Sur"
+   "corto": "Corea Sur",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#d21a30",
+    "color2": "#1b1c26",
+    "color3": "#16449a",
+    "cuello": "redondo",
+    "color_cuello": "#1b1c26",
+    "punos": "#1b1c26",
+    "costados": "#1b1c26",
+    "short": "#d21a30",
+    "medias": "#d21a30"
+   }
   },
   {
    "id": "cze",
@@ -82,7 +116,18 @@
    "ataque": 1.079,
    "defensa": 1.314,
    "forma": "VEEVV",
-   "corto": "Chequia"
+   "corto": "Chequia",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#b5121b",
+    "color2": "#11457e",
+    "color3": "#ffffff",
+    "cuello": "v",
+    "color_cuello": "#ffffff",
+    "punos": "#11457e",
+    "short": "#ffffff",
+    "medias": "#11457e"
+   }
   },
   {
    "id": "can",
@@ -100,7 +145,19 @@
    "ataque": 0.975,
    "defensa": 1.127,
    "forma": "VEEVE",
-   "corto": "Canadá"
+   "corto": "Canadá",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#e4141e",
+    "color2": "#ffffff",
+    "color3": "#1b1c26",
+    "cuello": "redondo",
+    "color_cuello": "#ffffff",
+    "punos": "#ffffff",
+    "hombros": "#a90d18",
+    "short": "#e4141e",
+    "medias": "#e4141e"
+   }
   },
   {
    "id": "bih",
@@ -118,7 +175,18 @@
    "ataque": 0.704,
    "defensa": 1.701,
    "forma": "EEEEE",
-   "corto": "Bosnia"
+   "corto": "Bosnia",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#0a2a8c",
+    "color2": "#ffd100",
+    "color3": "#ffffff",
+    "cuello": "v",
+    "color_cuello": "#ffd100",
+    "punos": "#ffd100",
+    "short": "#0a2a8c",
+    "medias": "#0a2a8c"
+   }
   },
   {
    "id": "qat",
@@ -136,7 +204,18 @@
    "ataque": 0.694,
    "defensa": 2.212,
    "forma": "DEDDE",
-   "corto": "Catar"
+   "corto": "Catar",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#8a1538",
+    "color2": "#ffffff",
+    "color3": "#ffffff",
+    "cuello": "polo",
+    "color_cuello": "#ffffff",
+    "punos": "#ffffff",
+    "short": "#8a1538",
+    "medias": "#8a1538"
+   }
   },
   {
    "id": "sui",
@@ -154,7 +233,18 @@
    "ataque": 1.412,
    "defensa": 1.029,
    "forma": "EDEVE",
-   "corto": "Suiza"
+   "corto": "Suiza",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#da291c",
+    "color2": "#ffffff",
+    "color3": "#ffffff",
+    "cuello": "polo",
+    "color_cuello": "#ffffff",
+    "punos": "#ffffff",
+    "short": "#b51e14",
+    "medias": "#da291c"
+   }
   },
   {
    "id": "bra",
@@ -172,7 +262,18 @@
    "ataque": 1.851,
    "defensa": 0.884,
    "forma": "EDVVV",
-   "corto": "Brasil"
+   "corto": "Brasil",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#ffdc1a",
+    "color2": "#009739",
+    "color3": "#1b3f94",
+    "cuello": "redondo",
+    "color_cuello": "#009739",
+    "punos": "#009739",
+    "short": "#1b4fb0",
+    "medias": "#ffffff"
+   }
   },
   {
    "id": "mar",
@@ -190,7 +291,18 @@
    "ataque": 1.122,
    "defensa": 0.51,
    "forma": "EVVVE",
-   "corto": "Marruecos"
+   "corto": "Marruecos",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#c1272d",
+    "color2": "#006233",
+    "color3": "#ffffff",
+    "cuello": "polo",
+    "color_cuello": "#006233",
+    "punos": "#006233",
+    "short": "#006233",
+    "medias": "#c1272d"
+   }
   },
   {
    "id": "hai",
@@ -208,7 +320,18 @@
    "ataque": 0.752,
    "defensa": 2.286,
    "forma": "VDEVD",
-   "corto": "Haití"
+   "corto": "Haití",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#1237b0",
+    "color2": "#d21034",
+    "color3": "#ffffff",
+    "cuello": "redondo",
+    "color_cuello": "#d21034",
+    "punos": "#d21034",
+    "short": "#1237b0",
+    "medias": "#1237b0"
+   }
   },
   {
    "id": "sco",
@@ -226,7 +349,18 @@
    "ataque": 1.133,
    "defensa": 1.2,
    "forma": "VDDVV",
-   "corto": "Escocia"
+   "corto": "Escocia",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#14224a",
+    "color2": "#ffffff",
+    "color3": "#7fa8e0",
+    "cuello": "polo",
+    "color_cuello": "#ffffff",
+    "punos": "#ffffff",
+    "short": "#14224a",
+    "medias": "#14224a"
+   }
   },
   {
    "id": "usa",
@@ -244,7 +378,20 @@
    "ataque": 0.999,
    "defensa": 1.251,
    "forma": "VDDVD",
-   "corto": "EE. UU."
+   "corto": "EE. UU.",
+   "visual": {
+    "patron": "franjas_horizontales",
+    "color1": "#c8202f",
+    "color2": "#ffffff",
+    "color3": "#16244a",
+    "ancho": 6,
+    "onda": 1,
+    "cuello": "redondo",
+    "color_cuello": "#16244a",
+    "punos": "#16244a",
+    "short": "#16244a",
+    "medias": "#ffffff"
+   }
   },
   {
    "id": "par",
@@ -262,7 +409,19 @@
    "ataque": 0.836,
    "defensa": 0.795,
    "forma": "DVVDV",
-   "corto": "Paraguay"
+   "corto": "Paraguay",
+   "visual": {
+    "patron": "rayas_verticales",
+    "color1": "#d52b1e",
+    "color2": "#ffffff",
+    "color3": "#0038a8",
+    "ancho": 6,
+    "cuello": "v",
+    "color_cuello": "#0038a8",
+    "punos": "#0038a8",
+    "short": "#0038a8",
+    "medias": "#0038a8"
+   }
   },
   {
    "id": "aus",
@@ -280,7 +439,18 @@
    "ataque": 1.029,
    "defensa": 0.915,
    "forma": "DVVDE",
-   "corto": "Australia"
+   "corto": "Australia",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#ffc21a",
+    "color2": "#00694a",
+    "color3": "#ffffff",
+    "cuello": "polo",
+    "color_cuello": "#00694a",
+    "punos": "#00694a",
+    "short": "#00694a",
+    "medias": "#ffffff"
+   }
   },
   {
    "id": "tur",
@@ -298,7 +468,18 @@
    "ataque": 1.281,
    "defensa": 1.274,
    "forma": "EVVVV",
-   "corto": "Turquía"
+   "corto": "Turquía",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#e30a17",
+    "color2": "#ffffff",
+    "color3": "#ffffff",
+    "cuello": "redondo",
+    "color_cuello": "#ffffff",
+    "punos": "#ffffff",
+    "short": "#e30a17",
+    "medias": "#e30a17"
+   }
   },
   {
    "id": "ger",
@@ -316,7 +497,18 @@
    "ataque": 1.75,
    "defensa": 1.028,
    "forma": "VVVVV",
-   "corto": "Alemania"
+   "corto": "Alemania",
+   "visual": {
+    "patron": "faja_pecho",
+    "color1": "#ffffff",
+    "color2": "#e0a81c",
+    "color3": "#e0a81c",
+    "cuello": "v",
+    "color_cuello": "#1b1c26",
+    "punos": "#d8141c",
+    "short": "#1b1c26",
+    "medias": "#ffffff"
+   }
   },
   {
    "id": "cuw",
@@ -334,7 +526,18 @@
    "ataque": 0.495,
    "defensa": 2.586,
    "forma": "EDDDV",
-   "corto": "Curazao"
+   "corto": "Curazao",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#1546b8",
+    "color2": "#ffd100",
+    "color3": "#ffffff",
+    "cuello": "redondo",
+    "color_cuello": "#ffd100",
+    "punos": "#ffd100",
+    "short": "#1546b8",
+    "medias": "#1546b8"
+   }
   },
   {
    "id": "civ",
@@ -352,7 +555,18 @@
    "ataque": 0.9,
    "defensa": 0.994,
    "forma": "VDVVV",
-   "corto": "C. de Marfil"
+   "corto": "C. de Marfil",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#ff8200",
+    "color2": "#009e60",
+    "color3": "#ffffff",
+    "cuello": "v",
+    "color_cuello": "#009e60",
+    "punos": "#009e60",
+    "short": "#ffffff",
+    "medias": "#009e60"
+   }
   },
   {
    "id": "ecu",
@@ -370,7 +584,18 @@
    "ataque": 0.951,
    "defensa": 0.541,
    "forma": "VEEVV",
-   "corto": "Ecuador"
+   "corto": "Ecuador",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#ffd100",
+    "color2": "#e0242e",
+    "color3": "#e0242e",
+    "cuello": "polo",
+    "color_cuello": "#0a4da2",
+    "punos": "#e0242e",
+    "short": "#0a4da2",
+    "medias": "#e0242e"
+   }
   },
   {
    "id": "ned",
@@ -388,7 +613,18 @@
    "ataque": 1.688,
    "defensa": 0.893,
    "forma": "VVEDV",
-   "corto": "P. Bajos"
+   "corto": "P. Bajos",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#f36c21",
+    "color2": "#16244a",
+    "color3": "#ffffff",
+    "cuello": "polo",
+    "color_cuello": "#16244a",
+    "punos": "#16244a",
+    "short": "#f36c21",
+    "medias": "#f36c21"
+   }
   },
   {
    "id": "jpn",
@@ -406,7 +642,18 @@
    "ataque": 1.429,
    "defensa": 0.847,
    "forma": "VVVVV",
-   "corto": "Japón"
+   "corto": "Japón",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#0a38b0",
+    "color2": "#e0203c",
+    "color3": "#ffffff",
+    "cuello": "redondo",
+    "color_cuello": "#ffffff",
+    "punos": "#e0203c",
+    "short": "#ffffff",
+    "medias": "#0a38b0"
+   }
   },
   {
    "id": "swe",
@@ -424,7 +671,18 @@
    "ataque": 1.338,
    "defensa": 1.553,
    "forma": "EVVDE",
-   "corto": "Suecia"
+   "corto": "Suecia",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#fecc02",
+    "color2": "#0a5aa8",
+    "color3": "#ffffff",
+    "cuello": "v",
+    "color_cuello": "#0a5aa8",
+    "punos": "#0a5aa8",
+    "short": "#0a5aa8",
+    "medias": "#fecc02"
+   }
   },
   {
    "id": "tun",
@@ -442,7 +700,19 @@
    "ataque": 0.754,
    "defensa": 0.995,
    "forma": "EVEDD",
-   "corto": "Túnez"
+   "corto": "Túnez",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#e70013",
+    "color2": "#ffffff",
+    "color3": "#ffffff",
+    "cuello": "v",
+    "color_cuello": "#ffffff",
+    "punos": "#ffffff",
+    "hombros": "#ffffff",
+    "short": "#e70013",
+    "medias": "#e70013"
+   }
   },
   {
    "id": "bel",
@@ -460,7 +730,18 @@
    "ataque": 1.363,
    "defensa": 0.817,
    "forma": "VVEVV",
-   "corto": "Bélgica"
+   "corto": "Bélgica",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#b01020",
+    "color2": "#e8b923",
+    "color3": "#1b1c26",
+    "cuello": "redondo",
+    "color_cuello": "#e8b923",
+    "punos": "#e8b923",
+    "short": "#1b1c26",
+    "medias": "#b01020"
+   }
   },
   {
    "id": "egy",
@@ -478,7 +759,18 @@
    "ataque": 0.914,
    "defensa": 1.093,
    "forma": "EVEVD",
-   "corto": "Egipto"
+   "corto": "Egipto",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#d01828",
+    "color2": "#1b1c26",
+    "color3": "#f2b927",
+    "cuello": "polo",
+    "color_cuello": "#1b1c26",
+    "punos": "#1b1c26",
+    "short": "#ffffff",
+    "medias": "#1b1c26"
+   }
   },
   {
    "id": "irn",
@@ -496,7 +788,19 @@
    "ataque": 1.142,
    "defensa": 1.217,
    "forma": "EDVVV",
-   "corto": "Irán"
+   "corto": "Irán",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#ffffff",
+    "color2": "#da0000",
+    "color3": "#da0000",
+    "cuello": "redondo",
+    "color_cuello": "#239f40",
+    "punos": "#da0000",
+    "costados": "#239f40",
+    "short": "#ffffff",
+    "medias": "#ffffff"
+   }
   },
   {
    "id": "nzl",
@@ -514,7 +818,18 @@
    "ataque": 0.514,
    "defensa": 1.439,
    "forma": "DDVDD",
-   "corto": "N. Zelanda"
+   "corto": "N. Zelanda",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#ffffff",
+    "color2": "#8fc4e8",
+    "color3": "#1b1c26",
+    "cuello": "polo",
+    "color_cuello": "#8fc4e8",
+    "punos": "#8fc4e8",
+    "short": "#ffffff",
+    "medias": "#ffffff"
+   }
   },
   {
    "id": "esp",
@@ -532,7 +847,18 @@
    "ataque": 2.013,
    "defensa": 0.657,
    "forma": "EVEEV",
-   "corto": "España"
+   "corto": "España",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#c60b1e",
+    "color2": "#ffc400",
+    "color3": "#14224a",
+    "cuello": "v",
+    "color_cuello": "#ffc400",
+    "punos": "#ffc400",
+    "short": "#14224a",
+    "medias": "#14224a"
+   }
   },
   {
    "id": "cpv",
@@ -550,7 +876,19 @@
    "ataque": 0.686,
    "defensa": 1.404,
    "forma": "EDEVV",
-   "corto": "Cabo Verde"
+   "corto": "Cabo Verde",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#0a2f7c",
+    "color2": "#cf2027",
+    "color3": "#ffffff",
+    "cuello": "redondo",
+    "color_cuello": "#cf2027",
+    "punos": "#cf2027",
+    "hombros": "#cf2027",
+    "short": "#0a2f7c",
+    "medias": "#0a2f7c"
+   }
   },
   {
    "id": "ksa",
@@ -568,7 +906,18 @@
    "ataque": 0.607,
    "defensa": 1.385,
    "forma": "DDDVE",
-   "corto": "Arabia S."
+   "corto": "Arabia S.",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#00713a",
+    "color2": "#ffffff",
+    "color3": "#9ad6a8",
+    "cuello": "polo",
+    "color_cuello": "#ffffff",
+    "punos": "#ffffff",
+    "short": "#00713a",
+    "medias": "#00713a"
+   }
   },
   {
    "id": "uru",
@@ -586,7 +935,18 @@
    "ataque": 1.129,
    "defensa": 0.662,
    "forma": "VEDEE",
-   "corto": "Uruguay"
+   "corto": "Uruguay",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#62bdee",
+    "color2": "#ffffff",
+    "color3": "#f2b927",
+    "cuello": "polo",
+    "color_cuello": "#ffffff",
+    "punos": "#ffffff",
+    "short": "#1b1c26",
+    "medias": "#1b1c26"
+   }
   },
   {
    "id": "fra",
@@ -604,7 +964,18 @@
    "ataque": 1.728,
    "defensa": 0.75,
    "forma": "VVVDV",
-   "corto": "Francia"
+   "corto": "Francia",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#17307c",
+    "color2": "#e0222e",
+    "color3": "#f2b927",
+    "cuello": "polo",
+    "color_cuello": "#ffffff",
+    "punos": "#e0222e",
+    "short": "#ffffff",
+    "medias": "#e0222e"
+   }
   },
   {
    "id": "sen",
@@ -622,7 +993,20 @@
    "ataque": 1.231,
    "defensa": 0.898,
    "forma": "DVVDE",
-   "corto": "Senegal"
+   "corto": "Senegal",
+   "visual": {
+    "patron": "faja_pecho",
+    "color1": "#ffffff",
+    "color2": "#00853f",
+    "color3": "#e31b23",
+    "doble": 1,
+    "color_doble": "#e31b23",
+    "cuello": "redondo",
+    "color_cuello": "#00853f",
+    "punos": "#f2c81e",
+    "short": "#ffffff",
+    "medias": "#ffffff"
+   }
   },
   {
    "id": "irq",
@@ -640,7 +1024,19 @@
    "ataque": 0.661,
    "defensa": 1.291,
    "forma": "DVVED",
-   "corto": "Irak"
+   "corto": "Irak",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#0a8a48",
+    "color2": "#ffffff",
+    "color3": "#ffffff",
+    "cuello": "v",
+    "color_cuello": "#ffffff",
+    "punos": "#ffffff",
+    "costados": "#ffffff",
+    "short": "#0a8a48",
+    "medias": "#0a8a48"
+   }
   },
   {
    "id": "nor",
@@ -658,7 +1054,18 @@
    "ataque": 1.548,
    "defensa": 1.083,
    "forma": "VDEVE",
-   "corto": "Noruega"
+   "corto": "Noruega",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#c8102e",
+    "color2": "#00205b",
+    "color3": "#ffffff",
+    "cuello": "polo",
+    "color_cuello": "#ffffff",
+    "punos": "#00205b",
+    "short": "#ffffff",
+    "medias": "#00205b"
+   }
   },
   {
    "id": "arg",
@@ -676,7 +1083,19 @@
    "ataque": 1.716,
    "defensa": 0.445,
    "forma": "VVVVV",
-   "corto": "Argentina"
+   "corto": "Argentina",
+   "visual": {
+    "patron": "rayas_verticales",
+    "color1": "#ffffff",
+    "color2": "#75b2e4",
+    "color3": "#f2b927",
+    "ancho": 8,
+    "cuello": "redondo",
+    "color_cuello": "#1b1c26",
+    "punos": "#1b1c26",
+    "short": "#ffffff",
+    "medias": "#ffffff"
+   }
   },
   {
    "id": "alg",
@@ -694,7 +1113,19 @@
    "ataque": 1.217,
    "defensa": 1.019,
    "forma": "DVEVV",
-   "corto": "Argelia"
+   "corto": "Argelia",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#ffffff",
+    "color2": "#00783e",
+    "color3": "#d21034",
+    "cuello": "v",
+    "color_cuello": "#00783e",
+    "punos": "#00783e",
+    "hombros": "#00783e",
+    "short": "#ffffff",
+    "medias": "#ffffff"
+   }
   },
   {
    "id": "aut",
@@ -712,7 +1143,18 @@
    "ataque": 1.237,
    "defensa": 0.861,
    "forma": "VEVVV",
-   "corto": "Austria"
+   "corto": "Austria",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#ed2939",
+    "color2": "#ffffff",
+    "color3": "#ffffff",
+    "cuello": "redondo",
+    "color_cuello": "#ffffff",
+    "punos": "#ffffff",
+    "short": "#1b1c26",
+    "medias": "#ed2939"
+   }
   },
   {
    "id": "jor",
@@ -730,7 +1172,19 @@
    "ataque": 0.865,
    "defensa": 1.709,
    "forma": "DEEDD",
-   "corto": "Jordania"
+   "corto": "Jordania",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#ffffff",
+    "color2": "#ce1126",
+    "color3": "#1b1c26",
+    "cuello": "redondo",
+    "color_cuello": "#ce1126",
+    "punos": "#ce1126",
+    "hombros": "#ce1126",
+    "short": "#ffffff",
+    "medias": "#ffffff"
+   }
   },
   {
    "id": "por",
@@ -748,7 +1202,18 @@
    "ataque": 1.749,
    "defensa": 0.807,
    "forma": "VEVVV",
-   "corto": "Portugal"
+   "corto": "Portugal",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#d8202a",
+    "color2": "#00693e",
+    "color3": "#f2b927",
+    "cuello": "redondo",
+    "color_cuello": "#00693e",
+    "punos": "#00693e",
+    "short": "#00693e",
+    "medias": "#d8202a"
+   }
   },
   {
    "id": "cod",
@@ -766,7 +1231,18 @@
    "ataque": 0.74,
    "defensa": 0.786,
    "forma": "EVEED",
-   "corto": "RD Congo"
+   "corto": "RD Congo",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#2a9df4",
+    "color2": "#f7d618",
+    "color3": "#f7d618",
+    "cuello": "v",
+    "color_cuello": "#ce1021",
+    "punos": "#f7d618",
+    "short": "#2a9df4",
+    "medias": "#2a9df4"
+   }
   },
   {
    "id": "uzb",
@@ -784,7 +1260,18 @@
    "ataque": 0.756,
    "defensa": 1.036,
    "forma": "EVEDD",
-   "corto": "Uzbekistán"
+   "corto": "Uzbekistán",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#ffffff",
+    "color2": "#1b3f94",
+    "color3": "#1eb5a0",
+    "cuello": "polo",
+    "color_cuello": "#1b3f94",
+    "punos": "#1b3f94",
+    "short": "#ffffff",
+    "medias": "#ffffff"
+   }
   },
   {
    "id": "col",
@@ -802,7 +1289,18 @@
    "ataque": 1.813,
    "defensa": 0.758,
    "forma": "VDDVV",
-   "corto": "Colombia"
+   "corto": "Colombia",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#fcd116",
+    "color2": "#c8202f",
+    "color3": "#14306c",
+    "cuello": "redondo",
+    "color_cuello": "#c8202f",
+    "punos": "#c8202f",
+    "short": "#14306c",
+    "medias": "#c8202f"
+   }
   },
   {
    "id": "eng",
@@ -820,7 +1318,18 @@
    "ataque": 1.495,
    "defensa": 0.708,
    "forma": "VEDVV",
-   "corto": "Inglaterra"
+   "corto": "Inglaterra",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#ffffff",
+    "color2": "#ce1124",
+    "color3": "#ce1124",
+    "cuello": "redondo",
+    "color_cuello": "#16244a",
+    "punos": "#ce1124",
+    "short": "#ffffff",
+    "medias": "#ffffff"
+   }
   },
   {
    "id": "cro",
@@ -838,7 +1347,19 @@
    "ataque": 1.293,
    "defensa": 0.79,
    "forma": "VVDDV",
-   "corto": "Croacia"
+   "corto": "Croacia",
+   "visual": {
+    "patron": "damero",
+    "color1": "#e8141e",
+    "color2": "#ffffff",
+    "color3": "#171796",
+    "ancho": 9,
+    "cuello": "redondo",
+    "color_cuello": "#171796",
+    "punos": "#171796",
+    "short": "#171796",
+    "medias": "#171796"
+   }
   },
   {
    "id": "gha",
@@ -856,7 +1377,21 @@
    "ataque": 0.747,
    "defensa": 1.518,
    "forma": "DDDDE",
-   "corto": "Ghana"
+   "corto": "Ghana",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#ffffff",
+    "color2": "#006b3f",
+    "color3": "#f2b927",
+    "cuello": "redondo",
+    "color_cuello": "#ce1126",
+    "punos": "#006b3f",
+    "detalle": {
+     "color": "#1b1c26"
+    },
+    "short": "#ffffff",
+    "medias": "#ffffff"
+   }
   },
   {
    "id": "pan",
@@ -874,7 +1409,32 @@
    "ataque": 0.797,
    "defensa": 1.677,
    "forma": "EVDVE",
-   "corto": "Panamá"
+   "corto": "Panamá",
+   "visual": {
+    "patron": "lisa",
+    "color1": "#da121a",
+    "color2": "#16449a",
+    "color3": "#ffffff",
+    "cuello": "polo",
+    "color_cuello": "#ffffff",
+    "punos": "#16449a",
+    "short": "#da121a",
+    "medias": "#da121a"
+   }
   }
- ]
+ ],
+ "visual_extras": {
+  "PER": {
+   "patron": "banda_diagonal",
+   "color1": "#ffffff",
+   "color2": "#d91023",
+   "color3": "#f2b927",
+   "ancho": 14,
+   "cuello": "redondo",
+   "color_cuello": "#d91023",
+   "punos": "#d91023",
+   "short": "#ffffff",
+   "medias": "#ffffff"
+  }
+ }
 }
