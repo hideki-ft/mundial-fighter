@@ -77,8 +77,8 @@
   <!-- ════════ PANTALLA 2: LÍNEA DE TIEMPO ════════ -->
   <main id="pantalla-timeline" class="pantalla">
     <h2 class="titulo-seccion">EVOLUCIÓN DEL PROYECTO</h2>
-    <p class="timeline-intro">Cuatro generaciones de un mismo motor estadístico, ancladas a la literatura
-      clásica de modelado de fútbol: <strong>Maher (1982)</strong>, goles como procesos de Poisson
+    <p class="timeline-intro">Los simuladores anteriores dieron la idea. El motor actual, Motor2, es otro
+      y se escribió de nuevo a partir de la literatura clásica: <strong>Maher (1982)</strong>, goles como procesos de Poisson
       independientes, y <strong>Dixon–Coles (1997)</strong>, ajustes dinámicos por fuerza de ataque y defensa.</p>
 
     <div class="timeline">
@@ -125,8 +125,8 @@
         <div class="hito-fecha">GEN 4</div>
         <div class="hito-cuerpo">
           <h3>📈 Motor2 — un modelo estimado con datos y validado</h3>
-          <p>El motor v1 usaba 5 stats estimadas a mano. <strong>Motor2</strong> (Simulador Champions v2) las
-             reemplaza por un modelo <strong>Dixon–Coles</strong> cuyos parámetros (ataque, defensa, Elo) se
+          <p>El motor v1 usaba 5 stats estimadas a mano. <strong>Motor2</strong> (Simulador Champions v2) no
+             es una ampliación de aquel: es un modelo <strong>Dixon–Coles</strong> cuyos parámetros (ataque, defensa, Elo) se
              <strong>estiman con resultados reales</strong> y solo entran si mejoran el pronóstico fuera de muestra.
              Simula la <strong>Champions 2026-27</strong> (fase de liga de 36, playoff, ida y vuelta) y el
              <strong>Mundial 2026</strong> (12 grupos, mejores terceros) con Montecarlo en un Web Worker.
